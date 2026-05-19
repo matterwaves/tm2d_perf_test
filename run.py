@@ -9,6 +9,11 @@ import tm2d_utils as tu
 
 vd.make_context(multi_queue=True, device_ids=[0])
 
+output_radius = int(sys.argv[7])
+
+if output_radius == 0:
+    output_radius = None
+
 #vd.make_context(multi_device=True, multi_queue=True)
 
 atomic_coords = tu.load_coords_from_pdb("PDBs/6z6u_apoferritin.pdb")
@@ -39,6 +44,7 @@ rotations = tu.get_orientations_healpix(
 
 print(f"Defocus count: {len(defoci)}")
 print(f"Rotation count: {len(rotations)}")
+print(f"Output radius: {output_radius}")
 
 params = tm2d.make_param_set(
     tm2d.make_ctf_set(
@@ -64,6 +70,8 @@ size_len = int(sys.argv[2])
 
 start_time = time.time()
 
+
+
 if template_type == "atomic":
     results = tu.run_tm2d_atomic_pixels(
         micrographs=micrographs,
@@ -71,6 +79,7 @@ if template_type == "atomic":
         template_box_size=(size_len, size_len),
         atomic_coords=atomic_coords,
         template_batch_size=min(4, defocus_count),
+        output_radius=output_radius,
         enable_progress_bar=True
     )
 elif template_type == "density":
@@ -84,6 +93,7 @@ elif template_type == "density":
         param_set=params,
         density=density,
         template_batch_size=min(4, defocus_count),
+        output_radius=output_radius,
         enable_progress_bar=True
     )
 else:
