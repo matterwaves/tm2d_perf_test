@@ -14,8 +14,6 @@ output_radius = int(sys.argv[7])
 if output_radius == 0:
     output_radius = None
 
-#vd.make_context(multi_device=True, multi_queue=True)
-
 atomic_coords = tu.load_coords_from_pdb("PDBs/6z6u_apoferritin.pdb")
 
 print("Running TM2D with the following parameters:")
@@ -70,17 +68,12 @@ size_len = int(sys.argv[2])
 
 start_time = time.time()
 
-
+results = tm2d.ResultsPixel(micrographs.shape, output_radius=output_radius)
 
 if template_type == "atomic":
-    results = tu.run_tm2d_atomic_pixels(
-        micrographs=micrographs,
-        param_set=params,
-        template_box_size=(size_len, size_len),
-        atomic_coords=atomic_coords,
-        template_batch_size=min(4, defocus_count),
-        output_radius=output_radius,
-        enable_progress_bar=True
+    template = tm2d.TemplateAtomic(
+        shape=(size_len, size_len),
+        atomic_coords=atomic_coords
     )
 elif template_type == "density":
     density = tu.file_loading.DensityData(
@@ -88,16 +81,31 @@ elif template_type == "density":
         pixel_size=1.06
     )
 
-    results = tu.run_tm2d_density_pixels(
-        micrographs=micrographs,
-        param_set=params,
-        density=density,
-        template_batch_size=min(4, defocus_count),
-        output_radius=output_radius,
-        enable_progress_bar=True
+    template = tm2d.TemplateDensity(
+        density_array=density.density,
+        density_pixel_size=density.pixel_size,
+        transformed=True
     )
 else:
     raise ValueError(f"Unknown template type: {template_type}")
 
+plan = tm2d.Plan(
+    template=template,
+    comparator=tm2d.ComparatorCrossCorrelation(
+        shape=micrographs.shape,
+        template_shape=template.get_shape()
+    ),
+    results=results,
+    ctf_params=params.ctf_set.ctf_params,
+    template_batch_size=min(4, defocus_count),
+    output_radius=output_radius,
+    enable_rotation_weights=params.rotations_weights is not None
+)
+
+plan.set_data(micrographs)
+
+plan.run(params, enable_progress_bar=True, compile_results=False)
+
+vd.queue_wait_idle()
 
 print(f"Total Time: {time.time() - start_time}s\n")
