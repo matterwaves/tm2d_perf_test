@@ -104,8 +104,10 @@ plan = tm2d.Plan(
 
 plan.set_data(micrographs)
 
-plan.run(params, enable_progress_bar=True, compile_results=False)
+run_start_time = time.time()
+plan.run(params, enable_progress_bar=False, compile_results=False)
 
 vd.queue_wait_idle()
 
+print(f"Run Time: {time.time() - run_start_time}s\n")
 print(f"Total Time: {time.time() - start_time}s\n")

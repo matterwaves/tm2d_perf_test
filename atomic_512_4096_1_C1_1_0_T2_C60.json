@@ -1,0 +1,23 @@
+{
+  "parameters": {
+    "template_type": "atomic",
+    "template_size": 512,
+    "micrograph_size": 4096,
+    "micrograph_count": 1,
+    "symmetry": "C1",
+    "defocus_count": 1,
+    "output_radius": 0
+  },
+  "trials_requested": 2,
+  "cooldown_seconds": 60.0,
+  "started_at": "2026-08-02T10:35:52.982547+00:00",
+  "run_times_seconds": [
+    414.1833276748657,
+    411.75832629203796
+  ],
+  "total_times_seconds": [
+    415.31834983825684,
+    412.8720920085907
+  ],
+  "completed_at": "2026-08-02T10:50:46.518886+00:00"
+}
