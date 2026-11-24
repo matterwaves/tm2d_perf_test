@@ -1,0 +1,256 @@
+{
+ "config": {
+  "name": "tm2d_atomic_ribosome_256_m8_d8_r8",
+  "program": "tm2d",
+  "template": "atomic",
+  "molecule": "ribosome",
+  "symmetry": "C1",
+  "size": 256,
+  "box": 256,
+  "mics": 8,
+  "defoci": 8,
+  "output_radius": 8,
+  "n_small": 512,
+  "K": null,
+  "trials": 3,
+  "warmup_s": 30.0,
+  "max_rotations": 0,
+  "vk_device": 1,
+  "tm2d_tree": "/home/ppetrov/GitHub/tm2d-speedup/tm2d-image-ctf",
+  "out": "/home/ppetrov/GitHub/tm2d-speedup/tm2d_perf_test/results/paper_abbe_20261124-0631/tm2d_atomic_ribosome_256_m8_d8_r8.json"
+ },
+ "program": "tm2d",
+ "tm2d_file": "/home/ppetrov/GitHub/tm2d-speedup/tm2d-image-ctf/tm2d/__init__.py",
+ "tm2d_git": {
+  "commit": "01c55d2ca6633a30304af0c617acd58c8b3eb71b",
+  "branch": "image-ctf",
+  "modified_files": 0
+ },
+ "tm2d_utils_git": {
+  "commit": "a744cca23e2d4be1ad2867d984f209531ecd7ad3",
+  "branch": "speedup",
+  "modified_files": 1
+ },
+ "vkdispatch": "0.1.0",
+ "device": "NVIDIA RTX 6000 Ada Generation",
+ "plan": {
+  "mode": "image",
+  "K": 8,
+  "D": 8,
+  "K_fallbacks": [],
+  "edges_excluded": false
+ },
+ "rotations_full": 316416,
+ "rotations_run": 316416,
+ "rotations_short": 512,
+ "pixel_size_A": 1.5,
+ "simulation": {
+  "molecule": "ribosome",
+  "structure": "ribosome.cif",
+  "symmetry": "C1",
+  "pixel_size_A": 1.5,
+  "size": 256,
+  "template_box": 256,
+  "count": 8,
+  "dose_e_per_A2": 50.0,
+  "extra_noise_rel_var": 243.0,
+  "seed": 0,
+  "rng": "numpy.random.default_rng(seed), PCG64; per image: particle centers, rotation indices, noise field (see simlib.SEED)",
+  "defocus_A": 12000.0,
+  "ctf": "tm2d_utils.ctf_like_krios",
+  "pose_pool": 1024,
+  "ang_step_deg": 3.5,
+  "device": "NVIDIA RTX 6000 Ada Generation",
+  "software": {
+   "numpy": "2.4.6",
+   "vkdispatch": "0.1.0",
+   "tm2d": {
+    "file": "/home/ppetrov/GitHub/tm2d-speedup/tm2d/tm2d/__init__.py",
+    "git": {
+     "commit": "723acd47ed9334d2300967202f083aa2d8410529",
+     "modified_files": 0
+    }
+   },
+   "tm2d_utils": {
+    "file": "/home/ppetrov/GitHub/tm2d-speedup/tm2d-utils/tm2d_utils/__init__.py",
+    "git": {
+     "commit": "a744cca23e2d4be1ad2867d984f209531ecd7ad3",
+     "modified_files": 1
+    }
+   },
+   "tm2d_perf_test": {
+    "git": {
+     "commit": "d93bd003b35520ab7e2f0f7ccc97177fe883393c",
+     "modified_files": 34
+    }
+   }
+  },
+  "sha256_data": {
+   "sim_256_ribosome.mrc": "1f7bd8edc02fae2ead12b2332afa3620f17d0219680b78a0e1afd2616831056f",
+   "density_ribosome_256.mrc": "449ee036f0dc86e6c552d733d24688612d9f5cd9ea5584301b405e2b10f17971",
+   "rotations_C1.npy": "1939157fe6c9ec703d88e196f96f867b45f79194d93a16da03fea3e9540cb31d",
+   "ribosome.cif": "dcf4cf4797c482395654dde1a0821daf93286c7b64b972c74964f0fc57f39400"
+  }
+ },
+ "timing": {
+  "warmup_runs": 1875,
+  "warmup_s": 30.00695824623108,
+  "trials": [
+   {
+    "T_s": 7.978575893997913,
+    "N_xcorr": 20250624,
+    "t_s": 0.015502513997489586,
+    "n_xcorr": 32768,
+    "steady_xcorr_per_s": 2538951.3615155113,
+    "spans": {
+     "short": [
+      1795531597.0691743,
+      1795531597.0846796
+     ],
+     "full": [
+      1795531597.0850797,
+      1795531605.0636663
+     ]
+    }
+   },
+   {
+    "T_s": 7.969143925001845,
+    "N_xcorr": 20250624,
+    "t_s": 0.017439332994399592,
+    "n_xcorr": 32768,
+    "steady_xcorr_per_s": 2542581.3756111767,
+    "spans": {
+     "short": [
+      1795531605.06431,
+      1795531605.081753
+     ],
+     "full": [
+      1795531605.082174,
+      1795531613.0513299
+     ]
+    }
+   },
+   {
+    "T_s": 8.030407673999434,
+    "N_xcorr": 20250624,
+    "t_s": 0.017818780994275585,
+    "n_xcorr": 32768,
+    "steady_xcorr_per_s": 2523261.3665790106,
+    "spans": {
+     "short": [
+      1795531613.0521762,
+      1795531613.0699983
+     ],
+     "full": [
+      1795531613.0705874,
+      1795531621.1010015
+     ]
+    }
+   }
+  ]
+ },
+ "summary": {
+  "matching_time_s": 7.978575893997913,
+  "xcorr_per_s": 2538125.132736288,
+  "steady_xcorr_per_s": 2538951.3615155113,
+  "startup_s": 10.082626104354858,
+  "finish_s": 0.0043683820113074034,
+  "total_time_s": 18.06557038036408,
+  "measured_search_s": {
+   "median": 7.978575893997913,
+   "min": 7.969143925001845,
+   "max": 8.030407673999434,
+   "xcorr": 20250624
+  },
+  "xcorr_full_search": 20250624,
+  "extrapolated": false
+ },
+ "detection": {
+  "all_found": true,
+  "found": 8,
+  "particles": 8,
+  "metric": "z",
+  "threshold": 7.0,
+  "radius_px": 3,
+  "z_at_truth_min": 12.171965599060059,
+  "z_at_truth_median": 13.733414649963379,
+  "per_image": [
+   {
+    "found": 1,
+    "particles": 1
+   },
+   {
+    "found": 1,
+    "particles": 1
+   },
+   {
+    "found": 1,
+    "particles": 1
+   },
+   {
+    "found": 1,
+    "particles": 1
+   },
+   {
+    "found": 1,
+    "particles": 1
+   },
+   {
+    "found": 1,
+    "particles": 1
+   },
+   {
+    "found": 1,
+    "particles": 1
+   },
+   {
+    "found": 1,
+    "particles": 1
+   }
+  ],
+  "max_z_map": 15.155945777893066,
+  "z_at_truth": [
+   12.19,
+   14.2,
+   12.56,
+   13.62,
+   14.38,
+   15.16,
+   13.85,
+   12.17
+  ],
+  "snr_at_truth": [
+   12.4,
+   15.03,
+   13.21,
+   14.18,
+   14.87,
+   15.45,
+   14.26,
+   13.01
+  ],
+  "snr_at_truth_min": 12.396164894104004
+ },
+ "maps_file": null,
+ "ok": true,
+ "finished_at": "2026-11-24T06:47:01-0800",
+ "monitor": {
+  "samples": 24,
+  "power_w_mean": 299.9,
+  "sm_mhz_mean": 2070.0,
+  "temp_c_min": 86.0,
+  "temp_c_max": 87.0,
+  "util_mean": 100.0,
+  "other_processes_on_gpu": {},
+  "other_busy_cpu_processes": {
+   "1742648": "ps",
+   "1742656": "ps",
+   "1742659": "ps",
+   "1742662": "ps",
+   "1742675": "ps",
+   "1742690": "ps"
+  },
+  "other_gpus_busy": [],
+  "clean": true
+ }
+}

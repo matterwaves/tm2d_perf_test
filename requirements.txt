@@ -1,5 +1,7 @@
-vkdispatch==0.1.0
-tm2d==0.3.0
-tm2d-utils==0.2.0
-click
+# tm2d environment (drivers, workers, simulations); jupyter + matplotlib for results/results.ipynb
+vkdispatch
+tm2d
+tm2d-utils
+mrcfile
 matplotlib
+jupyter

@@ -1,0 +1,20 @@
+{
+ "name": "tm2d_density_ribosome_256_m8_d1_r8",
+ "program": "tm2d",
+ "template": "density",
+ "molecule": "ribosome",
+ "symmetry": "C1",
+ "size": 256,
+ "box": 256,
+ "mics": 8,
+ "defoci": 1,
+ "output_radius": 8,
+ "n_small": 512,
+ "K": null,
+ "trials": 3,
+ "warmup_s": 30.0,
+ "max_rotations": 0,
+ "vk_device": 1,
+ "tm2d_tree": "/home/ppetrov/GitHub/tm2d-speedup/tm2d-image-ctf",
+ "out": "/home/ppetrov/GitHub/tm2d-speedup/tm2d_perf_test/results/paper_abbe_20261124-0631/tm2d_density_ribosome_256_m8_d1_r8.json"
+}

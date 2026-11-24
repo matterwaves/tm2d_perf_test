@@ -1,0 +1,216 @@
+{
+ "suite": "paper",
+ "host": "abbe",
+ "platform": "Linux-6.17.0-35-generic-x86_64-with-glibc2.39",
+ "started_at": "2026-11-24T06:31:45-08:00",
+ "argv": [
+  "tests/run_nvidia.py",
+  "--suite",
+  "paper",
+  "--gpu",
+  "0",
+  "--tm2d-tree",
+  "/home/ppetrov/GitHub/tm2d-speedup/tm2d-image-ctf"
+ ],
+ "defaults": {
+  "trials": {
+   "256": 3,
+   "4096": 1
+  },
+  "warmup_s": {
+   "256": 30.0,
+   "4096": 120.0
+  },
+  "max_rotations": {
+   "256": 0,
+   "4096": 0
+  },
+  "n_small": 512,
+  "K": null
+ },
+ "tm2d_tree": "/home/ppetrov/GitHub/tm2d-speedup/tm2d-image-ctf",
+ "vk_device": 1,
+ "perf_test_git": {
+  "commit": "d93bd003b35520ab7e2f0f7ccc97177fe883393c",
+  "modified_files": 34
+ },
+ "monitor": {
+  "nvidia_smi": "index, name, uuid, driver_version, power.limit [W], clocks.max.sm [MHz], temperature.gpu, pci.bus_id\n0, NVIDIA RTX 6000 Ada Generation, GPU-f90cc051-9a40-27dc-767c-fa0540c4fd79, 595.71.05, 300.00 W, 3105 MHz, 40, 00000000:01:00.0\n1, NVIDIA RTX 6000 Ada Generation, GPU-c9b6849a-63eb-3fba-fc9c-b07a3e1f96d0, 595.71.05, 300.00 W, 3105 MHz, 57, 00000000:2D:00.0\n2, NVIDIA RTX 6000 Ada Generation, GPU-b9776c7f-04d3-c6b3-b5df-e70bcffdf5d7, 595.71.05, 300.00 W, 3105 MHz, 48, 00000000:41:00.0\n3, NVIDIA RTX 6000 Ada Generation, GPU-8860a80e-50ff-c4ec-652b-b566a5c23ffb, 595.71.05, 300.00 W, 3105 MHz, 56, 00000000:61:00.0\n",
+  "benchmark_gpu_index": 0,
+  "benchmark_gpu_uuid": "GPU-f90cc051-9a40-27dc-767c-fa0540c4fd79"
+ },
+ "tm2d_env": {
+  "python": "3.11.18",
+  "numpy": "2.4.6",
+  "vkdispatch": "0.1.0",
+  "tm2d_file": "/home/ppetrov/GitHub/tm2d-speedup/tm2d-image-ctf/tm2d/__init__.py",
+  "tm2d_git": {
+   "commit": "01c55d2ca6633a30304af0c617acd58c8b3eb71b",
+   "branch": "image-ctf",
+   "modified_files": 0
+  },
+  "tm2d_utils_file": "/home/ppetrov/GitHub/tm2d-speedup/tm2d-utils/tm2d_utils/__init__.py",
+  "tm2d_utils_git": {
+   "commit": "a744cca23e2d4be1ad2867d984f209531ecd7ad3",
+   "branch": "speedup",
+   "modified_files": 1
+  },
+  "vk_devices": [
+   {
+    "index": 0,
+    "name": "NVIDIA RTX 6000 Ada Generation",
+    "uuid": "b9776c7f04d3c6b3b5dfe70bcffdf5d7"
+   },
+   {
+    "index": 1,
+    "name": "NVIDIA RTX 6000 Ada Generation",
+    "uuid": "f90cc0519a4027dc767cfa0540c4fd79"
+   },
+   {
+    "index": 2,
+    "name": "NVIDIA RTX 6000 Ada Generation",
+    "uuid": "c9b6849a63eb3fbafc9cb07a3e1f96d0"
+   },
+   {
+    "index": 3,
+    "name": "NVIDIA RTX 6000 Ada Generation",
+    "uuid": "8860a80e50ffc4ec652bb566a5c23ffb"
+   },
+   {
+    "index": 4,
+    "name": "llvmpipe (LLVM 20.1.2, 256 bits)",
+    "uuid": "6d65736132352e322e382d3075627500"
+   }
+  ]
+ },
+ "simulations": {
+  "sim_256_ribosome": {
+   "molecule": "ribosome",
+   "structure": "ribosome.cif",
+   "symmetry": "C1",
+   "pixel_size_A": 1.5,
+   "size": 256,
+   "template_box": 256,
+   "count": 8,
+   "dose_e_per_A2": 50.0,
+   "extra_noise_rel_var": 243.0,
+   "seed": 0,
+   "rng": "numpy.random.default_rng(seed), PCG64; per image: particle centers, rotation indices, noise field (see simlib.SEED)",
+   "defocus_A": 12000.0,
+   "ctf": "tm2d_utils.ctf_like_krios",
+   "pose_pool": 1024,
+   "ang_step_deg": 3.5,
+   "device": "NVIDIA RTX 6000 Ada Generation",
+   "software": {
+    "numpy": "2.4.6",
+    "vkdispatch": "0.1.0",
+    "tm2d": {
+     "file": "/home/ppetrov/GitHub/tm2d-speedup/tm2d/tm2d/__init__.py",
+     "git": {
+      "commit": "723acd47ed9334d2300967202f083aa2d8410529",
+      "modified_files": 0
+     }
+    },
+    "tm2d_utils": {
+     "file": "/home/ppetrov/GitHub/tm2d-speedup/tm2d-utils/tm2d_utils/__init__.py",
+     "git": {
+      "commit": "a744cca23e2d4be1ad2867d984f209531ecd7ad3",
+      "modified_files": 1
+     }
+    },
+    "tm2d_perf_test": {
+     "git": {
+      "commit": "d93bd003b35520ab7e2f0f7ccc97177fe883393c",
+      "modified_files": 34
+     }
+    }
+   },
+   "sha256_data": {
+    "sim_256_ribosome.mrc": "1f7bd8edc02fae2ead12b2332afa3620f17d0219680b78a0e1afd2616831056f",
+    "density_ribosome_256.mrc": "449ee036f0dc86e6c552d733d24688612d9f5cd9ea5584301b405e2b10f17971",
+    "rotations_C1.npy": "1939157fe6c9ec703d88e196f96f867b45f79194d93a16da03fea3e9540cb31d",
+    "ribosome.cif": "dcf4cf4797c482395654dde1a0821daf93286c7b64b972c74964f0fc57f39400"
+   }
+  },
+  "sim_4096_ribosome": {
+   "molecule": "ribosome",
+   "structure": "ribosome.cif",
+   "symmetry": "C1",
+   "pixel_size_A": 1.5,
+   "size": 4096,
+   "template_box": 512,
+   "count": 8,
+   "dose_e_per_A2": 50.0,
+   "extra_noise_rel_var": 256.0,
+   "seed": 0,
+   "rng": "numpy.random.default_rng(seed), PCG64; per image: particle centers, rotation indices, noise field (see simlib.SEED)",
+   "defocus_A": 12000.0,
+   "ctf": "tm2d_utils.ctf_like_krios",
+   "pose_pool": 1024,
+   "ang_step_deg": 3.5,
+   "device": "NVIDIA RTX 6000 Ada Generation",
+   "software": {
+    "numpy": "2.4.6",
+    "vkdispatch": "0.1.0",
+    "tm2d": {
+     "file": "/home/ppetrov/GitHub/tm2d-speedup/tm2d/tm2d/__init__.py",
+     "git": {
+      "commit": "723acd47ed9334d2300967202f083aa2d8410529",
+      "modified_files": 0
+     }
+    },
+    "tm2d_utils": {
+     "file": "/home/ppetrov/GitHub/tm2d-speedup/tm2d-utils/tm2d_utils/__init__.py",
+     "git": {
+      "commit": "a744cca23e2d4be1ad2867d984f209531ecd7ad3",
+      "modified_files": 1
+     }
+    },
+    "tm2d_perf_test": {
+     "git": {
+      "commit": "d93bd003b35520ab7e2f0f7ccc97177fe883393c",
+      "modified_files": 34
+     }
+    }
+   },
+   "sha256_data": {
+    "sim_4096_ribosome.mrc": "da78edde81f5e4c03047a3fd2114b969a394391610d7fba8d020a33704edd354",
+    "density_ribosome_512.mrc": "3cd687e580e8bbf9e93d56113bba02b9be4b93c905e7c1761046b02fb7436f91",
+    "rotations_C1.npy": "1939157fe6c9ec703d88e196f96f867b45f79194d93a16da03fea3e9540cb31d",
+    "ribosome.cif": "dcf4cf4797c482395654dde1a0821daf93286c7b64b972c74964f0fc57f39400"
+   }
+  }
+ },
+ "gpu": {
+  "nvidia_smi": "index, name, uuid, driver_version, power.limit [W], clocks.max.sm [MHz], temperature.gpu, pci.bus_id\n0, NVIDIA RTX 6000 Ada Generation, GPU-f90cc051-9a40-27dc-767c-fa0540c4fd79, 595.71.05, 300.00 W, 3105 MHz, 40, 00000000:01:00.0\n1, NVIDIA RTX 6000 Ada Generation, GPU-c9b6849a-63eb-3fba-fc9c-b07a3e1f96d0, 595.71.05, 300.00 W, 3105 MHz, 57, 00000000:2D:00.0\n2, NVIDIA RTX 6000 Ada Generation, GPU-b9776c7f-04d3-c6b3-b5df-e70bcffdf5d7, 595.71.05, 300.00 W, 3105 MHz, 48, 00000000:41:00.0\n3, NVIDIA RTX 6000 Ada Generation, GPU-8860a80e-50ff-c4ec-652b-b566a5c23ffb, 595.71.05, 300.00 W, 3105 MHz, 56, 00000000:61:00.0\n",
+  "benchmark_gpu_index": 0,
+  "benchmark_gpu_uuid": "GPU-f90cc051-9a40-27dc-767c-fa0540c4fd79"
+ },
+ "configs": [
+  "tm2d_atomic_ribosome_256_m1_d1",
+  "tm2d_density_ribosome_256_m1_d1",
+  "tm2d_density_ribosome_256_m1_d1_r8",
+  "tm2d_atomic_ribosome_256_m1_d1_r8",
+  "tm2d_atomic_ribosome_256_m1_d8",
+  "tm2d_density_ribosome_256_m1_d8",
+  "tm2d_density_ribosome_256_m1_d8_r8",
+  "tm2d_atomic_ribosome_256_m1_d8_r8",
+  "tm2d_atomic_ribosome_256_m8_d1",
+  "tm2d_density_ribosome_256_m8_d1",
+  "tm2d_density_ribosome_256_m8_d1_r8",
+  "tm2d_atomic_ribosome_256_m8_d1_r8",
+  "tm2d_atomic_ribosome_256_m8_d8",
+  "tm2d_density_ribosome_256_m8_d8",
+  "tm2d_density_ribosome_256_m8_d8_r8",
+  "tm2d_atomic_ribosome_256_m8_d8_r8",
+  "tm2d_atomic_ribosome_4096_m1_d1",
+  "tm2d_density_ribosome_4096_m1_d1",
+  "tm2d_density_ribosome_4096_m1_d8",
+  "tm2d_atomic_ribosome_4096_m1_d8",
+  "tm2d_atomic_ribosome_4096_m8_d1",
+  "tm2d_density_ribosome_4096_m8_d1",
+  "tm2d_density_ribosome_4096_m8_d8",
+  "tm2d_atomic_ribosome_4096_m8_d8"
+ ],
+ "finished_at": "2026-11-24T15:06:13-08:00"
+}
