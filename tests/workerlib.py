@@ -1,6 +1,6 @@
 """Shared worker code (numpy + standard library only).
 
-A worker runs ONE benchmark configuration in a fresh process (started by run_nvidia.py / run_m2.py through
+A worker runs ONE benchmark configuration in a fresh process (started by run_M2.py / run_RTX.py through
 benchlib.py) and writes one JSON file. Protocol:
 
   1. start-up, timed separately: imports, reading the micrographs, whitening weights, the template, building and
@@ -148,7 +148,7 @@ def summarize(timing, n_rot_full, n_rot_run, startup_s, finish_s):
 
 
 def save_arrays(cfg, suffix, **arrays):
-    """Small extra outputs next to the JSON (float16 maps for the results notebook)."""
+    """Small extra outputs next to the JSON in work/ (float16 maps for the results notebook)."""
     path = cfg["out"].replace(".json", f".{suffix}.npz")
     np.savez_compressed(path, **arrays)
     return os.path.basename(path)

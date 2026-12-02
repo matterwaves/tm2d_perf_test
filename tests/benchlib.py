@@ -1,18 +1,22 @@
-"""Driver code shared by run_nvidia.py and run_m2.py (standard library only).
+"""Driver code shared by run_M2.py and run_RTX.py (standard library only).
 
-Workflow of a suite:
-  1. data: the simulated micrographs / volumes / rotation grid are made by data/sim_<size>.py if missing;
+Workflow of a run:
+  1. data: the simulated micrographs / volumes / rotation grid are made by data/sim_<size>.py if missing (seeded,
+     git-ignored);
   2. every configuration runs in a fresh worker process (worker_tm2d.py; protocol in workerlib.py), one at a time, on
-     one GPU; within a group of configurations compared directly (e.g. atomic vs density template), the order
-     alternates (A B, B A, ...);
-  3. a background monitor records the machine during the whole suite; each record gets a summary of the monitor during
+     one GPU; within a group of configurations compared directly (atomic vs density template), the order alternates
+     (A B, B A, ...);
+  3. a background monitor records the machine during the whole run; each record gets a summary of the monitor during
      its timed trials (power, clocks, temperature, and any other process on the GPU / busy on the CPU);
-  4. one JSON per configuration in results/<suite>_<host>_<date>/, plus meta.json, the monitor logs and summary.txt.
+  4. raw outputs (one JSON per configuration, maps, monitor logs) go to work/<machine>_<host>_<date>/ (git-ignored);
+  5. at the end, results_<machine>/ gets results.json (every record plus the run's metadata), log.txt and
+     results.ipynb (built and executed by notebook.py). Only results_<machine>/ is meant to be committed.
 """
 import datetime
 import json
 import os
 import platform
+import re
 import socket
 import subprocess
 import sys
@@ -22,12 +26,12 @@ import time
 TESTS = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(TESTS)
 DATA = os.path.join(ROOT, "data")
-RESULTS = os.environ.get("PERF_RESULTS_DIR", os.path.join(ROOT, "results"))   # override for test runs
+WORK = os.path.join(ROOT, "work")          # raw outputs of every run (git-ignored)
 sys.path.insert(0, DATA)
 import simlib  # noqa: E402
 
 # ---------------------------------------------------------------------------------------------------- configurations
-# (image size, template box): the manuscript's two fields of view
+# (image size, template box): the two fields of view benchmarked
 FOV = {256: 256, 4096: 512}
 
 
@@ -38,27 +42,28 @@ def config(program, template, molecule, size, mics, defoci, output_radius=0, **k
             "size": size, "box": FOV[size], "mics": mics, "defoci": defoci, "output_radius": output_radius, **kw}
 
 
-def paper_groups(molecule="ribosome"):
-    """The manuscript grid, tm2d only: atomic and density templates; 256^2 (256 box; output radius 0 or 8) and 4096^2
-    (512 box); 1 or 8 micrographs; 1 or 8 defoci. Each group = configurations compared directly (here: atomic vs
-    density at the same settings)."""
-    groups = []
-    for size in (256, 4096):
-        for mics in (1, 8):
-            for defoci in (1, 8):
-                for orad in ((0, 8) if size == 256 else (0,)):
-                    groups.append([config("tm2d", t, molecule, size, mics, defoci, orad) for t in ("atomic", "density")])
-    return groups
+# Batch sizes N per image size: images and defoci each take 1 or N, i.e. (1, 1), (1, N), (N, 1), (N, N).
+BATCH = {256: 8, 4096: 8}
+# template_batch_size (K) per (size, images, defoci), instead of tm2d's default (8). At 4096^2 one buffer holds
+# images x K x defoci per pass (D) correlation maps of 64 MiB each, at most 63 under vkdispatch 0.1.0's 4 GiB limit:
+# K = 8 does not fit 8 images (64 maps), and K = 7 lets 1 image x 8 defoci run in one pass (56 maps, D = 8; K = 8
+# gives D = 4). With 8 images K = 7 gives D = 1.
+K_OVERRIDE = {(4096, 1, 8): 7, (4096, 8, 1): 7, (4096, 8, 8): 7}
 
 
-def apoferritin_groups(molecule="apoferritin", sizes=(4096,)):
-    """A second molecule and symmetry: apoferritin (O), 4096^2 with a 512 box, 1 or 8 micrographs, 1 or 8 defoci,
-    atomic and density templates."""
+def suite_groups(sizes, molecule="polI"):
+    """The benchmark grid, tm2d only: atomic and density templates; 256^2 images with a 256 box (output radius 0 or 8)
+    and 4096^2 images with a 512 box (output radius 0); 1 or N images x 1 or N defoci (N = BATCH[size]). Each group =
+    the configurations compared directly (atomic vs density at the same settings)."""
     groups = []
     for size in sizes:
-        for mics in (1, 8):
-            for defoci in (1, 8):
-                groups.append([config("tm2d", t, molecule, size, mics, defoci) for t in ("atomic", "density")])
+        n = BATCH[size]
+        for mics in (1, n):
+            for defoci in (1, n):
+                kw = {"K": K_OVERRIDE[(size, mics, defoci)]} if (size, mics, defoci) in K_OVERRIDE else {}
+                for orad in ((0, 8) if size == 256 else (0,)):
+                    groups.append([config("tm2d", t, molecule, size, mics, defoci, orad, **kw)
+                                   for t in ("atomic", "density")])
     return groups
 
 
@@ -253,6 +258,8 @@ class MacMonitor(Monitor):
     def meta(self):
         hw = subprocess.run(["system_profiler", "SPHardwareDataType", "SPDisplaysDataType"], capture_output=True,
                             text=True).stdout
+        # the results are published: drop the machine's serial number and hardware identifiers
+        hw = "\n".join(l for l in hw.splitlines() if not any(k in l for k in ("Serial", "UUID", "UDID")))
         return {"system_profiler": hw, "power_source": self._power()}
 
     @staticmethod
@@ -284,16 +291,104 @@ class MacMonitor(Monitor):
                 "clean": not foreign and not on_battery}
 
 
-# ---------------------------------------------------------------------------------------------------- suite
-def run_suite(suite, groups, *, monitor, workers, defaults, tm2d_tree, vk_device, results_root=None,
-              extra_meta=None, dry_run=False):
-    """groups: list of lists of configs (see paper_groups). workers: {program: {"python": path, "script": path,
-    "env": {...} (extra environment variables), "probe": [arguments printing a JSON version record]}}.
+# ---------------------------------------------------------------------------------------------------- command line
+def common_args(ap, trials_4096=1, warmup_4096=120.0):
+    ap.add_argument("--tm2d-tree", default=None,
+                    help="tm2d checkout to put first on sys.path (default: the environment's tm2d)")
+    ap.add_argument("--trials-256", type=int, default=3, help="timed trials per 256^2 configuration (default 3)")
+    ap.add_argument("--warmup-256", type=float, default=30.0, help="warm-up seconds at 256^2 (default 30)")
+    if trials_4096:
+        ap.add_argument("--trials-4096", type=int, default=trials_4096,
+                        help=f"timed trials per 4096^2 configuration (default {trials_4096})")
+        ap.add_argument("--warmup-4096", type=float, default=warmup_4096,
+                        help=f"warm-up seconds at 4096^2 (default {warmup_4096:g})")
+    ap.add_argument("--n-small", type=int, default=512, help="rotations of the short search (<= 1/4 of the search)")
+    ap.add_argument("--max-rot", type=int, default=0,
+                    help="rotations searched, extrapolated to the full grid (0 = full grid, the default; for quick "
+                         "checks only)")
+    ap.add_argument("--K", type=int, default=None, help="tm2d template_batch_size (default: 8, reduced by 1 until it fits)")
+    ap.add_argument("--only", default=None, help="run only configurations whose name contains this text")
+    ap.add_argument("--results-dir", default=None,
+                    help="where results.json, log.txt and results.ipynb go (default: results_<machine>/)")
+    ap.add_argument("--dry-run", action="store_true", help="print the configurations and exit")
+
+
+def setup(a, sizes):
+    """(groups, defaults, workers) from the parsed arguments."""
+    groups = suite_groups(sizes)
+    if a.only:
+        groups = [[c for c in g if a.only in c["name"]] for g in groups]
+        groups = [g for g in groups if g]
+    per_size = lambda name: {size: getattr(a, f"{name}_{size}") for size in sizes}
+    defaults = {"trials": per_size("trials"), "warmup_s": per_size("warmup"),
+                "max_rotations": {size: a.max_rot for size in sizes}, "n_small": a.n_small, "K": a.K}
+    workers = {"tm2d": {"python": sys.executable, "script": os.path.join(TESTS, "worker_tm2d.py"),
+                        "probe": ["--probe"] + ([a.tm2d_tree] if a.tm2d_tree else [])}}
+    return groups, defaults, workers
+
+
+def full_protocol(ap, a):
+    """True if the run used the standard protocol: every option at its default except the GPU / device choice."""
+    keep = {"gpu", "device", "tm2d_tree", "results_dir", "dry_run"}
+    return all(getattr(a, k) == ap.get_default(k) for k in vars(a) if k not in keep)
+
+
+# ---------------------------------------------------------------------------------------------------- results
+HOME = os.path.expanduser("~")
+
+
+GPU_UUID = re.compile(r"GPU-[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}", re.IGNORECASE)
+
+
+def scrub(x):
+    """Replace the home directory with ~ in every string and remove GPU UUIDs (the results are published)."""
+    if isinstance(x, str):
+        return GPU_UUID.sub("GPU-<removed>", x.replace(HOME, "~"))
+    if isinstance(x, dict):
+        return {k: "<removed>" if k.endswith("uuid") and v else scrub(v) for k, v in x.items()}
+    if isinstance(x, list):
+        return [scrub(v) for v in x]
+    return x
+
+
+def assemble(work_dir, results_dir, meta, configs, log):
+    """results_<machine>/: results.json (metadata and every configuration's record), log.txt, results.ipynb."""
+    os.makedirs(results_dir, exist_ok=True)
+    records = []
+    for c in configs:
+        path = os.path.join(work_dir, c["name"] + ".json")
+        if os.path.exists(path):
+            with open(path) as f:
+                records.append(json.load(f))
+        else:
+            records.append({"config": c, "ok": False, "error": "not run"})
+    out = {"schema": 1, "machine": meta["machine"], "meta": meta,
+           "work_dir": os.path.relpath(work_dir, ROOT), "configurations": records}
+    with open(os.path.join(results_dir, "results.json"), "w") as f:
+        json.dump(scrub(out), f, indent=1)
+    with open(os.path.join(work_dir, "log.txt")) as f:
+        log_text = f.read()
+    with open(os.path.join(results_dir, "log.txt"), "w") as f:
+        f.write(scrub(log_text))
+    try:
+        import notebook
+        notebook.build(results_dir)
+        log(f"notebook: {os.path.join(results_dir, 'results.ipynb')}")
+    except Exception as e:     # the results are saved; the notebook can be rebuilt with tests/notebook.py
+        log(f"notebook FAILED ({type(e).__name__}: {e}); rebuild with: python tests/notebook.py {results_dir}")
+
+
+# ---------------------------------------------------------------------------------------------------- run
+def run_suite(machine, groups, *, monitor, workers, defaults, tm2d_tree, vk_device, results_dir=None,
+              full_protocol=True, extra_meta=None, dry_run=False):
+    """machine: "M2" or "RTX". groups: list of lists of configs (see suite_groups). workers: {program: {"python": path,
+    "script": path, "env": {...} (extra environment variables), "probe": [arguments printing a JSON version record]}}.
     defaults: settings added to every config; "trials", "warmup_s" and "max_rotations" are {image size: value}."""
     per_size = ("trials", "warmup_s", "max_rotations")
     configs = order_groups(groups)
     for c in configs:
-        c.update({k: v for k, v in defaults.items() if k not in per_size})
+        # a configuration's own K (K_OVERRIDE) stays unless --K was given
+        c.update({k: v for k, v in defaults.items() if k not in per_size and not (k == "K" and v is None and "K" in c)})
         c.update({k: defaults[k][c["size"]] for k in per_size})
         c["vk_device"] = vk_device
         c["tm2d_tree"] = tm2d_tree
@@ -301,8 +396,9 @@ def run_suite(suite, groups, *, monitor, workers, defaults, tm2d_tree, vk_device
         for c in configs:
             print(json.dumps(c))
         return None
+    results_dir = os.path.abspath(results_dir or os.path.join(ROOT, f"results_{machine}"))
     stamp = datetime.datetime.now().strftime("%Y%m%d-%H%M")
-    out_dir = os.path.join(results_root or RESULTS, f"{suite}_{socket.gethostname().split('.')[0]}_{stamp}")
+    out_dir = os.path.join(WORK, f"{machine}_{socket.gethostname().split('.')[0]}_{stamp}")
     os.makedirs(out_dir, exist_ok=True)
     monitor.out_dir = out_dir
     logf = open(os.path.join(out_dir, "log.txt"), "a")
@@ -314,9 +410,9 @@ def run_suite(suite, groups, *, monitor, workers, defaults, tm2d_tree, vk_device
         logf.flush()
 
     ensure_data(configs, workers["tm2d"]["python"], vk_device, log=log)
-    meta = {"suite": suite, "host": socket.gethostname(), "platform": platform.platform(), "started_at": now_iso(),
-            "argv": sys.argv, "defaults": defaults, "tm2d_tree": tm2d_tree, "vk_device": vk_device,
-            "perf_test_git": git_info(ROOT), "monitor": monitor.meta()}
+    meta = {"machine": machine, "host": socket.gethostname().split(".")[0], "platform": platform.platform(),
+            "started_at": now_iso(), "argv": sys.argv, "full_protocol": full_protocol, "defaults": defaults,
+            "tm2d_tree": tm2d_tree, "vk_device": vk_device, "perf_test_git": git_info(ROOT), "monitor": monitor.meta()}
     for prog in sorted({c["program"] for c in configs}):
         w = workers[prog]
         meta[f"{prog}_env"] = run_json([w["python"], "-I", w["script"]] + w.get("probe", ["--probe"]),
@@ -331,7 +427,8 @@ def run_suite(suite, groups, *, monitor, workers, defaults, tm2d_tree, vk_device
         json.dump(meta, f, indent=1)
 
     monitor.start()
-    log(f"suite {suite}: {len(configs)} configurations -> {out_dir}")
+    log(f"{machine}: {len(configs)} configurations -> {out_dir}"
+        + ("" if full_protocol else " (NOT the standard protocol: options changed)"))
     rows = []
     try:
         for i, c in enumerate(configs):
@@ -370,6 +467,7 @@ def run_suite(suite, groups, *, monitor, workers, defaults, tm2d_tree, vk_device
                 log(f"    note: worker exited with {p.returncode} after writing its record")
             spans = [tuple(tr["spans"][k]) for tr in rec["timing"]["trials"] for k in ("short", "full")]
             rec["monitor"] = monitor.summary(spans, p.pid)
+            rec["wall_s"] = time.time() - t0
             with open(c["out"], "w") as f:
                 json.dump(rec, f, indent=1)
             s = rec["summary"]
@@ -389,4 +487,5 @@ def run_suite(suite, groups, *, monitor, workers, defaults, tm2d_tree, vk_device
         with open(os.path.join(out_dir, "meta.json"), "w") as f:
             json.dump(meta, f, indent=1)
         log(f"done: {out_dir}/summary.txt")
+        assemble(out_dir, results_dir, meta, configs, log)
     return out_dir

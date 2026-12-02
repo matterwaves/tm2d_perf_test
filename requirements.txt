@@ -1,7 +1,9 @@
-# tm2d environment (drivers, workers, simulations); jupyter + matplotlib for results/results.ipynb
-vkdispatch
-tm2d
-tm2d-utils
+# tm2d environment (drivers, workers, simulations); jupyter + matplotlib + pandas for results/results.ipynb
+vkdispatch==0.1.0
+tm2d==0.4.0
+tm2d-utils==0.2.0
+numpy
 mrcfile
+pandas
 matplotlib
 jupyter

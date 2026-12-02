@@ -4,12 +4,13 @@
     python -I worker_tm2d.py --probe [tm2d tree]       print versions and the Vulkan devices as JSON
 
 Config keys: template (atomic|density), molecule, symmetry, size, box, mics, defoci, output_radius (0 = full map),
-max_rotations (0 = full grid), n_small, trials, warmup_s, K (template_batch_size; null = 8, halved until the buffers
-fit), vk_device, tm2d_tree (null = the environment's tm2d), out.
+max_rotations (0 = full grid), n_small, trials, warmup_s, K (template_batch_size; null = 8, reduced by 1 until the
+buffers fit), D (ctf_batch_size, defoci per pass; absent or null = tm2d's choice), vk_device, tm2d_tree (null = the
+environment's tm2d), out.
 The search is tm2d's default setup: ResultsPixel, ComparatorCrossCorrelation with radial whitening weights w = 1/P
 from each micrograph (tm2d_utils.whitening_radial_weights), Plan defaults (image-side CTF when available).
 With one micrograph, the worker also saves (untimed) its z-score and MIP maps and an example template image
-(<name>.maps.npz) for results/results.ipynb.
+(<name>.maps.npz, <name>.template.npz) for results_<machine>/results.ipynb.
 """
 import time
 
@@ -75,7 +76,8 @@ def main():
         try:
             results = tm2d.ResultsPixel(data.shape, output_radius=orad)
             plan = tm2d.Plan(template, tm2d.ComparatorCrossCorrelation(data.shape, template.get_shape()), results,
-                             ctf_params=ctf, template_batch_size=K, output_radius=orad)
+                             ctf_params=ctf, template_batch_size=K, output_radius=orad,
+                             ctf_batch_size=cfg.get("D"))
             plan.set_data(data, weights)
             plan.prepare(p_run)
             break
@@ -83,8 +85,8 @@ def main():
             if K == 1 or "needs" not in str(e):
                 raise
             fallbacks.append({"K": K, "error": str(e)[:300]})
-            log(f"K={K} does not fit ({str(e)[:120]}...); trying K={K // 2}")
-            K //= 2
+            log(f"K={K} does not fit ({str(e)[:120]}...); trying K={K - 1}")
+            K -= 1
     vd.queue_wait_idle()
     startup_s = time.time() - T_PROCESS
     log(f"start-up {startup_s:.1f} s: mode {plan.mode}, K {K}, D {getattr(plan, 'ctf_batch_size', None)}; "

@@ -1,6 +1,6 @@
 """Simulate the 256^2 benchmark images: one centered particle per image (particle-box search, 256 px template box).
 
-    python data/sim_256.py --molecule ribosome|apoferritin [--count 8] [--dose 50] [--noise N] [--seed 0] [--device 0]
+    python data/sim_256.py --molecule polI [--count 8] [--dose 50] [--noise N] [--seed 0] [--device 0]
 
 Writes data/sim_256_<molecule>.mrc / .json and data/density_<molecule>_256.mrc. See simlib.py.
 """

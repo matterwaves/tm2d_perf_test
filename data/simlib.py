@@ -3,8 +3,8 @@
 Images are made with tm2d itself (tm2d_utils.simulate.pdf_from_coords_and_pose: the atomic projection with the CTF,
 background 1), shot noise at DEFAULT_DOSE, and extra white noise, so they run anywhere tm2d runs. The extra noise
 variance is `noise` x the shot-noise variance of the background (per molecule, MOLECULES[...]["noise"]), set so the
-weakest particles have an SNR (maximum normalized correlation) of about 10-15: realistic, yet every particle is
-detected, which each benchmark run checks after its timed trials (tests/workerlib.py).
+weakest particles have a z-score of about 10-15 in a full-grid search: realistic, yet every particle is detected (z of
+at least 7), which each benchmark run checks after its timed trials (tests/workerlib.py).
 
 Particle orientations are grid points of the search itself (the first POSE_POOL rotations of the 3.5 deg healpix grid
 for the molecule's symmetry, which every run includes, also with a rotation subset), at the first searched defocus
@@ -25,20 +25,22 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
-# pixel size per molecule: the whole particle fits the smallest (256 px) template box
+# Pixel size: the whole particle, plus its CTF delocalization, fits the smallest (256 px) template box.
+# polI (4c3h, yeast RNA polymerase I, 14 subunits, crystal structure with disordered gaps) reaches 104 A from its center,
+# so at 1.5 A/px it spans at most 138 px of the 256 box; the CTF spreads it by up to ~48 px on each side (geometric
+# delocalization at Nyquist, defocus 12,175 A, Cs 2.7 mm), 235 px in all. At 1.4 A/px it would not fit.
 MOLECULES = {
-    "apoferritin": {"structure": "apoferritin.pdb", "pixel_size": 1.0, "symmetry": "O", "noise": {4096: 13.4}},    # 6z6u, ~125 A
-    "ribosome": {"structure": "ribosome.cif", "pixel_size": 1.5, "symmetry": "C1", "noise": {256: 243.0, 4096: 256.0}},  # 4v6x, ~330 A
+    "polI": {"structure": "4c3h.pdb", "pixel_size": 1.5, "symmetry": "C1", "noise": {256: 25.0, 4096: 17.0}},  # 4c3h
 }
-# "noise" per image size, calibrated at DEFAULT_DOSE (2026-11-24) on full-grid searches so that the weakest particles
-# sit around z 10-15, all above the detection threshold of 7. Weakest particle (z / SNR), density and atomic template:
-#   ribosome 256^2:    10.1 / 10.3 and 12.1 / 12.3      ribosome 4096^2: 9.7 / 11.1 and 11.9 / 12.7
-#   apoferritin 4096^2: 8.0 / 20.0 and 15.0 / 25.1 (apoferritin is nearly round and highly symmetric, so many
-#   orientations look alike, which inflates the per-pixel std: z is ~0.4-0.6 x SNR)
-# Model: SNR^2 = A / (c + noise), fitted from the weakest density-template SNR at two noise levels. Sizes not listed
-# (not used by the suites) take the largest listed value, uncalibrated.
+# "noise" per image size: extra white-noise variance / background shot-noise variance, chosen so the weakest particles
+# sit around z 10-15, all above the detection threshold of 7. Model: SNR^2 = A / (c + noise).
+# polI, 1.5 A/px:
+#   256^2 calibrated on 2026-12-02 (RTX, full-grid searches of all 8 images): noise 25 gives a weakest particle of
+#   z 10.1 / SNR 12.1 (density template) and z 11.8 / SNR 13.4 (atomic).
+#   4096^2 calibrated on 2026-12-02 (RTX, full-grid searches of all 8 images, 320 particles): noise 17 gives a weakest
+#   particle of z 10.1 / SNR 13.3 (density) and z 13.0 / SNR 15.6 (atomic).
 ANG_STEP = 3.5          # deg, healpix out-of-plane and in-plane step of the search grid
-DEFOCUS_0 = 12000.0     # A, first searched defocus (defoci are 12000 + 25 i, as in the manuscript benchmark)
+DEFOCUS_0 = 12000.0     # A, first searched defocus (defoci are 12000 + 25 i)
 DEFOCUS_STEP = 25.0
 POSE_POOL = 1024        # particle rotations are drawn from the first POSE_POOL grid rotations
 DEFAULT_DOSE = 50.0     # e/A^2
@@ -47,7 +49,7 @@ DEFAULT_DOSE = 50.0     # e/A^2
 # in the pose pool, then the image's noise field (one standard_normal call). The projections themselves are
 # deterministic. The seed, numpy version and SHA-256 of every output's data (sha256()) are written to
 # sim_<size>_<molecule>.json and copied into every benchmark record, so a later run can check that it regenerated
-# bit-identical data (verified on abbe: two regenerations gave identical arrays).
+# bit-identical data (two regenerations on the same machine gave identical arrays).
 SEED = 0
 
 
