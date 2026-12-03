@@ -345,7 +345,7 @@ def scrub(x):
     if isinstance(x, str):
         return GPU_UUID.sub("GPU-<removed>", x.replace(HOME, "~"))
     if isinstance(x, dict):
-        return {k: "<removed>" if k.endswith("uuid") and v else scrub(v) for k, v in x.items()}
+        return {k: "<removed>" if isinstance(k, str) and k.endswith("uuid") and v else scrub(v) for k, v in x.items()}
     if isinstance(x, list):
         return [scrub(v) for v in x]
     return x
