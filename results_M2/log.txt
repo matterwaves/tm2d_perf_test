@@ -1,0 +1,259 @@
+01:52:31 simulating 256^2 polI images (8)
+01:52:36 M2: 16 configurations -> ~/GitHub/tm2d-speedup/tm2d_perf_test/work/M2_airy_20261203-0152
+01:52:36 [1/16] tm2d_atomic_polI_256_m1_d1
+01:52:37     [tm2d_atomic_polI_256_m1_d1] start-up 1.1 s: mode image, K 8, D 1; 316416 of 316416 rotations x 1 defoci x 1 micrograph(s)
+[tm2d_atomic_polI_256_m1_d1] start-up 1.1 s: mode image, K 8, D 1; 316416 of 316416 rotations x 1 defoci x 1 micrograph(s)
+01:53:07     [tm2d_atomic_polI_256_m1_d1] warm-up: 397 short searches in 30.0 s
+[tm2d_atomic_polI_256_m1_d1] warm-up: 397 short searches in 30.0 s
+01:53:49     [tm2d_atomic_polI_256_m1_d1] trial 1/3: full 41.34 s (316416 xcorr, 7655/s), short 0.09 s (512); steady 7659 xcorr/s
+[tm2d_atomic_polI_256_m1_d1] trial 1/3: full 41.34 s (316416 xcorr, 7655/s), short 0.09 s (512); steady 7659 xcorr/s
+01:54:29     [tm2d_atomic_polI_256_m1_d1] trial 2/3: full 40.45 s (316416 xcorr, 7822/s), short 0.07 s (512); steady 7824 xcorr/s
+[tm2d_atomic_polI_256_m1_d1] trial 2/3: full 40.45 s (316416 xcorr, 7822/s), short 0.07 s (512); steady 7824 xcorr/s
+01:55:11     [tm2d_atomic_polI_256_m1_d1] trial 3/3: full 41.27 s (316416 xcorr, 7668/s), short 0.08 s (512); steady 7669 xcorr/s
+[tm2d_atomic_polI_256_m1_d1] trial 3/3: full 41.27 s (316416 xcorr, 7668/s), short 0.08 s (512); steady 7669 xcorr/s
+01:55:11     [tm2d_atomic_polI_256_m1_d1] detection (z >= 7): 1/1 particles (at the true centers: min z 14.7, min SNR 16.9)
+[tm2d_atomic_polI_256_m1_d1] detection (z >= 7): 1/1 particles (at the true centers: min z 14.7, min SNR 16.9)
+01:55:11     [tm2d_atomic_polI_256_m1_d1] matching 41.27 s (7668 xcorr/s), total 42.39 s (start-up 1.1 s, finish 0.01 s)
+[tm2d_atomic_polI_256_m1_d1] matching 41.27 s (7668 xcorr/s), total 42.39 s (start-up 1.1 s, finish 0.01 s)
+01:55:11     matching 41.27 s, 7668 xcorr/s, total 42.39 s; detection 1/1 INTERFERENCE; wall 155 s
+01:55:11 [2/16] tm2d_density_polI_256_m1_d1
+01:55:12     [tm2d_density_polI_256_m1_d1] start-up 1.5 s: mode image, K 8, D 1; 316416 of 316416 rotations x 1 defoci x 1 micrograph(s)
+[tm2d_density_polI_256_m1_d1] start-up 1.5 s: mode image, K 8, D 1; 316416 of 316416 rotations x 1 defoci x 1 micrograph(s)
+01:55:43     [tm2d_density_polI_256_m1_d1] warm-up: 487 short searches in 30.0 s
+[tm2d_density_polI_256_m1_d1] warm-up: 487 short searches in 30.0 s
+01:56:18     [tm2d_density_polI_256_m1_d1] trial 1/3: full 35.60 s (316416 xcorr, 8887/s), short 0.06 s (512); steady 8888 xcorr/s
+[tm2d_density_polI_256_m1_d1] trial 1/3: full 35.60 s (316416 xcorr, 8887/s), short 0.06 s (512); steady 8888 xcorr/s
+01:56:54     [tm2d_density_polI_256_m1_d1] trial 2/3: full 35.61 s (316416 xcorr, 8885/s), short 0.06 s (512); steady 8886 xcorr/s
+[tm2d_density_polI_256_m1_d1] trial 2/3: full 35.61 s (316416 xcorr, 8885/s), short 0.06 s (512); steady 8886 xcorr/s
+01:57:30     [tm2d_density_polI_256_m1_d1] trial 3/3: full 35.66 s (316416 xcorr, 8874/s), short 0.06 s (512); steady 8875 xcorr/s
+[tm2d_density_polI_256_m1_d1] trial 3/3: full 35.66 s (316416 xcorr, 8874/s), short 0.06 s (512); steady 8875 xcorr/s
+01:57:30     [tm2d_density_polI_256_m1_d1] detection (z >= 7): 1/1 particles (at the true centers: min z 11.3, min SNR 13.9)
+[tm2d_density_polI_256_m1_d1] detection (z >= 7): 1/1 particles (at the true centers: min z 11.3, min SNR 13.9)
+01:57:30     [tm2d_density_polI_256_m1_d1] matching 35.61 s (8885 xcorr/s), total 37.13 s (start-up 1.5 s, finish 0.01 s)
+[tm2d_density_polI_256_m1_d1] matching 35.61 s (8885 xcorr/s), total 37.13 s (start-up 1.5 s, finish 0.01 s)
+01:57:30     matching 35.61 s, 8885 xcorr/s, total 37.13 s; detection 1/1 INTERFERENCE; wall 139 s
+01:57:30 [3/16] tm2d_density_polI_256_m1_d1_r8
+01:57:32     [tm2d_density_polI_256_m1_d1_r8] start-up 1.6 s: mode image, K 8, D 1; 316416 of 316416 rotations x 1 defoci x 1 micrograph(s)
+[tm2d_density_polI_256_m1_d1_r8] start-up 1.6 s: mode image, K 8, D 1; 316416 of 316416 rotations x 1 defoci x 1 micrograph(s)
+01:58:02     [tm2d_density_polI_256_m1_d1_r8] warm-up: 526 short searches in 30.0 s
+[tm2d_density_polI_256_m1_d1_r8] warm-up: 526 short searches in 30.0 s
+01:58:35     [tm2d_density_polI_256_m1_d1_r8] trial 1/3: full 33.01 s (316416 xcorr, 9585/s), short 0.06 s (512); steady 9586 xcorr/s
+[tm2d_density_polI_256_m1_d1_r8] trial 1/3: full 33.01 s (316416 xcorr, 9585/s), short 0.06 s (512); steady 9586 xcorr/s
+01:59:07     [tm2d_density_polI_256_m1_d1_r8] trial 2/3: full 32.74 s (316416 xcorr, 9664/s), short 0.06 s (512); steady 9665 xcorr/s
+[tm2d_density_polI_256_m1_d1_r8] trial 2/3: full 32.74 s (316416 xcorr, 9664/s), short 0.06 s (512); steady 9665 xcorr/s
+01:59:40     [tm2d_density_polI_256_m1_d1_r8] trial 3/3: full 32.30 s (316416 xcorr, 9798/s), short 0.06 s (512); steady 9798 xcorr/s
+[tm2d_density_polI_256_m1_d1_r8] trial 3/3: full 32.30 s (316416 xcorr, 9798/s), short 0.06 s (512); steady 9798 xcorr/s
+01:59:40     [tm2d_density_polI_256_m1_d1_r8] detection (z >= 7): 1/1 particles (at the true centers: min z 11.3, min SNR 13.9)
+[tm2d_density_polI_256_m1_d1_r8] detection (z >= 7): 1/1 particles (at the true centers: min z 11.3, min SNR 13.9)
+01:59:40     [tm2d_density_polI_256_m1_d1_r8] matching 32.74 s (9664 xcorr/s), total 34.39 s (start-up 1.6 s, finish 0.01 s)
+[tm2d_density_polI_256_m1_d1_r8] matching 32.74 s (9664 xcorr/s), total 34.39 s (start-up 1.6 s, finish 0.01 s)
+01:59:40     matching 32.74 s, 9664 xcorr/s, total 34.39 s; detection 1/1 INTERFERENCE; wall 130 s
+01:59:40 [4/16] tm2d_atomic_polI_256_m1_d1_r8
+01:59:42     [tm2d_atomic_polI_256_m1_d1_r8] start-up 1.4 s: mode image, K 8, D 1; 316416 of 316416 rotations x 1 defoci x 1 micrograph(s)
+[tm2d_atomic_polI_256_m1_d1_r8] start-up 1.4 s: mode image, K 8, D 1; 316416 of 316416 rotations x 1 defoci x 1 micrograph(s)
+02:00:12     [tm2d_atomic_polI_256_m1_d1_r8] warm-up: 406 short searches in 30.0 s
+[tm2d_atomic_polI_256_m1_d1_r8] warm-up: 406 short searches in 30.0 s
+02:00:51     [tm2d_atomic_polI_256_m1_d1_r8] trial 1/3: full 39.48 s (316416 xcorr, 8016/s), short 0.08 s (512); steady 8019 xcorr/s
+[tm2d_atomic_polI_256_m1_d1_r8] trial 1/3: full 39.48 s (316416 xcorr, 8016/s), short 0.08 s (512); steady 8019 xcorr/s
+02:01:31     [tm2d_atomic_polI_256_m1_d1_r8] trial 2/3: full 39.51 s (316416 xcorr, 8009/s), short 0.07 s (512); steady 8010 xcorr/s
+[tm2d_atomic_polI_256_m1_d1_r8] trial 2/3: full 39.51 s (316416 xcorr, 8009/s), short 0.07 s (512); steady 8010 xcorr/s
+02:02:10     [tm2d_atomic_polI_256_m1_d1_r8] trial 3/3: full 39.50 s (316416 xcorr, 8010/s), short 0.07 s (512); steady 8011 xcorr/s
+[tm2d_atomic_polI_256_m1_d1_r8] trial 3/3: full 39.50 s (316416 xcorr, 8010/s), short 0.07 s (512); steady 8011 xcorr/s
+02:02:10     [tm2d_atomic_polI_256_m1_d1_r8] detection (z >= 7): 1/1 particles (at the true centers: min z 14.7, min SNR 16.9)
+[tm2d_atomic_polI_256_m1_d1_r8] detection (z >= 7): 1/1 particles (at the true centers: min z 14.7, min SNR 16.9)
+02:02:10     [tm2d_atomic_polI_256_m1_d1_r8] matching 39.50 s (8010 xcorr/s), total 40.89 s (start-up 1.4 s, finish 0.01 s)
+[tm2d_atomic_polI_256_m1_d1_r8] matching 39.50 s (8010 xcorr/s), total 40.89 s (start-up 1.4 s, finish 0.01 s)
+02:02:11     matching 39.50 s, 8010 xcorr/s, total 40.89 s; detection 1/1 INTERFERENCE; wall 151 s
+02:02:11 [5/16] tm2d_atomic_polI_256_m1_d8
+02:02:12     [tm2d_atomic_polI_256_m1_d8] start-up 1.7 s: mode image, K 8, D 8; 316416 of 316416 rotations x 8 defoci x 1 micrograph(s)
+[tm2d_atomic_polI_256_m1_d8] start-up 1.7 s: mode image, K 8, D 8; 316416 of 316416 rotations x 8 defoci x 1 micrograph(s)
+02:02:43     [tm2d_atomic_polI_256_m1_d8] warm-up: 141 short searches in 30.1 s
+[tm2d_atomic_polI_256_m1_d8] warm-up: 141 short searches in 30.1 s
+02:04:53     [tm2d_atomic_polI_256_m1_d8] trial 1/3: full 130.39 s (2531328 xcorr, 19413/s), short 0.21 s (4096); steady 19413 xcorr/s
+[tm2d_atomic_polI_256_m1_d8] trial 1/3: full 130.39 s (2531328 xcorr, 19413/s), short 0.21 s (4096); steady 19413 xcorr/s
+02:07:08     [tm2d_atomic_polI_256_m1_d8] trial 2/3: full 135.11 s (2531328 xcorr, 18736/s), short 0.23 s (4096); steady 18738 xcorr/s
+[tm2d_atomic_polI_256_m1_d8] trial 2/3: full 135.11 s (2531328 xcorr, 18736/s), short 0.23 s (4096); steady 18738 xcorr/s
+02:09:23     [tm2d_atomic_polI_256_m1_d8] trial 3/3: full 134.69 s (2531328 xcorr, 18793/s), short 0.22 s (4096); steady 18794 xcorr/s
+[tm2d_atomic_polI_256_m1_d8] trial 3/3: full 134.69 s (2531328 xcorr, 18793/s), short 0.22 s (4096); steady 18794 xcorr/s
+02:09:23     [tm2d_atomic_polI_256_m1_d8] detection (z >= 7): 1/1 particles (at the true centers: min z 14.7, min SNR 16.9)
+[tm2d_atomic_polI_256_m1_d8] detection (z >= 7): 1/1 particles (at the true centers: min z 14.7, min SNR 16.9)
+02:09:23     [tm2d_atomic_polI_256_m1_d8] matching 134.69 s (18793 xcorr/s), total 136.43 s (start-up 1.7 s, finish 0.03 s)
+[tm2d_atomic_polI_256_m1_d8] matching 134.69 s (18793 xcorr/s), total 136.43 s (start-up 1.7 s, finish 0.03 s)
+02:09:24     matching 134.69 s, 18793 xcorr/s, total 136.43 s; detection 1/1 INTERFERENCE; wall 433 s
+02:09:24 [6/16] tm2d_density_polI_256_m1_d8
+02:09:26     [tm2d_density_polI_256_m1_d8] start-up 2.5 s: mode image, K 8, D 8; 316416 of 316416 rotations x 8 defoci x 1 micrograph(s)
+[tm2d_density_polI_256_m1_d8] start-up 2.5 s: mode image, K 8, D 8; 316416 of 316416 rotations x 8 defoci x 1 micrograph(s)
+02:09:57     [tm2d_density_polI_256_m1_d8] warm-up: 138 short searches in 30.1 s
+[tm2d_density_polI_256_m1_d8] warm-up: 138 short searches in 30.1 s
+02:12:10     [tm2d_density_polI_256_m1_d8] trial 1/3: full 133.13 s (2531328 xcorr, 19014/s), short 0.21 s (4096); steady 19013 xcorr/s
+[tm2d_density_polI_256_m1_d8] trial 1/3: full 133.13 s (2531328 xcorr, 19014/s), short 0.21 s (4096); steady 19013 xcorr/s
+02:14:21     [tm2d_density_polI_256_m1_d8] trial 2/3: full 130.89 s (2531328 xcorr, 19340/s), short 0.22 s (4096); steady 19340 xcorr/s
+[tm2d_density_polI_256_m1_d8] trial 2/3: full 130.89 s (2531328 xcorr, 19340/s), short 0.22 s (4096); steady 19340 xcorr/s
+02:16:20     [tm2d_density_polI_256_m1_d8] trial 3/3: full 119.13 s (2531328 xcorr, 21249/s), short 0.19 s (4096); steady 21249 xcorr/s
+[tm2d_density_polI_256_m1_d8] trial 3/3: full 119.13 s (2531328 xcorr, 21249/s), short 0.19 s (4096); steady 21249 xcorr/s
+02:16:20     [tm2d_density_polI_256_m1_d8] detection (z >= 7): 1/1 particles (at the true centers: min z 11.3, min SNR 13.9)
+[tm2d_density_polI_256_m1_d8] detection (z >= 7): 1/1 particles (at the true centers: min z 11.3, min SNR 13.9)
+02:16:20     [tm2d_density_polI_256_m1_d8] matching 130.89 s (19340 xcorr/s), total 133.40 s (start-up 2.5 s, finish 0.02 s)
+[tm2d_density_polI_256_m1_d8] matching 130.89 s (19340 xcorr/s), total 133.40 s (start-up 2.5 s, finish 0.02 s)
+02:16:21     matching 130.89 s, 19340 xcorr/s, total 133.40 s; detection 1/1 INTERFERENCE; wall 417 s
+02:16:21 [7/16] tm2d_density_polI_256_m1_d8_r8
+02:16:23     [tm2d_density_polI_256_m1_d8_r8] start-up 2.4 s: mode image, K 8, D 8; 316416 of 316416 rotations x 8 defoci x 1 micrograph(s)
+[tm2d_density_polI_256_m1_d8_r8] start-up 2.4 s: mode image, K 8, D 8; 316416 of 316416 rotations x 8 defoci x 1 micrograph(s)
+02:16:53     [tm2d_density_polI_256_m1_d8_r8] warm-up: 206 short searches in 30.1 s
+[tm2d_density_polI_256_m1_d8_r8] warm-up: 206 short searches in 30.1 s
+02:18:22     [tm2d_density_polI_256_m1_d8_r8] trial 1/3: full 88.17 s (2531328 xcorr, 28709/s), short 0.14 s (4096); steady 28710 xcorr/s
+[tm2d_density_polI_256_m1_d8_r8] trial 1/3: full 88.17 s (2531328 xcorr, 28709/s), short 0.14 s (4096); steady 28710 xcorr/s
+02:19:50     [tm2d_density_polI_256_m1_d8_r8] trial 2/3: full 88.25 s (2531328 xcorr, 28684/s), short 0.15 s (4096); steady 28685 xcorr/s
+[tm2d_density_polI_256_m1_d8_r8] trial 2/3: full 88.25 s (2531328 xcorr, 28684/s), short 0.15 s (4096); steady 28685 xcorr/s
+02:21:19     [tm2d_density_polI_256_m1_d8_r8] trial 3/3: full 88.46 s (2531328 xcorr, 28616/s), short 0.15 s (4096); steady 28617 xcorr/s
+[tm2d_density_polI_256_m1_d8_r8] trial 3/3: full 88.46 s (2531328 xcorr, 28616/s), short 0.15 s (4096); steady 28617 xcorr/s
+02:21:19     [tm2d_density_polI_256_m1_d8_r8] detection (z >= 7): 1/1 particles (at the true centers: min z 11.3, min SNR 13.9)
+[tm2d_density_polI_256_m1_d8_r8] detection (z >= 7): 1/1 particles (at the true centers: min z 11.3, min SNR 13.9)
+02:21:19     [tm2d_density_polI_256_m1_d8_r8] matching 88.25 s (28684 xcorr/s), total 90.61 s (start-up 2.4 s, finish 0.01 s)
+[tm2d_density_polI_256_m1_d8_r8] matching 88.25 s (28684 xcorr/s), total 90.61 s (start-up 2.4 s, finish 0.01 s)
+02:21:19     matching 88.25 s, 28684 xcorr/s, total 90.61 s; detection 1/1 INTERFERENCE; wall 298 s
+02:21:19 [8/16] tm2d_atomic_polI_256_m1_d8_r8
+02:21:21     [tm2d_atomic_polI_256_m1_d8_r8] start-up 1.8 s: mode image, K 8, D 8; 316416 of 316416 rotations x 8 defoci x 1 micrograph(s)
+[tm2d_atomic_polI_256_m1_d8_r8] start-up 1.8 s: mode image, K 8, D 8; 316416 of 316416 rotations x 8 defoci x 1 micrograph(s)
+02:21:51     [tm2d_atomic_polI_256_m1_d8_r8] warm-up: 190 short searches in 30.1 s
+[tm2d_atomic_polI_256_m1_d8_r8] warm-up: 190 short searches in 30.1 s
+02:23:24     [tm2d_atomic_polI_256_m1_d8_r8] trial 1/3: full 92.72 s (2531328 xcorr, 27302/s), short 0.16 s (4096); steady 27303 xcorr/s
+[tm2d_atomic_polI_256_m1_d8_r8] trial 1/3: full 92.72 s (2531328 xcorr, 27302/s), short 0.16 s (4096); steady 27303 xcorr/s
+02:24:57     [tm2d_atomic_polI_256_m1_d8_r8] trial 2/3: full 92.86 s (2531328 xcorr, 27260/s), short 0.16 s (4096); steady 27263 xcorr/s
+[tm2d_atomic_polI_256_m1_d8_r8] trial 2/3: full 92.86 s (2531328 xcorr, 27260/s), short 0.16 s (4096); steady 27263 xcorr/s
+02:26:30     [tm2d_atomic_polI_256_m1_d8_r8] trial 3/3: full 92.93 s (2531328 xcorr, 27240/s), short 0.16 s (4096); steady 27242 xcorr/s
+[tm2d_atomic_polI_256_m1_d8_r8] trial 3/3: full 92.93 s (2531328 xcorr, 27240/s), short 0.16 s (4096); steady 27242 xcorr/s
+02:26:30     [tm2d_atomic_polI_256_m1_d8_r8] detection (z >= 7): 1/1 particles (at the true centers: min z 14.7, min SNR 16.9)
+[tm2d_atomic_polI_256_m1_d8_r8] detection (z >= 7): 1/1 particles (at the true centers: min z 14.7, min SNR 16.9)
+02:26:30     [tm2d_atomic_polI_256_m1_d8_r8] matching 92.86 s (27260 xcorr/s), total 94.68 s (start-up 1.8 s, finish 0.01 s)
+[tm2d_atomic_polI_256_m1_d8_r8] matching 92.86 s (27260 xcorr/s), total 94.68 s (start-up 1.8 s, finish 0.01 s)
+02:26:30     matching 92.86 s, 27260 xcorr/s, total 94.68 s; detection 1/1 INTERFERENCE; wall 311 s
+02:26:30 [9/16] tm2d_atomic_polI_256_m8_d1
+02:26:32     [tm2d_atomic_polI_256_m8_d1] start-up 1.7 s: mode image, K 8, D 1; 316416 of 316416 rotations x 1 defoci x 8 micrograph(s)
+[tm2d_atomic_polI_256_m8_d1] start-up 1.7 s: mode image, K 8, D 1; 316416 of 316416 rotations x 1 defoci x 8 micrograph(s)
+02:27:02     [tm2d_atomic_polI_256_m8_d1] warm-up: 142 short searches in 30.0 s
+[tm2d_atomic_polI_256_m8_d1] warm-up: 142 short searches in 30.0 s
+02:29:03     [tm2d_atomic_polI_256_m8_d1] trial 1/3: full 121.14 s (2531328 xcorr, 20896/s), short 0.21 s (4096); steady 20897 xcorr/s
+[tm2d_atomic_polI_256_m8_d1] trial 1/3: full 121.14 s (2531328 xcorr, 20896/s), short 0.21 s (4096); steady 20897 xcorr/s
+02:31:05     [tm2d_atomic_polI_256_m8_d1] trial 2/3: full 121.27 s (2531328 xcorr, 20874/s), short 0.21 s (4096); steady 20876 xcorr/s
+[tm2d_atomic_polI_256_m8_d1] trial 2/3: full 121.27 s (2531328 xcorr, 20874/s), short 0.21 s (4096); steady 20876 xcorr/s
+02:33:06     [tm2d_atomic_polI_256_m8_d1] trial 3/3: full 120.88 s (2531328 xcorr, 20941/s), short 0.21 s (4096); steady 20944 xcorr/s
+[tm2d_atomic_polI_256_m8_d1] trial 3/3: full 120.88 s (2531328 xcorr, 20941/s), short 0.21 s (4096); steady 20944 xcorr/s
+02:33:06     [tm2d_atomic_polI_256_m8_d1] detection (z >= 7): 8/8 particles (at the true centers: min z 11.8, min SNR 13.4)
+[tm2d_atomic_polI_256_m8_d1] detection (z >= 7): 8/8 particles (at the true centers: min z 11.8, min SNR 13.4)
+02:33:06     [tm2d_atomic_polI_256_m8_d1] matching 121.14 s (20896 xcorr/s), total 122.85 s (start-up 1.7 s, finish 0.03 s)
+[tm2d_atomic_polI_256_m8_d1] matching 121.14 s (20896 xcorr/s), total 122.85 s (start-up 1.7 s, finish 0.03 s)
+02:33:06     matching 121.14 s, 20896 xcorr/s, total 122.85 s; detection 8/8 INTERFERENCE; wall 396 s
+02:33:06 [10/16] tm2d_density_polI_256_m8_d1
+02:33:09     [tm2d_density_polI_256_m8_d1] start-up 2.3 s: mode image, K 8, D 1; 316416 of 316416 rotations x 1 defoci x 8 micrograph(s)
+[tm2d_density_polI_256_m8_d1] start-up 2.3 s: mode image, K 8, D 1; 316416 of 316416 rotations x 1 defoci x 8 micrograph(s)
+02:33:39     [tm2d_density_polI_256_m8_d1] warm-up: 156 short searches in 30.1 s
+[tm2d_density_polI_256_m8_d1] warm-up: 156 short searches in 30.1 s
+02:35:36     [tm2d_density_polI_256_m8_d1] trial 1/3: full 117.03 s (2531328 xcorr, 21629/s), short 0.19 s (4096); steady 21629 xcorr/s
+[tm2d_density_polI_256_m8_d1] trial 1/3: full 117.03 s (2531328 xcorr, 21629/s), short 0.19 s (4096); steady 21629 xcorr/s
+02:37:33     [tm2d_density_polI_256_m8_d1] trial 2/3: full 117.09 s (2531328 xcorr, 21618/s), short 0.19 s (4096); steady 21618 xcorr/s
+[tm2d_density_polI_256_m8_d1] trial 2/3: full 117.09 s (2531328 xcorr, 21618/s), short 0.19 s (4096); steady 21618 xcorr/s
+02:39:31     [tm2d_density_polI_256_m8_d1] trial 3/3: full 117.51 s (2531328 xcorr, 21541/s), short 0.19 s (4096); steady 21541 xcorr/s
+[tm2d_density_polI_256_m8_d1] trial 3/3: full 117.51 s (2531328 xcorr, 21541/s), short 0.19 s (4096); steady 21541 xcorr/s
+02:39:31     [tm2d_density_polI_256_m8_d1] detection (z >= 7): 8/8 particles (at the true centers: min z 10.1, min SNR 12.1)
+[tm2d_density_polI_256_m8_d1] detection (z >= 7): 8/8 particles (at the true centers: min z 10.1, min SNR 12.1)
+02:39:31     [tm2d_density_polI_256_m8_d1] matching 117.09 s (21618 xcorr/s), total 119.38 s (start-up 2.3 s, finish 0.01 s)
+[tm2d_density_polI_256_m8_d1] matching 117.09 s (21618 xcorr/s), total 119.38 s (start-up 2.3 s, finish 0.01 s)
+02:39:31     matching 117.09 s, 21618 xcorr/s, total 119.38 s; detection 8/8 INTERFERENCE; wall 385 s
+02:39:31 [11/16] tm2d_density_polI_256_m8_d1_r8
+02:39:33     [tm2d_density_polI_256_m8_d1_r8] start-up 2.0 s: mode image, K 8, D 1; 316416 of 316416 rotations x 1 defoci x 8 micrograph(s)
+[tm2d_density_polI_256_m8_d1_r8] start-up 2.0 s: mode image, K 8, D 1; 316416 of 316416 rotations x 1 defoci x 8 micrograph(s)
+02:40:03     [tm2d_density_polI_256_m8_d1_r8] warm-up: 233 short searches in 30.1 s
+[tm2d_density_polI_256_m8_d1_r8] warm-up: 233 short searches in 30.1 s
+02:41:21     [tm2d_density_polI_256_m8_d1_r8] trial 1/3: full 77.21 s (2531328 xcorr, 32785/s), short 0.13 s (4096); steady 32787 xcorr/s
+[tm2d_density_polI_256_m8_d1_r8] trial 1/3: full 77.21 s (2531328 xcorr, 32785/s), short 0.13 s (4096); steady 32787 xcorr/s
+02:42:38     [tm2d_density_polI_256_m8_d1_r8] trial 2/3: full 77.11 s (2531328 xcorr, 32829/s), short 0.13 s (4096); steady 32829 xcorr/s
+[tm2d_density_polI_256_m8_d1_r8] trial 2/3: full 77.11 s (2531328 xcorr, 32829/s), short 0.13 s (4096); steady 32829 xcorr/s
+02:43:55     [tm2d_density_polI_256_m8_d1_r8] trial 3/3: full 77.15 s (2531328 xcorr, 32810/s), short 0.13 s (4096); steady 32811 xcorr/s
+[tm2d_density_polI_256_m8_d1_r8] trial 3/3: full 77.15 s (2531328 xcorr, 32810/s), short 0.13 s (4096); steady 32811 xcorr/s
+02:43:55     [tm2d_density_polI_256_m8_d1_r8] detection (z >= 7): 8/8 particles (at the true centers: min z 10.1, min SNR 12.1)
+[tm2d_density_polI_256_m8_d1_r8] detection (z >= 7): 8/8 particles (at the true centers: min z 10.1, min SNR 12.1)
+02:43:55     [tm2d_density_polI_256_m8_d1_r8] matching 77.15 s (32810 xcorr/s), total 79.16 s (start-up 2.0 s, finish 0.01 s)
+[tm2d_density_polI_256_m8_d1_r8] matching 77.15 s (32810 xcorr/s), total 79.16 s (start-up 2.0 s, finish 0.01 s)
+02:43:55     matching 77.15 s, 32810 xcorr/s, total 79.16 s; detection 8/8 INTERFERENCE; wall 264 s
+02:43:55 [12/16] tm2d_atomic_polI_256_m8_d1_r8
+02:43:57     [tm2d_atomic_polI_256_m8_d1_r8] start-up 1.7 s: mode image, K 8, D 1; 316416 of 316416 rotations x 1 defoci x 8 micrograph(s)
+[tm2d_atomic_polI_256_m8_d1_r8] start-up 1.7 s: mode image, K 8, D 1; 316416 of 316416 rotations x 1 defoci x 8 micrograph(s)
+02:44:27     [tm2d_atomic_polI_256_m8_d1_r8] warm-up: 211 short searches in 30.1 s
+[tm2d_atomic_polI_256_m8_d1_r8] warm-up: 211 short searches in 30.1 s
+02:45:49     [tm2d_atomic_polI_256_m8_d1_r8] trial 1/3: full 82.02 s (2531328 xcorr, 30862/s), short 0.14 s (4096); steady 30866 xcorr/s
+[tm2d_atomic_polI_256_m8_d1_r8] trial 1/3: full 82.02 s (2531328 xcorr, 30862/s), short 0.14 s (4096); steady 30866 xcorr/s
+02:47:12     [tm2d_atomic_polI_256_m8_d1_r8] trial 2/3: full 82.04 s (2531328 xcorr, 30855/s), short 0.14 s (4096); steady 30858 xcorr/s
+[tm2d_atomic_polI_256_m8_d1_r8] trial 2/3: full 82.04 s (2531328 xcorr, 30855/s), short 0.14 s (4096); steady 30858 xcorr/s
+02:48:34     [tm2d_atomic_polI_256_m8_d1_r8] trial 3/3: full 81.82 s (2531328 xcorr, 30940/s), short 0.14 s (4096); steady 30944 xcorr/s
+[tm2d_atomic_polI_256_m8_d1_r8] trial 3/3: full 81.82 s (2531328 xcorr, 30940/s), short 0.14 s (4096); steady 30944 xcorr/s
+02:48:34     [tm2d_atomic_polI_256_m8_d1_r8] detection (z >= 7): 8/8 particles (at the true centers: min z 11.8, min SNR 13.4)
+[tm2d_atomic_polI_256_m8_d1_r8] detection (z >= 7): 8/8 particles (at the true centers: min z 11.8, min SNR 13.4)
+02:48:34     [tm2d_atomic_polI_256_m8_d1_r8] matching 82.02 s (30862 xcorr/s), total 83.74 s (start-up 1.7 s, finish 0.01 s)
+[tm2d_atomic_polI_256_m8_d1_r8] matching 82.02 s (30862 xcorr/s), total 83.74 s (start-up 1.7 s, finish 0.01 s)
+02:48:34     matching 82.02 s, 30862 xcorr/s, total 83.74 s; detection 8/8 INTERFERENCE; wall 278 s
+02:48:34 [13/16] tm2d_atomic_polI_256_m8_d8
+02:48:38     [tm2d_atomic_polI_256_m8_d8] start-up 4.1 s: mode image, K 8, D 8; 316416 of 316416 rotations x 8 defoci x 8 micrograph(s)
+[tm2d_atomic_polI_256_m8_d8] start-up 4.1 s: mode image, K 8, D 8; 316416 of 316416 rotations x 8 defoci x 8 micrograph(s)
+02:49:09     [tm2d_atomic_polI_256_m8_d8] warm-up: 28 short searches in 30.9 s
+[tm2d_atomic_polI_256_m8_d8] warm-up: 28 short searches in 30.9 s
+03:00:27     [tm2d_atomic_polI_256_m8_d8] trial 1/3: full 676.80 s (20250624 xcorr, 29921/s), short 1.12 s (32768); steady 29922 xcorr/s
+[tm2d_atomic_polI_256_m8_d8] trial 1/3: full 676.80 s (20250624 xcorr, 29921/s), short 1.12 s (32768); steady 29922 xcorr/s
+03:11:46     [tm2d_atomic_polI_256_m8_d8] trial 2/3: full 678.12 s (20250624 xcorr, 29863/s), short 1.10 s (32768); steady 29863 xcorr/s
+[tm2d_atomic_polI_256_m8_d8] trial 2/3: full 678.12 s (20250624 xcorr, 29863/s), short 1.10 s (32768); steady 29863 xcorr/s
+03:23:05     [tm2d_atomic_polI_256_m8_d8] trial 3/3: full 678.15 s (20250624 xcorr, 29862/s), short 1.10 s (32768); steady 29862 xcorr/s
+[tm2d_atomic_polI_256_m8_d8] trial 3/3: full 678.15 s (20250624 xcorr, 29862/s), short 1.10 s (32768); steady 29862 xcorr/s
+03:23:05     [tm2d_atomic_polI_256_m8_d8] detection (z >= 7): 8/8 particles (at the true centers: min z 11.9, min SNR 13.4)
+[tm2d_atomic_polI_256_m8_d8] detection (z >= 7): 8/8 particles (at the true centers: min z 11.9, min SNR 13.4)
+03:23:05     [tm2d_atomic_polI_256_m8_d8] matching 678.12 s (29863 xcorr/s), total 682.23 s (start-up 4.1 s, finish 0.03 s)
+[tm2d_atomic_polI_256_m8_d8] matching 678.12 s (29863 xcorr/s), total 682.23 s (start-up 4.1 s, finish 0.03 s)
+03:23:06     matching 678.12 s, 29863 xcorr/s, total 682.23 s; detection 8/8 INTERFERENCE; wall 2072 s
+03:23:06 [14/16] tm2d_density_polI_256_m8_d8
+03:23:10     [tm2d_density_polI_256_m8_d8] start-up 4.7 s: mode image, K 8, D 8; 316416 of 316416 rotations x 8 defoci x 8 micrograph(s)
+[tm2d_density_polI_256_m8_d8] start-up 4.7 s: mode image, K 8, D 8; 316416 of 316416 rotations x 8 defoci x 8 micrograph(s)
+03:23:41     [tm2d_density_polI_256_m8_d8] warm-up: 28 short searches in 30.8 s
+[tm2d_density_polI_256_m8_d8] warm-up: 28 short searches in 30.8 s
+03:35:02     [tm2d_density_polI_256_m8_d8] trial 1/3: full 679.61 s (20250624 xcorr, 29798/s), short 1.09 s (32768); steady 29797 xcorr/s
+[tm2d_density_polI_256_m8_d8] trial 1/3: full 679.61 s (20250624 xcorr, 29798/s), short 1.09 s (32768); steady 29797 xcorr/s
+03:46:23     [tm2d_density_polI_256_m8_d8] trial 2/3: full 679.80 s (20250624 xcorr, 29789/s), short 1.15 s (32768); steady 29792 xcorr/s
+[tm2d_density_polI_256_m8_d8] trial 2/3: full 679.80 s (20250624 xcorr, 29789/s), short 1.15 s (32768); steady 29792 xcorr/s
+03:57:45     [tm2d_density_polI_256_m8_d8] trial 3/3: full 681.26 s (20250624 xcorr, 29725/s), short 1.10 s (32768); steady 29725 xcorr/s
+[tm2d_density_polI_256_m8_d8] trial 3/3: full 681.26 s (20250624 xcorr, 29725/s), short 1.10 s (32768); steady 29725 xcorr/s
+03:57:45     [tm2d_density_polI_256_m8_d8] detection (z >= 7): 8/8 particles (at the true centers: min z 10.1, min SNR 12.1)
+[tm2d_density_polI_256_m8_d8] detection (z >= 7): 8/8 particles (at the true centers: min z 10.1, min SNR 12.1)
+03:57:45     [tm2d_density_polI_256_m8_d8] matching 679.80 s (29789 xcorr/s), total 684.49 s (start-up 4.7 s, finish 0.01 s)
+[tm2d_density_polI_256_m8_d8] matching 679.80 s (29789 xcorr/s), total 684.49 s (start-up 4.7 s, finish 0.01 s)
+03:57:46     matching 679.80 s, 29789 xcorr/s, total 684.49 s; detection 8/8 INTERFERENCE; wall 2080 s
+03:57:46 [15/16] tm2d_density_polI_256_m8_d8_r8
+03:57:50     [tm2d_density_polI_256_m8_d8_r8] start-up 4.5 s: mode image, K 8, D 8; 316416 of 316416 rotations x 8 defoci x 8 micrograph(s)
+[tm2d_density_polI_256_m8_d8_r8] start-up 4.5 s: mode image, K 8, D 8; 316416 of 316416 rotations x 8 defoci x 8 micrograph(s)
+03:58:21     [tm2d_density_polI_256_m8_d8_r8] warm-up: 41 short searches in 30.6 s
+[tm2d_density_polI_256_m8_d8_r8] warm-up: 41 short searches in 30.6 s
+04:05:59     [tm2d_density_polI_256_m8_d8_r8] trial 1/3: full 457.88 s (20250624 xcorr, 44227/s), short 0.74 s (32768); steady 44227 xcorr/s
+[tm2d_density_polI_256_m8_d8_r8] trial 1/3: full 457.88 s (20250624 xcorr, 44227/s), short 0.74 s (32768); steady 44227 xcorr/s
+04:13:38     [tm2d_density_polI_256_m8_d8_r8] trial 2/3: full 458.30 s (20250624 xcorr, 44186/s), short 0.74 s (32768); steady 44186 xcorr/s
+[tm2d_density_polI_256_m8_d8_r8] trial 2/3: full 458.30 s (20250624 xcorr, 44186/s), short 0.74 s (32768); steady 44186 xcorr/s
+04:21:17     [tm2d_density_polI_256_m8_d8_r8] trial 3/3: full 458.34 s (20250624 xcorr, 44183/s), short 0.74 s (32768); steady 44183 xcorr/s
+[tm2d_density_polI_256_m8_d8_r8] trial 3/3: full 458.34 s (20250624 xcorr, 44183/s), short 0.74 s (32768); steady 44183 xcorr/s
+04:21:17     [tm2d_density_polI_256_m8_d8_r8] detection (z >= 7): 8/8 particles (at the true centers: min z 10.1, min SNR 12.1)
+[tm2d_density_polI_256_m8_d8_r8] detection (z >= 7): 8/8 particles (at the true centers: min z 10.1, min SNR 12.1)
+04:21:17     [tm2d_density_polI_256_m8_d8_r8] matching 458.30 s (44186 xcorr/s), total 462.81 s (start-up 4.5 s, finish 0.00 s)
+[tm2d_density_polI_256_m8_d8_r8] matching 458.30 s (44186 xcorr/s), total 462.81 s (start-up 4.5 s, finish 0.00 s)
+04:21:18     matching 458.30 s, 44186 xcorr/s, total 462.81 s; detection 8/8 INTERFERENCE; wall 1412 s
+04:21:18 [16/16] tm2d_atomic_polI_256_m8_d8_r8
+04:21:22     [tm2d_atomic_polI_256_m8_d8_r8] start-up 4.2 s: mode image, K 8, D 8; 316416 of 316416 rotations x 8 defoci x 8 micrograph(s)
+[tm2d_atomic_polI_256_m8_d8_r8] start-up 4.2 s: mode image, K 8, D 8; 316416 of 316416 rotations x 8 defoci x 8 micrograph(s)
+04:21:52     [tm2d_atomic_polI_256_m8_d8_r8] warm-up: 40 short searches in 30.3 s
+[tm2d_atomic_polI_256_m8_d8_r8] warm-up: 40 short searches in 30.3 s
+04:29:37     [tm2d_atomic_polI_256_m8_d8_r8] trial 1/3: full 464.46 s (20250624 xcorr, 43601/s), short 0.76 s (32768); steady 43601 xcorr/s
+[tm2d_atomic_polI_256_m8_d8_r8] trial 1/3: full 464.46 s (20250624 xcorr, 43601/s), short 0.76 s (32768); steady 43601 xcorr/s
+04:37:23     [tm2d_atomic_polI_256_m8_d8_r8] trial 2/3: full 465.07 s (20250624 xcorr, 43543/s), short 0.76 s (32768); steady 43543 xcorr/s
+[tm2d_atomic_polI_256_m8_d8_r8] trial 2/3: full 465.07 s (20250624 xcorr, 43543/s), short 0.76 s (32768); steady 43543 xcorr/s
+04:45:09     [tm2d_atomic_polI_256_m8_d8_r8] trial 3/3: full 464.84 s (20250624 xcorr, 43565/s), short 0.76 s (32768); steady 43566 xcorr/s
+[tm2d_atomic_polI_256_m8_d8_r8] trial 3/3: full 464.84 s (20250624 xcorr, 43565/s), short 0.76 s (32768); steady 43566 xcorr/s
+04:45:09     [tm2d_atomic_polI_256_m8_d8_r8] detection (z >= 7): 8/8 particles (at the true centers: min z 11.9, min SNR 13.4)
+[tm2d_atomic_polI_256_m8_d8_r8] detection (z >= 7): 8/8 particles (at the true centers: min z 11.9, min SNR 13.4)
+04:45:09     [tm2d_atomic_polI_256_m8_d8_r8] matching 464.84 s (43565 xcorr/s), total 469.06 s (start-up 4.2 s, finish 0.00 s)
+[tm2d_atomic_polI_256_m8_d8_r8] matching 464.84 s (43565 xcorr/s), total 469.06 s (start-up 4.2 s, finish 0.00 s)
+04:45:09     matching 464.84 s, 43565 xcorr/s, total 469.06 s; detection 8/8 INTERFERENCE; wall 1432 s
+04:45:09 done: ~/GitHub/tm2d-speedup/tm2d_perf_test/work/M2_airy_20261203-0152/summary.txt

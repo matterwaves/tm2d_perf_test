@@ -1,0 +1,4055 @@
+{
+ "schema": 1,
+ "machine": "M2",
+ "meta": {
+  "machine": "M2",
+  "host": "airy",
+  "platform": "macOS-26.3.1-arm64-arm-64bit",
+  "started_at": "2026-12-03T01:52:35+01:00",
+  "argv": [
+   "run_M2.py"
+  ],
+  "full_protocol": true,
+  "defaults": {
+   "trials": {
+    "256": 3
+   },
+   "warmup_s": {
+    "256": 30.0
+   },
+   "max_rotations": {
+    "256": 0
+   },
+   "n_small": 512,
+   "K": null
+  },
+  "tm2d_tree": null,
+  "vk_device": 0,
+  "perf_test_git": {
+   "commit": "d98cbf36441102c62c61f344a9b403801b04e64a",
+   "modified_files": 0
+  },
+  "monitor": {
+   "system_profiler": "Hardware:\n\n    Hardware Overview:\n\n      Model Name: MacBook Air\n      Model Identifier: Mac14,15\n      Model Number: MQKQ3LL/A\n      Chip: Apple M2\n      Total Number of Cores: 8 (4 Performance and 4 Efficiency)\n      Memory: 8 GB\n      System Firmware Version: 13822.81.10\n      OS Loader Version: 13822.81.10\n      Activation Lock Status: Disabled\n\nGraphics/Displays:\n\n    Apple M2:\n\n      Chipset Model: Apple M2\n      Type: GPU\n      Bus: Built-In\n      Total Number of Cores: 10\n      Vendor: Apple (0x106b)\n      Metal Support: Metal 4\n      Displays:\n        Color LCD:\n          Display Type: Built-in Liquid Retina Display\n          Resolution: 2880 x 1864 Retina\n          Main Display: Yes\n          Mirror: Off\n          Online: Yes\n          Automatically Adjust Brightness: Yes\n          Connection Type: Internal\n",
+   "power_source": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=22413411)\t80%; AC attached; not charging present: true"
+  },
+  "tm2d_env": {
+   "python": "3.11.18",
+   "numpy": "2.4.6",
+   "vkdispatch": "0.1.0",
+   "tm2d_file": "~/GitHub/tm2d-speedup/tm2d/tm2d/__init__.py",
+   "tm2d_git": {
+    "commit": "1e3c458da97cac0c48dd712f87110b967dde30ae",
+    "branch": "main",
+    "modified_files": 0
+   },
+   "tm2d_utils_file": "~/GitHub/tm2d-speedup/tm2d-utils/tm2d_utils/__init__.py",
+   "tm2d_utils_git": {
+    "commit": "927396ca52a1a982eabf25d89787f3c4cd1219a1",
+    "branch": "main",
+    "modified_files": 0
+   },
+   "vk_devices": [
+    {
+     "index": 0,
+     "name": "Apple M2",
+     "uuid": "<removed>"
+    }
+   ]
+  },
+  "simulations": {
+   "sim_256_polI": {
+    "molecule": "polI",
+    "structure": "4c3h.pdb",
+    "symmetry": "C1",
+    "pixel_size_A": 1.5,
+    "size": 256,
+    "template_box": 256,
+    "count": 8,
+    "dose_e_per_A2": 50.0,
+    "extra_noise_rel_var": 25.0,
+    "seed": 0,
+    "rng": "numpy.random.default_rng(seed), PCG64; per image: particle centers, rotation indices, noise field (see simlib.SEED)",
+    "defocus_A": 12000.0,
+    "ctf": "tm2d_utils.ctf_like_krios",
+    "pose_pool": 1024,
+    "ang_step_deg": 3.5,
+    "device": "Apple M2",
+    "software": {
+     "numpy": "2.4.6",
+     "vkdispatch": "0.1.0",
+     "tm2d": {
+      "file": "~/GitHub/tm2d-speedup/tm2d/tm2d/__init__.py",
+      "git": {
+       "commit": "1e3c458da97cac0c48dd712f87110b967dde30ae",
+       "modified_files": 0
+      }
+     },
+     "tm2d_utils": {
+      "file": "~/GitHub/tm2d-speedup/tm2d-utils/tm2d_utils/__init__.py",
+      "git": {
+       "commit": "927396ca52a1a982eabf25d89787f3c4cd1219a1",
+       "modified_files": 0
+      }
+     },
+     "tm2d_perf_test": {
+      "git": {
+       "commit": "d98cbf36441102c62c61f344a9b403801b04e64a",
+       "modified_files": 0
+      }
+     }
+    },
+    "sha256_data": {
+     "sim_256_polI.mrc": "cf7a47e1b45513078aec2709c10c980347f9ed0124b0c6f261a1c01086d0b739",
+     "density_polI_256.mrc": "391675a220ba02b22343501797892997c5a6eddbbb6f4580c356bf84dcb59911",
+     "rotations_C1.npy": "1939157fe6c9ec703d88e196f96f867b45f79194d93a16da03fea3e9540cb31d",
+     "4c3h.pdb": "5cf04d956a8696ad493c73008920ba0e40b707ef3105d7ad63e5c0fb9c2d0d6a"
+    }
+   }
+  },
+  "configs": [
+   "tm2d_atomic_polI_256_m1_d1",
+   "tm2d_density_polI_256_m1_d1",
+   "tm2d_density_polI_256_m1_d1_r8",
+   "tm2d_atomic_polI_256_m1_d1_r8",
+   "tm2d_atomic_polI_256_m1_d8",
+   "tm2d_density_polI_256_m1_d8",
+   "tm2d_density_polI_256_m1_d8_r8",
+   "tm2d_atomic_polI_256_m1_d8_r8",
+   "tm2d_atomic_polI_256_m8_d1",
+   "tm2d_density_polI_256_m8_d1",
+   "tm2d_density_polI_256_m8_d1_r8",
+   "tm2d_atomic_polI_256_m8_d1_r8",
+   "tm2d_atomic_polI_256_m8_d8",
+   "tm2d_density_polI_256_m8_d8",
+   "tm2d_density_polI_256_m8_d8_r8",
+   "tm2d_atomic_polI_256_m8_d8_r8"
+  ],
+  "finished_at": "2026-12-03T04:45:09+01:00"
+ },
+ "work_dir": "work/M2_airy_20261203-0152",
+ "configurations": [
+  {
+   "config": {
+    "name": "tm2d_atomic_polI_256_m1_d1",
+    "program": "tm2d",
+    "template": "atomic",
+    "molecule": "polI",
+    "symmetry": "C1",
+    "size": 256,
+    "box": 256,
+    "mics": 1,
+    "defoci": 1,
+    "output_radius": 0,
+    "n_small": 512,
+    "K": null,
+    "trials": 3,
+    "warmup_s": 30.0,
+    "max_rotations": 0,
+    "vk_device": 0,
+    "tm2d_tree": null,
+    "out": "~/GitHub/tm2d-speedup/tm2d_perf_test/work/M2_airy_20261203-0152/tm2d_atomic_polI_256_m1_d1.json"
+   },
+   "program": "tm2d",
+   "tm2d_file": "~/GitHub/tm2d-speedup/tm2d/tm2d/__init__.py",
+   "tm2d_git": {
+    "commit": "1e3c458da97cac0c48dd712f87110b967dde30ae",
+    "branch": "main",
+    "modified_files": 0
+   },
+   "tm2d_utils_git": {
+    "commit": "927396ca52a1a982eabf25d89787f3c4cd1219a1",
+    "branch": "main",
+    "modified_files": 0
+   },
+   "vkdispatch": "0.1.0",
+   "device": "Apple M2",
+   "plan": {
+    "mode": "image",
+    "K": 8,
+    "D": 1,
+    "K_fallbacks": [],
+    "edges_excluded": false
+   },
+   "rotations_full": 316416,
+   "rotations_run": 316416,
+   "rotations_short": 512,
+   "pixel_size_A": 1.5,
+   "simulation": {
+    "molecule": "polI",
+    "structure": "4c3h.pdb",
+    "symmetry": "C1",
+    "pixel_size_A": 1.5,
+    "size": 256,
+    "template_box": 256,
+    "count": 8,
+    "dose_e_per_A2": 50.0,
+    "extra_noise_rel_var": 25.0,
+    "seed": 0,
+    "rng": "numpy.random.default_rng(seed), PCG64; per image: particle centers, rotation indices, noise field (see simlib.SEED)",
+    "defocus_A": 12000.0,
+    "ctf": "tm2d_utils.ctf_like_krios",
+    "pose_pool": 1024,
+    "ang_step_deg": 3.5,
+    "device": "Apple M2",
+    "software": {
+     "numpy": "2.4.6",
+     "vkdispatch": "0.1.0",
+     "tm2d": {
+      "file": "~/GitHub/tm2d-speedup/tm2d/tm2d/__init__.py",
+      "git": {
+       "commit": "1e3c458da97cac0c48dd712f87110b967dde30ae",
+       "modified_files": 0
+      }
+     },
+     "tm2d_utils": {
+      "file": "~/GitHub/tm2d-speedup/tm2d-utils/tm2d_utils/__init__.py",
+      "git": {
+       "commit": "927396ca52a1a982eabf25d89787f3c4cd1219a1",
+       "modified_files": 0
+      }
+     },
+     "tm2d_perf_test": {
+      "git": {
+       "commit": "d98cbf36441102c62c61f344a9b403801b04e64a",
+       "modified_files": 0
+      }
+     }
+    },
+    "sha256_data": {
+     "sim_256_polI.mrc": "cf7a47e1b45513078aec2709c10c980347f9ed0124b0c6f261a1c01086d0b739",
+     "density_polI_256.mrc": "391675a220ba02b22343501797892997c5a6eddbbb6f4580c356bf84dcb59911",
+     "rotations_C1.npy": "1939157fe6c9ec703d88e196f96f867b45f79194d93a16da03fea3e9540cb31d",
+     "4c3h.pdb": "5cf04d956a8696ad493c73008920ba0e40b707ef3105d7ad63e5c0fb9c2d0d6a"
+    }
+   },
+   "timing": {
+    "warmup_runs": 397,
+    "warmup_s": 30.03716206550598,
+    "trials": [
+     {
+      "T_s": 41.33641087502474,
+      "N_xcorr": 316416,
+      "t_s": 0.09051083400845528,
+      "n_xcorr": 512,
+      "steady_xcorr_per_s": 7659.040042424936,
+      "spans": {
+       "short": [
+        1796259187.758636,
+        1796259187.8491561
+       ],
+       "full": [
+        1796259187.8505752,
+        1796259229.1869178
+       ]
+      }
+     },
+     {
+      "T_s": 40.452342749980744,
+      "N_xcorr": 316416,
+      "t_s": 0.07414137502200902,
+      "n_xcorr": 512,
+      "steady_xcorr_per_s": 7823.6273346220305,
+      "spans": {
+       "short": [
+        1796259229.1886878,
+        1796259229.262839
+       ],
+       "full": [
+        1796259229.2640462,
+        1796259269.718876
+       ]
+      }
+     },
+     {
+      "T_s": 41.26522937498521,
+      "N_xcorr": 316416,
+      "t_s": 0.07522154197795317,
+      "n_xcorr": 512,
+      "steady_xcorr_per_s": 7669.432870242211,
+      "spans": {
+       "short": [
+        1796259269.720953,
+        1796259269.79619
+       ],
+       "full": [
+        1796259269.797608,
+        1796259311.063667
+       ]
+      }
+     }
+    ]
+   },
+   "summary": {
+    "matching_time_s": 41.26522937498521,
+    "xcorr_per_s": 7667.859958432944,
+    "steady_xcorr_per_s": 7669.432870242211,
+    "startup_s": 1.112105131149292,
+    "finish_s": 0.010816625028382987,
+    "total_time_s": 42.388151131162886,
+    "measured_search_s": {
+     "median": 41.26522937498521,
+     "min": 40.452342749980744,
+     "max": 41.33641087502474,
+     "xcorr": 316416
+    },
+    "xcorr_full_search": 316416,
+    "extrapolated": false
+   },
+   "detection": {
+    "all_found": true,
+    "found": 1,
+    "particles": 1,
+    "metric": "z",
+    "threshold": 7.0,
+    "radius_px": 3,
+    "z_at_truth_min": 14.69556713104248,
+    "z_at_truth_median": 14.69556713104248,
+    "per_image": [
+     {
+      "found": 1,
+      "particles": 1
+     }
+    ],
+    "max_z_map": 14.69556713104248,
+    "z_at_truth": [
+     14.7
+    ],
+    "snr_at_truth": [
+     16.9
+    ],
+    "snr_at_truth_min": 16.900243759155273
+   },
+   "maps_file": "tm2d_atomic_polI_256_m1_d1.maps.npz",
+   "ok": true,
+   "finished_at": "2026-12-03T01:55:11+0100",
+   "monitor": {
+    "samples": 59,
+    "load_max": 1.978515625,
+    "thermal_state": [
+     "Note: No performance warning level has been recorded",
+     "Note: No thermal warning level has been recorded"
+    ],
+    "on_battery": false,
+    "other_busy_cpu_processes": {
+     "542": "/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds_stores",
+     "403": "/System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer",
+     "665": "/System/Library/CoreServices/ControlCenter.app/Contents/MacOS/ControlCenter",
+     "90460": "/System/Library/PrivateFrameworks/UsageTracking.framework/Versions/A/UsageTrackingAgent",
+     "94428": "/System/Library/Frameworks/AddressBook.framework/Versions/A/Helpers/AddressBookSourceSync.app/Contents/MacOS/AddressBookSourceSync"
+    },
+    "clean": false
+   },
+   "wall_s": 154.83304286003113
+  },
+  {
+   "config": {
+    "name": "tm2d_density_polI_256_m1_d1",
+    "program": "tm2d",
+    "template": "density",
+    "molecule": "polI",
+    "symmetry": "C1",
+    "size": 256,
+    "box": 256,
+    "mics": 1,
+    "defoci": 1,
+    "output_radius": 0,
+    "n_small": 512,
+    "K": null,
+    "trials": 3,
+    "warmup_s": 30.0,
+    "max_rotations": 0,
+    "vk_device": 0,
+    "tm2d_tree": null,
+    "out": "~/GitHub/tm2d-speedup/tm2d_perf_test/work/M2_airy_20261203-0152/tm2d_density_polI_256_m1_d1.json"
+   },
+   "program": "tm2d",
+   "tm2d_file": "~/GitHub/tm2d-speedup/tm2d/tm2d/__init__.py",
+   "tm2d_git": {
+    "commit": "1e3c458da97cac0c48dd712f87110b967dde30ae",
+    "branch": "main",
+    "modified_files": 0
+   },
+   "tm2d_utils_git": {
+    "commit": "927396ca52a1a982eabf25d89787f3c4cd1219a1",
+    "branch": "main",
+    "modified_files": 0
+   },
+   "vkdispatch": "0.1.0",
+   "device": "Apple M2",
+   "plan": {
+    "mode": "image",
+    "K": 8,
+    "D": 1,
+    "K_fallbacks": [],
+    "edges_excluded": false
+   },
+   "rotations_full": 316416,
+   "rotations_run": 316416,
+   "rotations_short": 512,
+   "pixel_size_A": 1.5,
+   "simulation": {
+    "molecule": "polI",
+    "structure": "4c3h.pdb",
+    "symmetry": "C1",
+    "pixel_size_A": 1.5,
+    "size": 256,
+    "template_box": 256,
+    "count": 8,
+    "dose_e_per_A2": 50.0,
+    "extra_noise_rel_var": 25.0,
+    "seed": 0,
+    "rng": "numpy.random.default_rng(seed), PCG64; per image: particle centers, rotation indices, noise field (see simlib.SEED)",
+    "defocus_A": 12000.0,
+    "ctf": "tm2d_utils.ctf_like_krios",
+    "pose_pool": 1024,
+    "ang_step_deg": 3.5,
+    "device": "Apple M2",
+    "software": {
+     "numpy": "2.4.6",
+     "vkdispatch": "0.1.0",
+     "tm2d": {
+      "file": "~/GitHub/tm2d-speedup/tm2d/tm2d/__init__.py",
+      "git": {
+       "commit": "1e3c458da97cac0c48dd712f87110b967dde30ae",
+       "modified_files": 0
+      }
+     },
+     "tm2d_utils": {
+      "file": "~/GitHub/tm2d-speedup/tm2d-utils/tm2d_utils/__init__.py",
+      "git": {
+       "commit": "927396ca52a1a982eabf25d89787f3c4cd1219a1",
+       "modified_files": 0
+      }
+     },
+     "tm2d_perf_test": {
+      "git": {
+       "commit": "d98cbf36441102c62c61f344a9b403801b04e64a",
+       "modified_files": 0
+      }
+     }
+    },
+    "sha256_data": {
+     "sim_256_polI.mrc": "cf7a47e1b45513078aec2709c10c980347f9ed0124b0c6f261a1c01086d0b739",
+     "density_polI_256.mrc": "391675a220ba02b22343501797892997c5a6eddbbb6f4580c356bf84dcb59911",
+     "rotations_C1.npy": "1939157fe6c9ec703d88e196f96f867b45f79194d93a16da03fea3e9540cb31d",
+     "4c3h.pdb": "5cf04d956a8696ad493c73008920ba0e40b707ef3105d7ad63e5c0fb9c2d0d6a"
+    }
+   },
+   "timing": {
+    "warmup_runs": 487,
+    "warmup_s": 30.046916007995605,
+    "trials": [
+     {
+      "T_s": 35.60415270802332,
+      "N_xcorr": 316416,
+      "t_s": 0.059991875023115426,
+      "n_xcorr": 512,
+      "steady_xcorr_per_s": 8887.648283053732,
+      "spans": {
+       "short": [
+        1796259343.009875,
+        1796259343.069876
+       ],
+       "full": [
+        1796259343.071136,
+        1796259378.6752691
+       ]
+      }
+     },
+     {
+      "T_s": 35.61320858402178,
+      "N_xcorr": 316416,
+      "t_s": 0.06062474998179823,
+      "n_xcorr": 512,
+      "steady_xcorr_per_s": 8885.542650701418,
+      "spans": {
+       "short": [
+        1796259378.677084,
+        1796259378.737718
+       ],
+       "full": [
+        1796259378.738955,
+        1796259414.3521369
+       ]
+      }
+     },
+     {
+      "T_s": 35.65762116695987,
+      "N_xcorr": 316416,
+      "t_s": 0.06090854201465845,
+      "n_xcorr": 512,
+      "steady_xcorr_per_s": 8874.527356737515,
+      "spans": {
+       "short": [
+        1796259414.354573,
+        1796259414.415492
+       ],
+       "full": [
+        1796259414.416773,
+        1796259450.0743659
+       ]
+      }
+     }
+    ]
+   },
+   "summary": {
+    "matching_time_s": 35.61320858402178,
+    "xcorr_per_s": 8884.793383709975,
+    "steady_xcorr_per_s": 8885.542650701418,
+    "startup_s": 1.5077838897705078,
+    "finish_s": 0.011674291978124529,
+    "total_time_s": 37.13266676577041,
+    "measured_search_s": {
+     "median": 35.61320858402178,
+     "min": 35.60415270802332,
+     "max": 35.65762116695987,
+     "xcorr": 316416
+    },
+    "xcorr_full_search": 316416,
+    "extrapolated": false
+   },
+   "detection": {
+    "all_found": true,
+    "found": 1,
+    "particles": 1,
+    "metric": "z",
+    "threshold": 7.0,
+    "radius_px": 3,
+    "z_at_truth_min": 11.3294677734375,
+    "z_at_truth_median": 11.3294677734375,
+    "per_image": [
+     {
+      "found": 1,
+      "particles": 1
+     }
+    ],
+    "max_z_map": 11.3294677734375,
+    "z_at_truth": [
+     11.33
+    ],
+    "snr_at_truth": [
+     13.86
+    ],
+    "snr_at_truth_min": 13.857193946838379
+   },
+   "maps_file": "tm2d_density_polI_256_m1_d1.maps.npz",
+   "ok": true,
+   "finished_at": "2026-12-03T01:57:30+0100",
+   "monitor": {
+    "samples": 51,
+    "load_max": 1.61181640625,
+    "thermal_state": [
+     "Note: No performance warning level has been recorded",
+     "Note: No thermal warning level has been recorded"
+    ],
+    "on_battery": false,
+    "other_busy_cpu_processes": {
+     "542": "/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds_stores"
+    },
+    "clean": false
+   },
+   "wall_s": 138.9753270149231
+  },
+  {
+   "config": {
+    "name": "tm2d_density_polI_256_m1_d1_r8",
+    "program": "tm2d",
+    "template": "density",
+    "molecule": "polI",
+    "symmetry": "C1",
+    "size": 256,
+    "box": 256,
+    "mics": 1,
+    "defoci": 1,
+    "output_radius": 8,
+    "n_small": 512,
+    "K": null,
+    "trials": 3,
+    "warmup_s": 30.0,
+    "max_rotations": 0,
+    "vk_device": 0,
+    "tm2d_tree": null,
+    "out": "~/GitHub/tm2d-speedup/tm2d_perf_test/work/M2_airy_20261203-0152/tm2d_density_polI_256_m1_d1_r8.json"
+   },
+   "program": "tm2d",
+   "tm2d_file": "~/GitHub/tm2d-speedup/tm2d/tm2d/__init__.py",
+   "tm2d_git": {
+    "commit": "1e3c458da97cac0c48dd712f87110b967dde30ae",
+    "branch": "main",
+    "modified_files": 0
+   },
+   "tm2d_utils_git": {
+    "commit": "927396ca52a1a982eabf25d89787f3c4cd1219a1",
+    "branch": "main",
+    "modified_files": 0
+   },
+   "vkdispatch": "0.1.0",
+   "device": "Apple M2",
+   "plan": {
+    "mode": "image",
+    "K": 8,
+    "D": 1,
+    "K_fallbacks": [],
+    "edges_excluded": false
+   },
+   "rotations_full": 316416,
+   "rotations_run": 316416,
+   "rotations_short": 512,
+   "pixel_size_A": 1.5,
+   "simulation": {
+    "molecule": "polI",
+    "structure": "4c3h.pdb",
+    "symmetry": "C1",
+    "pixel_size_A": 1.5,
+    "size": 256,
+    "template_box": 256,
+    "count": 8,
+    "dose_e_per_A2": 50.0,
+    "extra_noise_rel_var": 25.0,
+    "seed": 0,
+    "rng": "numpy.random.default_rng(seed), PCG64; per image: particle centers, rotation indices, noise field (see simlib.SEED)",
+    "defocus_A": 12000.0,
+    "ctf": "tm2d_utils.ctf_like_krios",
+    "pose_pool": 1024,
+    "ang_step_deg": 3.5,
+    "device": "Apple M2",
+    "software": {
+     "numpy": "2.4.6",
+     "vkdispatch": "0.1.0",
+     "tm2d": {
+      "file": "~/GitHub/tm2d-speedup/tm2d/tm2d/__init__.py",
+      "git": {
+       "commit": "1e3c458da97cac0c48dd712f87110b967dde30ae",
+       "modified_files": 0
+      }
+     },
+     "tm2d_utils": {
+      "file": "~/GitHub/tm2d-speedup/tm2d-utils/tm2d_utils/__init__.py",
+      "git": {
+       "commit": "927396ca52a1a982eabf25d89787f3c4cd1219a1",
+       "modified_files": 0
+      }
+     },
+     "tm2d_perf_test": {
+      "git": {
+       "commit": "d98cbf36441102c62c61f344a9b403801b04e64a",
+       "modified_files": 0
+      }
+     }
+    },
+    "sha256_data": {
+     "sim_256_polI.mrc": "cf7a47e1b45513078aec2709c10c980347f9ed0124b0c6f261a1c01086d0b739",
+     "density_polI_256.mrc": "391675a220ba02b22343501797892997c5a6eddbbb6f4580c356bf84dcb59911",
+     "rotations_C1.npy": "1939157fe6c9ec703d88e196f96f867b45f79194d93a16da03fea3e9540cb31d",
+     "4c3h.pdb": "5cf04d956a8696ad493c73008920ba0e40b707ef3105d7ad63e5c0fb9c2d0d6a"
+    }
+   },
+   "timing": {
+    "warmup_runs": 526,
+    "warmup_s": 30.041033029556274,
+    "trials": [
+     {
+      "T_s": 33.01183375000255,
+      "N_xcorr": 316416,
+      "t_s": 0.05663225002354011,
+      "n_xcorr": 512,
+      "steady_xcorr_per_s": 9585.861582433388,
+      "spans": {
+       "short": [
+        1796259482.1058712,
+        1796259482.162514
+       ],
+       "full": [
+        1796259482.163959,
+        1796259515.175769
+       ]
+      }
+     },
+     {
+      "T_s": 32.740222084044944,
+      "N_xcorr": 316416,
+      "t_s": 0.05624870798783377,
+      "n_xcorr": 512,
+      "steady_xcorr_per_s": 9665.409904886836,
+      "spans": {
+       "short": [
+        1796259515.177292,
+        1796259515.233551
+       ],
+       "full": [
+        1796259515.234572,
+        1796259547.974777
+       ]
+      }
+     },
+     {
+      "T_s": 32.2955516250222,
+      "N_xcorr": 316416,
+      "t_s": 0.05528329196386039,
+      "n_xcorr": 512,
+      "steady_xcorr_per_s": 9798.429614063733,
+      "spans": {
+       "short": [
+        1796259547.9761238,
+        1796259548.0314171
+       ],
+       "full": [
+        1796259548.032423,
+        1796259580.327948
+       ]
+      }
+     }
+    ]
+   },
+   "summary": {
+    "matching_time_s": 32.740222084044944,
+    "xcorr_per_s": 9664.44269033217,
+    "steady_xcorr_per_s": 9665.409904886836,
+    "startup_s": 1.6371819972991943,
+    "finish_s": 0.009296000003814697,
+    "total_time_s": 34.38670008134795,
+    "measured_search_s": {
+     "median": 32.740222084044944,
+     "min": 32.2955516250222,
+     "max": 33.01183375000255,
+     "xcorr": 316416
+    },
+    "xcorr_full_search": 316416,
+    "extrapolated": false
+   },
+   "detection": {
+    "all_found": true,
+    "found": 1,
+    "particles": 1,
+    "metric": "z",
+    "threshold": 7.0,
+    "radius_px": 3,
+    "z_at_truth_min": 11.3294677734375,
+    "z_at_truth_median": 11.3294677734375,
+    "per_image": [
+     {
+      "found": 1,
+      "particles": 1
+     }
+    ],
+    "max_z_map": 11.3294677734375,
+    "z_at_truth": [
+     11.33
+    ],
+    "snr_at_truth": [
+     13.86
+    ],
+    "snr_at_truth_min": 13.857193946838379
+   },
+   "maps_file": "tm2d_density_polI_256_m1_d1_r8.maps.npz",
+   "ok": true,
+   "finished_at": "2026-12-03T01:59:40+0100",
+   "monitor": {
+    "samples": 47,
+    "load_max": 2.1591796875,
+    "thermal_state": [
+     "Note: No performance warning level has been recorded",
+     "Note: No thermal warning level has been recorded"
+    ],
+    "on_battery": false,
+    "other_busy_cpu_processes": {
+     "91986": "/Applications/Firefox.app/Contents/MacOS/firefox",
+     "381": "/usr/libexec/dasd",
+     "93820": "/System/Library/PrivateFrameworks/IMDPersistence.framework/XPCServices/IMDPersistenceAgent.xpc/Contents/MacOS/IMDPersistenceAgent",
+     "92064": "/System/Library/PrivateFrameworks/MediaAnalysis.framework/Versions/A/mediaanalysisd",
+     "90596": "/System/Library/CoreServices/TimeMachine/backupd-helper",
+     "94941": "/usr/libexec/signpost_reporter",
+     "752": "/System/Library/PrivateFrameworks/IMCore.framework/imagent.app/Contents/MacOS/imagent",
+     "34429": "/System/Library/PrivateFrameworks/CloudKitDaemon.framework/Support/cloudd",
+     "90619": "/usr/libexec/triald_system",
+     "90620": "/usr/libexec/triald",
+     "90611": "/System/Library/PrivateFrameworks/CacheDelete.framework/deleted",
+     "90296": "/usr/libexec/mobileassetd",
+     "89440": "/System/Library/Frameworks/CoreSpotlight.framework/spotlightknowledged",
+     "605": "/usr/sbin/cfprefsd",
+     "453": "/usr/libexec/syspolicyd"
+    },
+    "clean": false
+   },
+   "wall_s": 130.2552649974823
+  },
+  {
+   "config": {
+    "name": "tm2d_atomic_polI_256_m1_d1_r8",
+    "program": "tm2d",
+    "template": "atomic",
+    "molecule": "polI",
+    "symmetry": "C1",
+    "size": 256,
+    "box": 256,
+    "mics": 1,
+    "defoci": 1,
+    "output_radius": 8,
+    "n_small": 512,
+    "K": null,
+    "trials": 3,
+    "warmup_s": 30.0,
+    "max_rotations": 0,
+    "vk_device": 0,
+    "tm2d_tree": null,
+    "out": "~/GitHub/tm2d-speedup/tm2d_perf_test/work/M2_airy_20261203-0152/tm2d_atomic_polI_256_m1_d1_r8.json"
+   },
+   "program": "tm2d",
+   "tm2d_file": "~/GitHub/tm2d-speedup/tm2d/tm2d/__init__.py",
+   "tm2d_git": {
+    "commit": "1e3c458da97cac0c48dd712f87110b967dde30ae",
+    "branch": "main",
+    "modified_files": 0
+   },
+   "tm2d_utils_git": {
+    "commit": "927396ca52a1a982eabf25d89787f3c4cd1219a1",
+    "branch": "main",
+    "modified_files": 0
+   },
+   "vkdispatch": "0.1.0",
+   "device": "Apple M2",
+   "plan": {
+    "mode": "image",
+    "K": 8,
+    "D": 1,
+    "K_fallbacks": [],
+    "edges_excluded": false
+   },
+   "rotations_full": 316416,
+   "rotations_run": 316416,
+   "rotations_short": 512,
+   "pixel_size_A": 1.5,
+   "simulation": {
+    "molecule": "polI",
+    "structure": "4c3h.pdb",
+    "symmetry": "C1",
+    "pixel_size_A": 1.5,
+    "size": 256,
+    "template_box": 256,
+    "count": 8,
+    "dose_e_per_A2": 50.0,
+    "extra_noise_rel_var": 25.0,
+    "seed": 0,
+    "rng": "numpy.random.default_rng(seed), PCG64; per image: particle centers, rotation indices, noise field (see simlib.SEED)",
+    "defocus_A": 12000.0,
+    "ctf": "tm2d_utils.ctf_like_krios",
+    "pose_pool": 1024,
+    "ang_step_deg": 3.5,
+    "device": "Apple M2",
+    "software": {
+     "numpy": "2.4.6",
+     "vkdispatch": "0.1.0",
+     "tm2d": {
+      "file": "~/GitHub/tm2d-speedup/tm2d/tm2d/__init__.py",
+      "git": {
+       "commit": "1e3c458da97cac0c48dd712f87110b967dde30ae",
+       "modified_files": 0
+      }
+     },
+     "tm2d_utils": {
+      "file": "~/GitHub/tm2d-speedup/tm2d-utils/tm2d_utils/__init__.py",
+      "git": {
+       "commit": "927396ca52a1a982eabf25d89787f3c4cd1219a1",
+       "modified_files": 0
+      }
+     },
+     "tm2d_perf_test": {
+      "git": {
+       "commit": "d98cbf36441102c62c61f344a9b403801b04e64a",
+       "modified_files": 0
+      }
+     }
+    },
+    "sha256_data": {
+     "sim_256_polI.mrc": "cf7a47e1b45513078aec2709c10c980347f9ed0124b0c6f261a1c01086d0b739",
+     "density_polI_256.mrc": "391675a220ba02b22343501797892997c5a6eddbbb6f4580c356bf84dcb59911",
+     "rotations_C1.npy": "1939157fe6c9ec703d88e196f96f867b45f79194d93a16da03fea3e9540cb31d",
+     "4c3h.pdb": "5cf04d956a8696ad493c73008920ba0e40b707ef3105d7ad63e5c0fb9c2d0d6a"
+    }
+   },
+   "timing": {
+    "warmup_runs": 406,
+    "warmup_s": 30.014673948287964,
+    "trials": [
+     {
+      "T_s": 39.47534566698596,
+      "N_xcorr": 316416,
+      "t_s": 0.0814677500165999,
+      "n_xcorr": 512,
+      "steady_xcorr_per_s": 8019.114052844257,
+      "spans": {
+       "short": [
+        1796259612.090234,
+        1796259612.171712
+       ],
+       "full": [
+        1796259612.172951,
+        1796259651.6482618
+       ]
+      }
+     },
+     {
+      "T_s": 39.50853425002424,
+      "N_xcorr": 316416,
+      "t_s": 0.0710945000173524,
+      "n_xcorr": 512,
+      "steady_xcorr_per_s": 8010.2562945898335,
+      "spans": {
+       "short": [
+        1796259651.649437,
+        1796259651.7205398
+       ],
+       "full": [
+        1796259651.721472,
+        1796259691.229973
+       ]
+      }
+     },
+     {
+      "T_s": 39.5038475409965,
+      "N_xcorr": 316416,
+      "t_s": 0.07191937498282641,
+      "n_xcorr": 512,
+      "steady_xcorr_per_s": 8011.375925366927,
+      "spans": {
+       "short": [
+        1796259691.231308,
+        1796259691.3032372
+       ],
+       "full": [
+        1796259691.304488,
+        1796259730.808301
+       ]
+      }
+     }
+    ]
+   },
+   "summary": {
+    "matching_time_s": 39.5038475409965,
+    "xcorr_per_s": 8009.751446909778,
+    "steady_xcorr_per_s": 8011.375925366927,
+    "startup_s": 1.3843848705291748,
+    "finish_s": 0.006200749950949103,
+    "total_time_s": 40.89443316147663,
+    "measured_search_s": {
+     "median": 39.5038475409965,
+     "min": 39.47534566698596,
+     "max": 39.50853425002424,
+     "xcorr": 316416
+    },
+    "xcorr_full_search": 316416,
+    "extrapolated": false
+   },
+   "detection": {
+    "all_found": true,
+    "found": 1,
+    "particles": 1,
+    "metric": "z",
+    "threshold": 7.0,
+    "radius_px": 3,
+    "z_at_truth_min": 14.69556713104248,
+    "z_at_truth_median": 14.69556713104248,
+    "per_image": [
+     {
+      "found": 1,
+      "particles": 1
+     }
+    ],
+    "max_z_map": 14.69556713104248,
+    "z_at_truth": [
+     14.7
+    ],
+    "snr_at_truth": [
+     16.9
+    ],
+    "snr_at_truth_min": 16.900243759155273
+   },
+   "maps_file": "tm2d_atomic_polI_256_m1_d1_r8.maps.npz",
+   "ok": true,
+   "finished_at": "2026-12-03T02:02:10+0100",
+   "monitor": {
+    "samples": 57,
+    "load_max": 3.27392578125,
+    "thermal_state": [
+     "Note: No performance warning level has been recorded",
+     "Note: No thermal warning level has been recorded"
+    ],
+    "on_battery": false,
+    "other_busy_cpu_processes": {
+     "92064": "/System/Library/PrivateFrameworks/MediaAnalysis.framework/Versions/A/mediaanalysisd",
+     "377": "/usr/libexec/locationd",
+     "90537": "/System/Library/Frameworks/Contacts.framework/Support/contactsd",
+     "88533": "/System/Library/PrivateFrameworks/CoreSuggestions.framework/Versions/A/Support/suggestd",
+     "453": "/usr/libexec/syspolicyd",
+     "94941": "/usr/libexec/signpost_reporter",
+     "90538": "/System/Library/PrivateFrameworks/IntelligencePlatformCompute.framework/Versions/A/XPCServices/IntelligencePlatformComputeService.xpc/Contents/MacOS/IntelligencePlatformComputeService",
+     "88356": "/usr/libexec/routined",
+     "34429": "/System/Library/PrivateFrameworks/CloudKitDaemon.framework/Support/cloudd",
+     "92052": "/System/Library/PrivateFrameworks/PhotoAnalysis.framework/Versions/A/Support/photoanalysisd"
+    },
+    "clean": false
+   },
+   "wall_s": 150.51640033721924
+  },
+  {
+   "config": {
+    "name": "tm2d_atomic_polI_256_m1_d8",
+    "program": "tm2d",
+    "template": "atomic",
+    "molecule": "polI",
+    "symmetry": "C1",
+    "size": 256,
+    "box": 256,
+    "mics": 1,
+    "defoci": 8,
+    "output_radius": 0,
+    "n_small": 512,
+    "K": null,
+    "trials": 3,
+    "warmup_s": 30.0,
+    "max_rotations": 0,
+    "vk_device": 0,
+    "tm2d_tree": null,
+    "out": "~/GitHub/tm2d-speedup/tm2d_perf_test/work/M2_airy_20261203-0152/tm2d_atomic_polI_256_m1_d8.json"
+   },
+   "program": "tm2d",
+   "tm2d_file": "~/GitHub/tm2d-speedup/tm2d/tm2d/__init__.py",
+   "tm2d_git": {
+    "commit": "1e3c458da97cac0c48dd712f87110b967dde30ae",
+    "branch": "main",
+    "modified_files": 0
+   },
+   "tm2d_utils_git": {
+    "commit": "927396ca52a1a982eabf25d89787f3c4cd1219a1",
+    "branch": "main",
+    "modified_files": 0
+   },
+   "vkdispatch": "0.1.0",
+   "device": "Apple M2",
+   "plan": {
+    "mode": "image",
+    "K": 8,
+    "D": 8,
+    "K_fallbacks": [],
+    "edges_excluded": false
+   },
+   "rotations_full": 316416,
+   "rotations_run": 316416,
+   "rotations_short": 512,
+   "pixel_size_A": 1.5,
+   "simulation": {
+    "molecule": "polI",
+    "structure": "4c3h.pdb",
+    "symmetry": "C1",
+    "pixel_size_A": 1.5,
+    "size": 256,
+    "template_box": 256,
+    "count": 8,
+    "dose_e_per_A2": 50.0,
+    "extra_noise_rel_var": 25.0,
+    "seed": 0,
+    "rng": "numpy.random.default_rng(seed), PCG64; per image: particle centers, rotation indices, noise field (see simlib.SEED)",
+    "defocus_A": 12000.0,
+    "ctf": "tm2d_utils.ctf_like_krios",
+    "pose_pool": 1024,
+    "ang_step_deg": 3.5,
+    "device": "Apple M2",
+    "software": {
+     "numpy": "2.4.6",
+     "vkdispatch": "0.1.0",
+     "tm2d": {
+      "file": "~/GitHub/tm2d-speedup/tm2d/tm2d/__init__.py",
+      "git": {
+       "commit": "1e3c458da97cac0c48dd712f87110b967dde30ae",
+       "modified_files": 0
+      }
+     },
+     "tm2d_utils": {
+      "file": "~/GitHub/tm2d-speedup/tm2d-utils/tm2d_utils/__init__.py",
+      "git": {
+       "commit": "927396ca52a1a982eabf25d89787f3c4cd1219a1",
+       "modified_files": 0
+      }
+     },
+     "tm2d_perf_test": {
+      "git": {
+       "commit": "d98cbf36441102c62c61f344a9b403801b04e64a",
+       "modified_files": 0
+      }
+     }
+    },
+    "sha256_data": {
+     "sim_256_polI.mrc": "cf7a47e1b45513078aec2709c10c980347f9ed0124b0c6f261a1c01086d0b739",
+     "density_polI_256.mrc": "391675a220ba02b22343501797892997c5a6eddbbb6f4580c356bf84dcb59911",
+     "rotations_C1.npy": "1939157fe6c9ec703d88e196f96f867b45f79194d93a16da03fea3e9540cb31d",
+     "4c3h.pdb": "5cf04d956a8696ad493c73008920ba0e40b707ef3105d7ad63e5c0fb9c2d0d6a"
+    }
+   },
+   "timing": {
+    "warmup_runs": 141,
+    "warmup_s": 30.097267866134644,
+    "trials": [
+     {
+      "T_s": 130.39496195904212,
+      "N_xcorr": 2531328,
+      "t_s": 0.21119883301435038,
+      "n_xcorr": 4096,
+      "steady_xcorr_per_s": 19412.804940608818,
+      "spans": {
+       "short": [
+        1796259763.0019891,
+        1796259763.213197
+       ],
+       "full": [
+        1796259763.2143302,
+        1796259893.6091971
+       ]
+      }
+     },
+     {
+      "T_s": 135.1059187920182,
+      "N_xcorr": 2531328,
+      "t_s": 0.2318282499909401,
+      "n_xcorr": 4096,
+      "steady_xcorr_per_s": 18737.71300213146,
+      "spans": {
+       "short": [
+        1796259893.61515,
+        1796259893.846984
+       ],
+       "full": [
+        1796259893.847984,
+        1796260028.95376
+       ]
+      }
+     },
+     {
+      "T_s": 134.69429470802424,
+      "N_xcorr": 2531328,
+      "t_s": 0.22387883299961686,
+      "n_xcorr": 4096,
+      "steady_xcorr_per_s": 18793.96284717958,
+      "spans": {
+       "short": [
+        1796260028.9547148,
+        1796260029.1786098
+       ],
+       "full": [
+        1796260029.181042,
+        1796260163.8751948
+       ]
+      }
+     }
+    ]
+   },
+   "summary": {
+    "matching_time_s": 134.69429470802424,
+    "xcorr_per_s": 18793.13452353078,
+    "steady_xcorr_per_s": 18793.96284717958,
+    "startup_s": 1.7058660984039307,
+    "finish_s": 0.031528000021353364,
+    "total_time_s": 136.43168880644953,
+    "measured_search_s": {
+     "median": 134.69429470802424,
+     "min": 130.39496195904212,
+     "max": 135.1059187920182,
+     "xcorr": 2531328
+    },
+    "xcorr_full_search": 2531328,
+    "extrapolated": false
+   },
+   "detection": {
+    "all_found": true,
+    "found": 1,
+    "particles": 1,
+    "metric": "z",
+    "threshold": 7.0,
+    "radius_px": 3,
+    "z_at_truth_min": 14.73861312866211,
+    "z_at_truth_median": 14.73861312866211,
+    "per_image": [
+     {
+      "found": 1,
+      "particles": 1
+     }
+    ],
+    "max_z_map": 14.73861312866211,
+    "z_at_truth": [
+     14.74
+    ],
+    "snr_at_truth": [
+     16.92
+    ],
+    "snr_at_truth_min": 16.920246124267578
+   },
+   "maps_file": "tm2d_atomic_polI_256_m1_d8.maps.npz",
+   "ok": true,
+   "finished_at": "2026-12-03T02:09:24+0100",
+   "monitor": {
+    "samples": 193,
+    "load_max": 5.6591796875,
+    "thermal_state": [
+     "Note: No performance warning level has been recorded",
+     "Note: No thermal warning level has been recorded"
+    ],
+    "on_battery": false,
+    "other_busy_cpu_processes": {
+     "92064": "/System/Library/PrivateFrameworks/MediaAnalysis.framework/Versions/A/mediaanalysisd",
+     "88350": "/usr/libexec/duetexpertd",
+     "357": "/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds",
+     "92053": "/System/Library/PrivateFrameworks/PhotoLibraryServices.framework/Versions/A/Support/photolibraryd",
+     "95242": "/System/Library/PrivateFrameworks/MessagesBlastDoorSupport.framework/Versions/A/XPCServices/HubbleBlastDoorService.xpc/Contents/MacOS/HubbleBlastDoorService",
+     "90537": "/System/Library/Frameworks/Contacts.framework/Support/contactsd",
+     "95366": "/System/Library/PrivateFrameworks/iTunesCloud.framework/Support/itunescloudd",
+     "95368": "/Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService",
+     "95374": "/Library/Apple/System/Library/CoreServices/XProtect.app/Contents/MacOS/XProtectRemediatorSheepSwap",
+     "95378": "/usr/libexec/biomesyncd",
+     "94941": "/usr/libexec/signpost_reporter",
+     "91986": "/Applications/Firefox.app/Contents/MacOS/firefox",
+     "95394": "/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared",
+     "95414": "/Library/Apple/System/Library/CoreServices/XProtect.app/Contents/MacOS/XProtectRemediatorSnowBeagle",
+     "95415": "/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared",
+     "403": "/System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer",
+     "406": "/System/Library/CoreServices/loginwindow.app/Contents/MacOS/loginwindow",
+     "95435": "/System/Library/CoreServices/TextInputSwitcher.app/Contents/MacOS/TextInputSwitcher",
+     "714": "/System/Library/ExtensionKit/Extensions/WallpaperAerialsExtension.appex/Contents/MacOS/WallpaperAerialsExtension",
+     "95446": "/Library/Apple/System/Library/CoreServices/XProtect.app/Contents/MacOS/XProtectRemediatorMRTv3",
+     "89440": "/System/Library/Frameworks/CoreSpotlight.framework/spotlightknowledged",
+     "605": "/usr/sbin/cfprefsd",
+     "95472": "/System/Library/PrivateFrameworks/WorkflowKit.framework/XPCServices/BackgroundShortcutRunner.xpc/Contents/MacOS/BackgroundShortcutRunner",
+     "635": "/usr/libexec/trustd",
+     "95482": "/usr/libexec/mdmclient",
+     "95491": "/Library/Apple/System/Library/CoreServices/XProtect.app/Contents/MacOS/XProtectRemediatorWaterNet",
+     "93820": "/System/Library/PrivateFrameworks/IMDPersistence.framework/XPCServices/IMDPersistenceAgent.xpc/Contents/MacOS/IMDPersistenceAgent",
+     "698": "/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/corespotlightd",
+     "89432": "/usr/libexec/coreduetd",
+     "87828": "/System/Applications/News.app/Contents/PlugIns/NewsToday2.appex/Contents/MacOS/NewsToday2",
+     "95544": "/Library/Apple/System/Library/CoreServices/XProtect.app/Contents/MacOS/XProtectRemediatorAdload",
+     "369": "/usr/libexec/opendirectoryd",
+     "95554": "/Library/Apple/System/Library/CoreServices/XProtect.app/Contents/MacOS/XProtectRemediatorPirrit",
+     "1": "/sbin/launchd",
+     "752": "/System/Library/PrivateFrameworks/IMCore.framework/imagent.app/Contents/MacOS/imagent",
+     "95588": "/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared",
+     "542": "/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds_stores",
+     "92052": "/System/Library/PrivateFrameworks/PhotoAnalysis.framework/Versions/A/Support/photoanalysisd",
+     "95664": "/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared",
+     "95860": "/Library/Apple/System/Library/CoreServices/XProtect.app/Contents/MacOS/XProtectRemediatorGreenAcre",
+     "88533": "/System/Library/PrivateFrameworks/CoreSuggestions.framework/Versions/A/Support/suggestd",
+     "90296": "/usr/libexec/mobileassetd",
+     "95906": "/System/Library/Frameworks/CoreSpotlight.framework/spotlightknowledged",
+     "29394": "/usr/libexec/PerfPowerServices",
+     "408": "/usr/libexec/runningboardd",
+     "645": "/System/Library/PrivateFrameworks/IDS.framework/identityservicesd.app/Contents/MacOS/identityservicesd"
+    },
+    "clean": false
+   },
+   "wall_s": 433.25705194473267
+  },
+  {
+   "config": {
+    "name": "tm2d_density_polI_256_m1_d8",
+    "program": "tm2d",
+    "template": "density",
+    "molecule": "polI",
+    "symmetry": "C1",
+    "size": 256,
+    "box": 256,
+    "mics": 1,
+    "defoci": 8,
+    "output_radius": 0,
+    "n_small": 512,
+    "K": null,
+    "trials": 3,
+    "warmup_s": 30.0,
+    "max_rotations": 0,
+    "vk_device": 0,
+    "tm2d_tree": null,
+    "out": "~/GitHub/tm2d-speedup/tm2d_perf_test/work/M2_airy_20261203-0152/tm2d_density_polI_256_m1_d8.json"
+   },
+   "program": "tm2d",
+   "tm2d_file": "~/GitHub/tm2d-speedup/tm2d/tm2d/__init__.py",
+   "tm2d_git": {
+    "commit": "1e3c458da97cac0c48dd712f87110b967dde30ae",
+    "branch": "main",
+    "modified_files": 0
+   },
+   "tm2d_utils_git": {
+    "commit": "927396ca52a1a982eabf25d89787f3c4cd1219a1",
+    "branch": "main",
+    "modified_files": 0
+   },
+   "vkdispatch": "0.1.0",
+   "device": "Apple M2",
+   "plan": {
+    "mode": "image",
+    "K": 8,
+    "D": 8,
+    "K_fallbacks": [],
+    "edges_excluded": false
+   },
+   "rotations_full": 316416,
+   "rotations_run": 316416,
+   "rotations_short": 512,
+   "pixel_size_A": 1.5,
+   "simulation": {
+    "molecule": "polI",
+    "structure": "4c3h.pdb",
+    "symmetry": "C1",
+    "pixel_size_A": 1.5,
+    "size": 256,
+    "template_box": 256,
+    "count": 8,
+    "dose_e_per_A2": 50.0,
+    "extra_noise_rel_var": 25.0,
+    "seed": 0,
+    "rng": "numpy.random.default_rng(seed), PCG64; per image: particle centers, rotation indices, noise field (see simlib.SEED)",
+    "defocus_A": 12000.0,
+    "ctf": "tm2d_utils.ctf_like_krios",
+    "pose_pool": 1024,
+    "ang_step_deg": 3.5,
+    "device": "Apple M2",
+    "software": {
+     "numpy": "2.4.6",
+     "vkdispatch": "0.1.0",
+     "tm2d": {
+      "file": "~/GitHub/tm2d-speedup/tm2d/tm2d/__init__.py",
+      "git": {
+       "commit": "1e3c458da97cac0c48dd712f87110b967dde30ae",
+       "modified_files": 0
+      }
+     },
+     "tm2d_utils": {
+      "file": "~/GitHub/tm2d-speedup/tm2d-utils/tm2d_utils/__init__.py",
+      "git": {
+       "commit": "927396ca52a1a982eabf25d89787f3c4cd1219a1",
+       "modified_files": 0
+      }
+     },
+     "tm2d_perf_test": {
+      "git": {
+       "commit": "d98cbf36441102c62c61f344a9b403801b04e64a",
+       "modified_files": 0
+      }
+     }
+    },
+    "sha256_data": {
+     "sim_256_polI.mrc": "cf7a47e1b45513078aec2709c10c980347f9ed0124b0c6f261a1c01086d0b739",
+     "density_polI_256.mrc": "391675a220ba02b22343501797892997c5a6eddbbb6f4580c356bf84dcb59911",
+     "rotations_C1.npy": "1939157fe6c9ec703d88e196f96f867b45f79194d93a16da03fea3e9540cb31d",
+     "4c3h.pdb": "5cf04d956a8696ad493c73008920ba0e40b707ef3105d7ad63e5c0fb9c2d0d6a"
+    }
+   },
+   "timing": {
+    "warmup_runs": 138,
+    "warmup_s": 30.126296758651733,
+    "trials": [
+     {
+      "T_s": 133.13189120800234,
+      "N_xcorr": 2531328,
+      "t_s": 0.21340116602368653,
+      "n_xcorr": 4096,
+      "steady_xcorr_per_s": 19013.39685097117,
+      "spans": {
+       "short": [
+        1796260197.07877,
+        1796260197.2921731
+       ],
+       "full": [
+        1796260197.292945,
+        1796260330.4246988
+       ]
+      }
+     },
+     {
+      "T_s": 130.88898375001736,
+      "N_xcorr": 2531328,
+      "t_s": 0.21692808397347108,
+      "n_xcorr": 4096,
+      "steady_xcorr_per_s": 19340.263586721245,
+      "spans": {
+       "short": [
+        1796260330.426074,
+        1796260330.643007
+       ],
+       "full": [
+        1796260330.6439612,
+        1796260461.5328052
+       ]
+      }
+     },
+     {
+      "T_s": 119.12611916702008,
+      "N_xcorr": 2531328,
+      "t_s": 0.19098454201593995,
+      "n_xcorr": 4096,
+      "steady_xcorr_per_s": 21248.82616031185,
+      "spans": {
+       "short": [
+        1796260461.5339808,
+        1796260461.724968
+       ],
+       "full": [
+        1796260461.7256691,
+        1796260580.8516622
+       ]
+      }
+     }
+    ]
+   },
+   "summary": {
+    "matching_time_s": 130.88898375001736,
+    "xcorr_per_s": 19339.50381060747,
+    "steady_xcorr_per_s": 19340.263586721245,
+    "startup_s": 2.4863498210906982,
+    "finish_s": 0.021863500005565584,
+    "total_time_s": 133.39719707111362,
+    "measured_search_s": {
+     "median": 130.88898375001736,
+     "min": 119.12611916702008,
+     "max": 133.13189120800234,
+     "xcorr": 2531328
+    },
+    "xcorr_full_search": 2531328,
+    "extrapolated": false
+   },
+   "detection": {
+    "all_found": true,
+    "found": 1,
+    "particles": 1,
+    "metric": "z",
+    "threshold": 7.0,
+    "radius_px": 3,
+    "z_at_truth_min": 11.329015731811523,
+    "z_at_truth_median": 11.329015731811523,
+    "per_image": [
+     {
+      "found": 1,
+      "particles": 1
+     }
+    ],
+    "max_z_map": 11.329015731811523,
+    "z_at_truth": [
+     11.33
+    ],
+    "snr_at_truth": [
+     13.86
+    ],
+    "snr_at_truth_min": 13.86432933807373
+   },
+   "maps_file": "tm2d_density_polI_256_m1_d8.maps.npz",
+   "ok": true,
+   "finished_at": "2026-12-03T02:16:21+0100",
+   "monitor": {
+    "samples": 187,
+    "load_max": 6.107421875,
+    "thermal_state": [
+     "Note: No performance warning level has been recorded",
+     "Note: No thermal warning level has been recorded"
+    ],
+    "on_battery": false,
+    "other_busy_cpu_processes": {
+     "92064": "/System/Library/PrivateFrameworks/MediaAnalysis.framework/Versions/A/mediaanalysisd",
+     "94941": "/usr/libexec/signpost_reporter",
+     "95906": "/System/Library/Frameworks/CoreSpotlight.framework/spotlightknowledged",
+     "403": "/System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer",
+     "93240": "/usr/sbin/spindump",
+     "89440": "/System/Library/Frameworks/CoreSpotlight.framework/spotlightknowledged",
+     "542": "/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds_stores",
+     "714": "/System/Library/ExtensionKit/Extensions/WallpaperAerialsExtension.appex/Contents/MacOS/WallpaperAerialsExtension",
+     "406": "/System/Library/CoreServices/loginwindow.app/Contents/MacOS/loginwindow",
+     "678": "/System/Library/CoreServices/WallpaperAgent.app/Contents/MacOS/WallpaperAgent",
+     "29394": "/usr/libexec/PerfPowerServices",
+     "96424": "/System/Library/PrivateFrameworks/PowerlogCore.framework/Versions/A/XPCServices/PerfPowerServicesSignpostReader.xpc/Contents/MacOS/PerfPowerServicesSignpostReader",
+     "87828": "/System/Applications/News.app/Contents/PlugIns/NewsToday2.appex/Contents/MacOS/NewsToday2",
+     "96459": "/usr/libexec/PerfPowerServices",
+     "1": "/sbin/launchd"
+    },
+    "clean": false
+   },
+   "wall_s": 416.82086396217346
+  },
+  {
+   "config": {
+    "name": "tm2d_density_polI_256_m1_d8_r8",
+    "program": "tm2d",
+    "template": "density",
+    "molecule": "polI",
+    "symmetry": "C1",
+    "size": 256,
+    "box": 256,
+    "mics": 1,
+    "defoci": 8,
+    "output_radius": 8,
+    "n_small": 512,
+    "K": null,
+    "trials": 3,
+    "warmup_s": 30.0,
+    "max_rotations": 0,
+    "vk_device": 0,
+    "tm2d_tree": null,
+    "out": "~/GitHub/tm2d-speedup/tm2d_perf_test/work/M2_airy_20261203-0152/tm2d_density_polI_256_m1_d8_r8.json"
+   },
+   "program": "tm2d",
+   "tm2d_file": "~/GitHub/tm2d-speedup/tm2d/tm2d/__init__.py",
+   "tm2d_git": {
+    "commit": "1e3c458da97cac0c48dd712f87110b967dde30ae",
+    "branch": "main",
+    "modified_files": 0
+   },
+   "tm2d_utils_git": {
+    "commit": "927396ca52a1a982eabf25d89787f3c4cd1219a1",
+    "branch": "main",
+    "modified_files": 0
+   },
+   "vkdispatch": "0.1.0",
+   "device": "Apple M2",
+   "plan": {
+    "mode": "image",
+    "K": 8,
+    "D": 8,
+    "K_fallbacks": [],
+    "edges_excluded": false
+   },
+   "rotations_full": 316416,
+   "rotations_run": 316416,
+   "rotations_short": 512,
+   "pixel_size_A": 1.5,
+   "simulation": {
+    "molecule": "polI",
+    "structure": "4c3h.pdb",
+    "symmetry": "C1",
+    "pixel_size_A": 1.5,
+    "size": 256,
+    "template_box": 256,
+    "count": 8,
+    "dose_e_per_A2": 50.0,
+    "extra_noise_rel_var": 25.0,
+    "seed": 0,
+    "rng": "numpy.random.default_rng(seed), PCG64; per image: particle centers, rotation indices, noise field (see simlib.SEED)",
+    "defocus_A": 12000.0,
+    "ctf": "tm2d_utils.ctf_like_krios",
+    "pose_pool": 1024,
+    "ang_step_deg": 3.5,
+    "device": "Apple M2",
+    "software": {
+     "numpy": "2.4.6",
+     "vkdispatch": "0.1.0",
+     "tm2d": {
+      "file": "~/GitHub/tm2d-speedup/tm2d/tm2d/__init__.py",
+      "git": {
+       "commit": "1e3c458da97cac0c48dd712f87110b967dde30ae",
+       "modified_files": 0
+      }
+     },
+     "tm2d_utils": {
+      "file": "~/GitHub/tm2d-speedup/tm2d-utils/tm2d_utils/__init__.py",
+      "git": {
+       "commit": "927396ca52a1a982eabf25d89787f3c4cd1219a1",
+       "modified_files": 0
+      }
+     },
+     "tm2d_perf_test": {
+      "git": {
+       "commit": "d98cbf36441102c62c61f344a9b403801b04e64a",
+       "modified_files": 0
+      }
+     }
+    },
+    "sha256_data": {
+     "sim_256_polI.mrc": "cf7a47e1b45513078aec2709c10c980347f9ed0124b0c6f261a1c01086d0b739",
+     "density_polI_256.mrc": "391675a220ba02b22343501797892997c5a6eddbbb6f4580c356bf84dcb59911",
+     "rotations_C1.npy": "1939157fe6c9ec703d88e196f96f867b45f79194d93a16da03fea3e9540cb31d",
+     "4c3h.pdb": "5cf04d956a8696ad493c73008920ba0e40b707ef3105d7ad63e5c0fb9c2d0d6a"
+    }
+   },
+   "timing": {
+    "warmup_runs": 206,
+    "warmup_s": 30.116650104522705,
+    "trials": [
+     {
+      "T_s": 88.1705777500174,
+      "N_xcorr": 2531328,
+      "t_s": 0.14475462498376146,
+      "n_xcorr": 4096,
+      "steady_xcorr_per_s": 28710.12062460659,
+      "spans": {
+       "short": [
+        1796260613.762036,
+        1796260613.906799
+       ],
+       "full": [
+        1796260613.907636,
+        1796260702.0781262
+       ]
+      }
+     },
+     {
+      "T_s": 88.24803112499649,
+      "N_xcorr": 2531328,
+      "t_s": 0.1456367499777116,
+      "n_xcorr": 4096,
+      "steady_xcorr_per_s": 28685.168183313195,
+      "spans": {
+       "short": [
+        1796260702.079079,
+        1796260702.224724
+       ],
+       "full": [
+        1796260702.225635,
+        1796260790.4735842
+       ]
+      }
+     },
+     {
+      "T_s": 88.45711366599426,
+      "N_xcorr": 2531328,
+      "t_s": 0.14602229103911668,
+      "n_xcorr": 4096,
+      "steady_xcorr_per_s": 28617.37931954398,
+      "spans": {
+       "short": [
+        1796260790.4747531,
+        1796260790.620785
+       ],
+       "full": [
+        1796260790.6216419,
+        1796260879.083105
+       ]
+      }
+     }
+    ]
+   },
+   "summary": {
+    "matching_time_s": 88.24803112499649,
+    "xcorr_per_s": 28684.243350591816,
+    "steady_xcorr_per_s": 28685.168183313195,
+    "startup_s": 2.3589632511138916,
+    "finish_s": 0.006556832988280803,
+    "total_time_s": 90.61355120909866,
+    "measured_search_s": {
+     "median": 88.24803112499649,
+     "min": 88.1705777500174,
+     "max": 88.45711366599426,
+     "xcorr": 2531328
+    },
+    "xcorr_full_search": 2531328,
+    "extrapolated": false
+   },
+   "detection": {
+    "all_found": true,
+    "found": 1,
+    "particles": 1,
+    "metric": "z",
+    "threshold": 7.0,
+    "radius_px": 3,
+    "z_at_truth_min": 11.329015731811523,
+    "z_at_truth_median": 11.329015731811523,
+    "per_image": [
+     {
+      "found": 1,
+      "particles": 1
+     }
+    ],
+    "max_z_map": 11.329015731811523,
+    "z_at_truth": [
+     11.33
+    ],
+    "snr_at_truth": [
+     13.86
+    ],
+    "snr_at_truth_min": 13.86432933807373
+   },
+   "maps_file": "tm2d_density_polI_256_m1_d8_r8.maps.npz",
+   "ok": true,
+   "finished_at": "2026-12-03T02:21:19+0100",
+   "monitor": {
+    "samples": 128,
+    "load_max": 4.27685546875,
+    "thermal_state": [
+     "Note: No performance warning level has been recorded",
+     "Note: No thermal warning level has been recorded"
+    ],
+    "on_battery": false,
+    "other_busy_cpu_processes": {
+     "92064": "/System/Library/PrivateFrameworks/MediaAnalysis.framework/Versions/A/mediaanalysisd",
+     "95906": "/System/Library/Frameworks/CoreSpotlight.framework/spotlightknowledged",
+     "96733": "/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared",
+     "439": "/usr/libexec/airportd",
+     "434": "/usr/libexec/eligibilityd",
+     "369": "/usr/libexec/opendirectoryd",
+     "542": "/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds_stores",
+     "89440": "/System/Library/Frameworks/CoreSpotlight.framework/spotlightknowledged",
+     "605": "/usr/sbin/cfprefsd"
+    },
+    "clean": false
+   },
+   "wall_s": 298.1507360935211
+  },
+  {
+   "config": {
+    "name": "tm2d_atomic_polI_256_m1_d8_r8",
+    "program": "tm2d",
+    "template": "atomic",
+    "molecule": "polI",
+    "symmetry": "C1",
+    "size": 256,
+    "box": 256,
+    "mics": 1,
+    "defoci": 8,
+    "output_radius": 8,
+    "n_small": 512,
+    "K": null,
+    "trials": 3,
+    "warmup_s": 30.0,
+    "max_rotations": 0,
+    "vk_device": 0,
+    "tm2d_tree": null,
+    "out": "~/GitHub/tm2d-speedup/tm2d_perf_test/work/M2_airy_20261203-0152/tm2d_atomic_polI_256_m1_d8_r8.json"
+   },
+   "program": "tm2d",
+   "tm2d_file": "~/GitHub/tm2d-speedup/tm2d/tm2d/__init__.py",
+   "tm2d_git": {
+    "commit": "1e3c458da97cac0c48dd712f87110b967dde30ae",
+    "branch": "main",
+    "modified_files": 0
+   },
+   "tm2d_utils_git": {
+    "commit": "927396ca52a1a982eabf25d89787f3c4cd1219a1",
+    "branch": "main",
+    "modified_files": 0
+   },
+   "vkdispatch": "0.1.0",
+   "device": "Apple M2",
+   "plan": {
+    "mode": "image",
+    "K": 8,
+    "D": 8,
+    "K_fallbacks": [],
+    "edges_excluded": false
+   },
+   "rotations_full": 316416,
+   "rotations_run": 316416,
+   "rotations_short": 512,
+   "pixel_size_A": 1.5,
+   "simulation": {
+    "molecule": "polI",
+    "structure": "4c3h.pdb",
+    "symmetry": "C1",
+    "pixel_size_A": 1.5,
+    "size": 256,
+    "template_box": 256,
+    "count": 8,
+    "dose_e_per_A2": 50.0,
+    "extra_noise_rel_var": 25.0,
+    "seed": 0,
+    "rng": "numpy.random.default_rng(seed), PCG64; per image: particle centers, rotation indices, noise field (see simlib.SEED)",
+    "defocus_A": 12000.0,
+    "ctf": "tm2d_utils.ctf_like_krios",
+    "pose_pool": 1024,
+    "ang_step_deg": 3.5,
+    "device": "Apple M2",
+    "software": {
+     "numpy": "2.4.6",
+     "vkdispatch": "0.1.0",
+     "tm2d": {
+      "file": "~/GitHub/tm2d-speedup/tm2d/tm2d/__init__.py",
+      "git": {
+       "commit": "1e3c458da97cac0c48dd712f87110b967dde30ae",
+       "modified_files": 0
+      }
+     },
+     "tm2d_utils": {
+      "file": "~/GitHub/tm2d-speedup/tm2d-utils/tm2d_utils/__init__.py",
+      "git": {
+       "commit": "927396ca52a1a982eabf25d89787f3c4cd1219a1",
+       "modified_files": 0
+      }
+     },
+     "tm2d_perf_test": {
+      "git": {
+       "commit": "d98cbf36441102c62c61f344a9b403801b04e64a",
+       "modified_files": 0
+      }
+     }
+    },
+    "sha256_data": {
+     "sim_256_polI.mrc": "cf7a47e1b45513078aec2709c10c980347f9ed0124b0c6f261a1c01086d0b739",
+     "density_polI_256.mrc": "391675a220ba02b22343501797892997c5a6eddbbb6f4580c356bf84dcb59911",
+     "rotations_C1.npy": "1939157fe6c9ec703d88e196f96f867b45f79194d93a16da03fea3e9540cb31d",
+     "4c3h.pdb": "5cf04d956a8696ad493c73008920ba0e40b707ef3105d7ad63e5c0fb9c2d0d6a"
+    }
+   },
+   "timing": {
+    "warmup_runs": 190,
+    "warmup_s": 30.102225065231323,
+    "trials": [
+     {
+      "T_s": 92.71677624998847,
+      "N_xcorr": 2531328,
+      "t_s": 0.1550552910193801,
+      "n_xcorr": 4096,
+      "steady_xcorr_per_s": 27303.208862336036,
+      "spans": {
+       "short": [
+        1796260911.359573,
+        1796260911.5146382
+       ],
+       "full": [
+        1796260911.515519,
+        1796261004.232327
+       ]
+      }
+     },
+     {
+      "T_s": 92.85768866701983,
+      "N_xcorr": 2531328,
+      "t_s": 0.15830983401974663,
+      "n_xcorr": 4096,
+      "steady_xcorr_per_s": 27262.663804391424,
+      "spans": {
+       "short": [
+        1796261004.233411,
+        1796261004.3917298
+       ],
+       "full": [
+        1796261004.39257,
+        1796261097.250278
+       ]
+      }
+     },
+     {
+      "T_s": 92.92621741699986,
+      "N_xcorr": 2531328,
+      "t_s": 0.15788962499937043,
+      "n_xcorr": 4096,
+      "steady_xcorr_per_s": 27242.401152971153,
+      "spans": {
+       "short": [
+        1796261097.251263,
+        1796261097.409163
+       ],
+       "full": [
+        1796261097.410021,
+        1796261190.3362591
+       ]
+      }
+     }
+    ]
+   },
+   "summary": {
+    "matching_time_s": 92.85768866701983,
+    "xcorr_per_s": 27260.295149894777,
+    "steady_xcorr_per_s": 27262.663804391424,
+    "startup_s": 1.8190529346466064,
+    "finish_s": 0.007061916985549033,
+    "total_time_s": 94.68380351865198,
+    "measured_search_s": {
+     "median": 92.85768866701983,
+     "min": 92.71677624998847,
+     "max": 92.92621741699986,
+     "xcorr": 2531328
+    },
+    "xcorr_full_search": 2531328,
+    "extrapolated": false
+   },
+   "detection": {
+    "all_found": true,
+    "found": 1,
+    "particles": 1,
+    "metric": "z",
+    "threshold": 7.0,
+    "radius_px": 3,
+    "z_at_truth_min": 14.73861312866211,
+    "z_at_truth_median": 14.73861312866211,
+    "per_image": [
+     {
+      "found": 1,
+      "particles": 1
+     }
+    ],
+    "max_z_map": 14.73861312866211,
+    "z_at_truth": [
+     14.74
+    ],
+    "snr_at_truth": [
+     16.92
+    ],
+    "snr_at_truth_min": 16.920246124267578
+   },
+   "maps_file": "tm2d_atomic_polI_256_m1_d8_r8.maps.npz",
+   "ok": true,
+   "finished_at": "2026-12-03T02:26:30+0100",
+   "monitor": {
+    "samples": 135,
+    "load_max": 4.447265625,
+    "thermal_state": [
+     "Note: No performance warning level has been recorded",
+     "Note: No thermal warning level has been recorded"
+    ],
+    "on_battery": false,
+    "other_busy_cpu_processes": {
+     "92064": "/System/Library/PrivateFrameworks/MediaAnalysis.framework/Versions/A/mediaanalysisd",
+     "95906": "/System/Library/Frameworks/CoreSpotlight.framework/spotlightknowledged",
+     "97165": "/Applications/GlobalProtect.app/Contents/Resources/PanGpHipMp",
+     "90296": "/usr/libexec/mobileassetd",
+     "45657": "/System/Library/CoreServices/Software Update.app/Contents/Resources/softwareupdated",
+     "97202": "/System/Library/Frameworks/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.WebContent.xpc/Contents/MacOS/com.apple.WebKit.WebContent",
+     "332": "/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/FSEvents.framework/Versions/A/Support/fseventsd",
+     "542": "/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds_stores",
+     "87828": "/System/Applications/News.app/Contents/PlugIns/NewsToday2.appex/Contents/MacOS/NewsToday2",
+     "34429": "/System/Library/PrivateFrameworks/CloudKitDaemon.framework/Support/cloudd",
+     "97430": "/System/Library/Frameworks/AddressBook.framework/Versions/A/Helpers/AddressBookManager.app/Contents/MacOS/AddressBookManager",
+     "97434": "/Applications/GlobalProtect.app/Contents/Resources/PanGpHip",
+     "97522": "/System/Library/Frameworks/AddressBook.framework/Versions/A/Helpers/AddressBookManager.app/Contents/MacOS/AddressBookManager",
+     "698": "/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/corespotlightd",
+     "88533": "/System/Library/PrivateFrameworks/CoreSuggestions.framework/Versions/A/Support/suggestd"
+    },
+    "clean": false
+   },
+   "wall_s": 311.32390570640564
+  },
+  {
+   "config": {
+    "name": "tm2d_atomic_polI_256_m8_d1",
+    "program": "tm2d",
+    "template": "atomic",
+    "molecule": "polI",
+    "symmetry": "C1",
+    "size": 256,
+    "box": 256,
+    "mics": 8,
+    "defoci": 1,
+    "output_radius": 0,
+    "n_small": 512,
+    "K": null,
+    "trials": 3,
+    "warmup_s": 30.0,
+    "max_rotations": 0,
+    "vk_device": 0,
+    "tm2d_tree": null,
+    "out": "~/GitHub/tm2d-speedup/tm2d_perf_test/work/M2_airy_20261203-0152/tm2d_atomic_polI_256_m8_d1.json"
+   },
+   "program": "tm2d",
+   "tm2d_file": "~/GitHub/tm2d-speedup/tm2d/tm2d/__init__.py",
+   "tm2d_git": {
+    "commit": "1e3c458da97cac0c48dd712f87110b967dde30ae",
+    "branch": "main",
+    "modified_files": 0
+   },
+   "tm2d_utils_git": {
+    "commit": "927396ca52a1a982eabf25d89787f3c4cd1219a1",
+    "branch": "main",
+    "modified_files": 0
+   },
+   "vkdispatch": "0.1.0",
+   "device": "Apple M2",
+   "plan": {
+    "mode": "image",
+    "K": 8,
+    "D": 1,
+    "K_fallbacks": [],
+    "edges_excluded": false
+   },
+   "rotations_full": 316416,
+   "rotations_run": 316416,
+   "rotations_short": 512,
+   "pixel_size_A": 1.5,
+   "simulation": {
+    "molecule": "polI",
+    "structure": "4c3h.pdb",
+    "symmetry": "C1",
+    "pixel_size_A": 1.5,
+    "size": 256,
+    "template_box": 256,
+    "count": 8,
+    "dose_e_per_A2": 50.0,
+    "extra_noise_rel_var": 25.0,
+    "seed": 0,
+    "rng": "numpy.random.default_rng(seed), PCG64; per image: particle centers, rotation indices, noise field (see simlib.SEED)",
+    "defocus_A": 12000.0,
+    "ctf": "tm2d_utils.ctf_like_krios",
+    "pose_pool": 1024,
+    "ang_step_deg": 3.5,
+    "device": "Apple M2",
+    "software": {
+     "numpy": "2.4.6",
+     "vkdispatch": "0.1.0",
+     "tm2d": {
+      "file": "~/GitHub/tm2d-speedup/tm2d/tm2d/__init__.py",
+      "git": {
+       "commit": "1e3c458da97cac0c48dd712f87110b967dde30ae",
+       "modified_files": 0
+      }
+     },
+     "tm2d_utils": {
+      "file": "~/GitHub/tm2d-speedup/tm2d-utils/tm2d_utils/__init__.py",
+      "git": {
+       "commit": "927396ca52a1a982eabf25d89787f3c4cd1219a1",
+       "modified_files": 0
+      }
+     },
+     "tm2d_perf_test": {
+      "git": {
+       "commit": "d98cbf36441102c62c61f344a9b403801b04e64a",
+       "modified_files": 0
+      }
+     }
+    },
+    "sha256_data": {
+     "sim_256_polI.mrc": "cf7a47e1b45513078aec2709c10c980347f9ed0124b0c6f261a1c01086d0b739",
+     "density_polI_256.mrc": "391675a220ba02b22343501797892997c5a6eddbbb6f4580c356bf84dcb59911",
+     "rotations_C1.npy": "1939157fe6c9ec703d88e196f96f867b45f79194d93a16da03fea3e9540cb31d",
+     "4c3h.pdb": "5cf04d956a8696ad493c73008920ba0e40b707ef3105d7ad63e5c0fb9c2d0d6a"
+    }
+   },
+   "timing": {
+    "warmup_runs": 142,
+    "warmup_s": 30.01084589958191,
+    "trials": [
+     {
+      "T_s": 121.14122320804745,
+      "N_xcorr": 2531328,
+      "t_s": 0.20619970903499052,
+      "n_xcorr": 4096,
+      "steady_xcorr_per_s": 20897.436713365645,
+      "spans": {
+       "short": [
+        1796261222.451007,
+        1796261222.657216
+       ],
+       "full": [
+        1796261222.664447,
+        1796261343.80571
+       ]
+      }
+     },
+     {
+      "T_s": 121.26898137503304,
+      "N_xcorr": 2531328,
+      "t_s": 0.20761862501967698,
+      "n_xcorr": 4096,
+      "steady_xcorr_per_s": 20875.62821524344,
+      "spans": {
+       "short": [
+        1796261343.814846,
+        1796261344.022479
+       ],
+       "full": [
+        1796261344.0315058,
+        1796261465.300513
+       ]
+      }
+     },
+     {
+      "T_s": 120.88125562504865,
+      "N_xcorr": 2531328,
+      "t_s": 0.2136244160356,
+      "n_xcorr": 4096,
+      "steady_xcorr_per_s": 20943.744189545614,
+      "spans": {
+       "short": [
+        1796261465.310598,
+        1796261465.524236
+       ],
+       "full": [
+        1796261465.5351942,
+        1796261586.416476
+       ]
+      }
+     }
+    ]
+   },
+   "summary": {
+    "matching_time_s": 121.14122320804745,
+    "xcorr_per_s": 20895.678060413073,
+    "steady_xcorr_per_s": 20897.436713365645,
+    "startup_s": 1.6699540615081787,
+    "finish_s": 0.03415333398152143,
+    "total_time_s": 122.84533060353715,
+    "measured_search_s": {
+     "median": 121.14122320804745,
+     "min": 120.88125562504865,
+     "max": 121.26898137503304,
+     "xcorr": 2531328
+    },
+    "xcorr_full_search": 2531328,
+    "extrapolated": false
+   },
+   "detection": {
+    "all_found": true,
+    "found": 8,
+    "particles": 8,
+    "metric": "z",
+    "threshold": 7.0,
+    "radius_px": 3,
+    "z_at_truth_min": 11.781097412109375,
+    "z_at_truth_median": 13.609666347503662,
+    "per_image": [
+     {
+      "found": 1,
+      "particles": 1
+     },
+     {
+      "found": 1,
+      "particles": 1
+     },
+     {
+      "found": 1,
+      "particles": 1
+     },
+     {
+      "found": 1,
+      "particles": 1
+     },
+     {
+      "found": 1,
+      "particles": 1
+     },
+     {
+      "found": 1,
+      "particles": 1
+     },
+     {
+      "found": 1,
+      "particles": 1
+     },
+     {
+      "found": 1,
+      "particles": 1
+     }
+    ],
+    "max_z_map": 15.059551239013672,
+    "z_at_truth": [
+     14.7,
+     12.74,
+     15.06,
+     12.53,
+     11.78,
+     13.87,
+     13.77,
+     13.45
+    ],
+    "snr_at_truth": [
+     16.9,
+     15.19,
+     17.4,
+     14.71,
+     13.39,
+     15.39,
+     15.89,
+     15.74
+    ],
+    "snr_at_truth_min": 13.391185760498047
+   },
+   "maps_file": null,
+   "ok": true,
+   "finished_at": "2026-12-03T02:33:06+0100",
+   "monitor": {
+    "samples": 176,
+    "load_max": 4.2763671875,
+    "thermal_state": [
+     "Note: No performance warning level has been recorded",
+     "Note: No thermal warning level has been recorded"
+    ],
+    "on_battery": false,
+    "other_busy_cpu_processes": {
+     "92064": "/System/Library/PrivateFrameworks/MediaAnalysis.framework/Versions/A/mediaanalysisd",
+     "95906": "/System/Library/Frameworks/CoreSpotlight.framework/spotlightknowledged",
+     "542": "/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds_stores",
+     "34429": "/System/Library/PrivateFrameworks/CloudKitDaemon.framework/Support/cloudd",
+     "90460": "/System/Library/PrivateFrameworks/UsageTracking.framework/Versions/A/UsageTrackingAgent",
+     "89440": "/System/Library/Frameworks/CoreSpotlight.framework/spotlightknowledged",
+     "97877": "/System/Library/Frameworks/CoreSpotlight.framework/spotlightknowledged",
+     "90296": "/usr/libexec/mobileassetd",
+     "605": "/usr/sbin/cfprefsd",
+     "3347": "/System/Library/ExtensionKit/Extensions/TGOnDeviceInferenceProviderService.appex/Contents/MacOS/TGOnDeviceInferenceProviderService",
+     "81141": "/usr/libexec/aned",
+     "381": "/usr/libexec/dasd",
+     "2259": "/System/Library/PrivateFrameworks/People.framework/peopled",
+     "371": "/System/Library/PrivateFrameworks/ApplePushService.framework/apsd",
+     "88533": "/System/Library/PrivateFrameworks/CoreSuggestions.framework/Versions/A/Support/suggestd",
+     "698": "/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/corespotlightd",
+     "98089": "/Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService",
+     "1139": "/usr/libexec/trustd",
+     "95368": "/Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService",
+     "635": "/usr/libexec/trustd",
+     "406": "/System/Library/CoreServices/loginwindow.app/Contents/MacOS/loginwindow",
+     "96459": "/usr/libexec/PerfPowerServices",
+     "439": "/usr/libexec/airportd"
+    },
+    "clean": false
+   },
+   "wall_s": 396.0131719112396
+  },
+  {
+   "config": {
+    "name": "tm2d_density_polI_256_m8_d1",
+    "program": "tm2d",
+    "template": "density",
+    "molecule": "polI",
+    "symmetry": "C1",
+    "size": 256,
+    "box": 256,
+    "mics": 8,
+    "defoci": 1,
+    "output_radius": 0,
+    "n_small": 512,
+    "K": null,
+    "trials": 3,
+    "warmup_s": 30.0,
+    "max_rotations": 0,
+    "vk_device": 0,
+    "tm2d_tree": null,
+    "out": "~/GitHub/tm2d-speedup/tm2d_perf_test/work/M2_airy_20261203-0152/tm2d_density_polI_256_m8_d1.json"
+   },
+   "program": "tm2d",
+   "tm2d_file": "~/GitHub/tm2d-speedup/tm2d/tm2d/__init__.py",
+   "tm2d_git": {
+    "commit": "1e3c458da97cac0c48dd712f87110b967dde30ae",
+    "branch": "main",
+    "modified_files": 0
+   },
+   "tm2d_utils_git": {
+    "commit": "927396ca52a1a982eabf25d89787f3c4cd1219a1",
+    "branch": "main",
+    "modified_files": 0
+   },
+   "vkdispatch": "0.1.0",
+   "device": "Apple M2",
+   "plan": {
+    "mode": "image",
+    "K": 8,
+    "D": 1,
+    "K_fallbacks": [],
+    "edges_excluded": false
+   },
+   "rotations_full": 316416,
+   "rotations_run": 316416,
+   "rotations_short": 512,
+   "pixel_size_A": 1.5,
+   "simulation": {
+    "molecule": "polI",
+    "structure": "4c3h.pdb",
+    "symmetry": "C1",
+    "pixel_size_A": 1.5,
+    "size": 256,
+    "template_box": 256,
+    "count": 8,
+    "dose_e_per_A2": 50.0,
+    "extra_noise_rel_var": 25.0,
+    "seed": 0,
+    "rng": "numpy.random.default_rng(seed), PCG64; per image: particle centers, rotation indices, noise field (see simlib.SEED)",
+    "defocus_A": 12000.0,
+    "ctf": "tm2d_utils.ctf_like_krios",
+    "pose_pool": 1024,
+    "ang_step_deg": 3.5,
+    "device": "Apple M2",
+    "software": {
+     "numpy": "2.4.6",
+     "vkdispatch": "0.1.0",
+     "tm2d": {
+      "file": "~/GitHub/tm2d-speedup/tm2d/tm2d/__init__.py",
+      "git": {
+       "commit": "1e3c458da97cac0c48dd712f87110b967dde30ae",
+       "modified_files": 0
+      }
+     },
+     "tm2d_utils": {
+      "file": "~/GitHub/tm2d-speedup/tm2d-utils/tm2d_utils/__init__.py",
+      "git": {
+       "commit": "927396ca52a1a982eabf25d89787f3c4cd1219a1",
+       "modified_files": 0
+      }
+     },
+     "tm2d_perf_test": {
+      "git": {
+       "commit": "d98cbf36441102c62c61f344a9b403801b04e64a",
+       "modified_files": 0
+      }
+     }
+    },
+    "sha256_data": {
+     "sim_256_polI.mrc": "cf7a47e1b45513078aec2709c10c980347f9ed0124b0c6f261a1c01086d0b739",
+     "density_polI_256.mrc": "391675a220ba02b22343501797892997c5a6eddbbb6f4580c356bf84dcb59911",
+     "rotations_C1.npy": "1939157fe6c9ec703d88e196f96f867b45f79194d93a16da03fea3e9540cb31d",
+     "4c3h.pdb": "5cf04d956a8696ad493c73008920ba0e40b707ef3105d7ad63e5c0fb9c2d0d6a"
+    }
+   },
+   "timing": {
+    "warmup_runs": 156,
+    "warmup_s": 30.066563844680786,
+    "trials": [
+     {
+      "T_s": 117.03160587500315,
+      "N_xcorr": 2531328,
+      "t_s": 0.18890066596213728,
+      "n_xcorr": 4096,
+      "steady_xcorr_per_s": 21629.352003435546,
+      "spans": {
+       "short": [
+        1796261619.1211789,
+        1796261619.310081
+       ],
+       "full": [
+        1796261619.313473,
+        1796261736.3450959
+       ]
+      }
+     },
+     {
+      "T_s": 117.09180837502936,
+      "N_xcorr": 2531328,
+      "t_s": 0.18915979197481647,
+      "n_xcorr": 4096,
+      "steady_xcorr_per_s": 21618.261268088423,
+      "spans": {
+       "short": [
+        1796261736.3487208,
+        1796261736.5378828
+       ],
+       "full": [
+        1796261736.541353,
+        1796261853.633177
+       ]
+      }
+     },
+     {
+      "T_s": 117.51071670802776,
+      "N_xcorr": 2531328,
+      "t_s": 0.18979525001486763,
+      "n_xcorr": 4096,
+      "steady_xcorr_per_s": 21541.187782985937,
+      "spans": {
+       "short": [
+        1796261853.636833,
+        1796261853.8266308
+       ],
+       "full": [
+        1796261853.830013,
+        1796261971.340758
+       ]
+      }
+     }
+    ]
+   },
+   "summary": {
+    "matching_time_s": 117.09180837502936,
+    "xcorr_per_s": 21618.318438575105,
+    "steady_xcorr_per_s": 21618.261268088423,
+    "startup_s": 2.272890090942383,
+    "finish_s": 0.01166229200316593,
+    "total_time_s": 119.37636075797491,
+    "measured_search_s": {
+     "median": 117.09180837502936,
+     "min": 117.03160587500315,
+     "max": 117.51071670802776,
+     "xcorr": 2531328
+    },
+    "xcorr_full_search": 2531328,
+    "extrapolated": false
+   },
+   "detection": {
+    "all_found": true,
+    "found": 8,
+    "particles": 8,
+    "metric": "z",
+    "threshold": 7.0,
+    "radius_px": 3,
+    "z_at_truth_min": 10.076531410217285,
+    "z_at_truth_median": 10.891441345214844,
+    "per_image": [
+     {
+      "found": 1,
+      "particles": 1
+     },
+     {
+      "found": 1,
+      "particles": 1
+     },
+     {
+      "found": 1,
+      "particles": 1
+     },
+     {
+      "found": 1,
+      "particles": 1
+     },
+     {
+      "found": 1,
+      "particles": 1
+     },
+     {
+      "found": 1,
+      "particles": 1
+     },
+     {
+      "found": 1,
+      "particles": 1
+     },
+     {
+      "found": 1,
+      "particles": 1
+     }
+    ],
+    "max_z_map": 12.023898124694824,
+    "z_at_truth": [
+     11.33,
+     10.22,
+     12.02,
+     10.12,
+     10.08,
+     10.96,
+     10.82,
+     11.34
+    ],
+    "snr_at_truth": [
+     13.86,
+     13.11,
+     14.7,
+     12.78,
+     12.14,
+     12.77,
+     13.26,
+     14.19
+    ],
+    "snr_at_truth_min": 12.135359764099121
+   },
+   "maps_file": null,
+   "ok": true,
+   "finished_at": "2026-12-03T02:39:31+0100",
+   "monitor": {
+    "samples": 171,
+    "load_max": 1.9755859375,
+    "thermal_state": [
+     "Note: No performance warning level has been recorded",
+     "Note: No thermal warning level has been recorded"
+    ],
+    "on_battery": false,
+    "other_busy_cpu_processes": {
+     "95906": "/System/Library/Frameworks/CoreSpotlight.framework/spotlightknowledged",
+     "90296": "/usr/libexec/mobileassetd",
+     "542": "/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds_stores",
+     "381": "/usr/libexec/dasd",
+     "87828": "/System/Applications/News.app/Contents/PlugIns/NewsToday2.appex/Contents/MacOS/NewsToday2",
+     "88350": "/usr/libexec/duetexpertd",
+     "98828": "/System/Library/PrivateFrameworks/WorkflowKit.framework/XPCServices/BackgroundShortcutRunner.xpc/Contents/MacOS/BackgroundShortcutRunner",
+     "371": "/System/Library/PrivateFrameworks/ApplePushService.framework/apsd",
+     "645": "/System/Library/PrivateFrameworks/IDS.framework/identityservicesd.app/Contents/MacOS/identityservicesd",
+     "88533": "/System/Library/PrivateFrameworks/CoreSuggestions.framework/Versions/A/Support/suggestd",
+     "698": "/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/corespotlightd"
+    },
+    "clean": false
+   },
+   "wall_s": 384.85761404037476
+  },
+  {
+   "config": {
+    "name": "tm2d_density_polI_256_m8_d1_r8",
+    "program": "tm2d",
+    "template": "density",
+    "molecule": "polI",
+    "symmetry": "C1",
+    "size": 256,
+    "box": 256,
+    "mics": 8,
+    "defoci": 1,
+    "output_radius": 8,
+    "n_small": 512,
+    "K": null,
+    "trials": 3,
+    "warmup_s": 30.0,
+    "max_rotations": 0,
+    "vk_device": 0,
+    "tm2d_tree": null,
+    "out": "~/GitHub/tm2d-speedup/tm2d_perf_test/work/M2_airy_20261203-0152/tm2d_density_polI_256_m8_d1_r8.json"
+   },
+   "program": "tm2d",
+   "tm2d_file": "~/GitHub/tm2d-speedup/tm2d/tm2d/__init__.py",
+   "tm2d_git": {
+    "commit": "1e3c458da97cac0c48dd712f87110b967dde30ae",
+    "branch": "main",
+    "modified_files": 0
+   },
+   "tm2d_utils_git": {
+    "commit": "927396ca52a1a982eabf25d89787f3c4cd1219a1",
+    "branch": "main",
+    "modified_files": 0
+   },
+   "vkdispatch": "0.1.0",
+   "device": "Apple M2",
+   "plan": {
+    "mode": "image",
+    "K": 8,
+    "D": 1,
+    "K_fallbacks": [],
+    "edges_excluded": false
+   },
+   "rotations_full": 316416,
+   "rotations_run": 316416,
+   "rotations_short": 512,
+   "pixel_size_A": 1.5,
+   "simulation": {
+    "molecule": "polI",
+    "structure": "4c3h.pdb",
+    "symmetry": "C1",
+    "pixel_size_A": 1.5,
+    "size": 256,
+    "template_box": 256,
+    "count": 8,
+    "dose_e_per_A2": 50.0,
+    "extra_noise_rel_var": 25.0,
+    "seed": 0,
+    "rng": "numpy.random.default_rng(seed), PCG64; per image: particle centers, rotation indices, noise field (see simlib.SEED)",
+    "defocus_A": 12000.0,
+    "ctf": "tm2d_utils.ctf_like_krios",
+    "pose_pool": 1024,
+    "ang_step_deg": 3.5,
+    "device": "Apple M2",
+    "software": {
+     "numpy": "2.4.6",
+     "vkdispatch": "0.1.0",
+     "tm2d": {
+      "file": "~/GitHub/tm2d-speedup/tm2d/tm2d/__init__.py",
+      "git": {
+       "commit": "1e3c458da97cac0c48dd712f87110b967dde30ae",
+       "modified_files": 0
+      }
+     },
+     "tm2d_utils": {
+      "file": "~/GitHub/tm2d-speedup/tm2d-utils/tm2d_utils/__init__.py",
+      "git": {
+       "commit": "927396ca52a1a982eabf25d89787f3c4cd1219a1",
+       "modified_files": 0
+      }
+     },
+     "tm2d_perf_test": {
+      "git": {
+       "commit": "d98cbf36441102c62c61f344a9b403801b04e64a",
+       "modified_files": 0
+      }
+     }
+    },
+    "sha256_data": {
+     "sim_256_polI.mrc": "cf7a47e1b45513078aec2709c10c980347f9ed0124b0c6f261a1c01086d0b739",
+     "density_polI_256.mrc": "391675a220ba02b22343501797892997c5a6eddbbb6f4580c356bf84dcb59911",
+     "rotations_C1.npy": "1939157fe6c9ec703d88e196f96f867b45f79194d93a16da03fea3e9540cb31d",
+     "4c3h.pdb": "5cf04d956a8696ad493c73008920ba0e40b707ef3105d7ad63e5c0fb9c2d0d6a"
+    }
+   },
+   "timing": {
+    "warmup_runs": 233,
+    "warmup_s": 30.10505437850952,
+    "trials": [
+     {
+      "T_s": 77.2096886659856,
+      "N_xcorr": 2531328,
+      "t_s": 0.1296084169880487,
+      "n_xcorr": 4096,
+      "steady_xcorr_per_s": 32787.09611920607,
+      "spans": {
+       "short": [
+        1796262003.742708,
+        1796262003.872334
+       ],
+       "full": [
+        1796262003.8735502,
+        1796262081.083251
+       ]
+      }
+     },
+     {
+      "T_s": 77.10749799996847,
+      "N_xcorr": 2531328,
+      "t_s": 0.1263535419711843,
+      "n_xcorr": 4096,
+      "steady_xcorr_per_s": 32829.23393505687,
+      "spans": {
+       "short": [
+        1796262081.0840828,
+        1796262081.210439
+       ],
+       "full": [
+        1796262081.211196,
+        1796262158.3187149
+       ]
+      }
+     },
+     {
+      "T_s": 77.15171779203229,
+      "N_xcorr": 2531328,
+      "t_s": 0.1279109159950167,
+      "n_xcorr": 4096,
+      "steady_xcorr_per_s": 32811.05027783614,
+      "spans": {
+       "short": [
+        1796262158.32015,
+        1796262158.448074
+       ],
+       "full": [
+        1796262158.4493089,
+        1796262235.601045
+       ]
+      }
+     }
+    ]
+   },
+   "summary": {
+    "matching_time_s": 77.15171779203229,
+    "xcorr_per_s": 32809.74257531591,
+    "steady_xcorr_per_s": 32811.05027783614,
+    "startup_s": 1.9998810291290283,
+    "finish_s": 0.007577124983072281,
+    "total_time_s": 79.15917594614439,
+    "measured_search_s": {
+     "median": 77.15171779203229,
+     "min": 77.10749799996847,
+     "max": 77.2096886659856,
+     "xcorr": 2531328
+    },
+    "xcorr_full_search": 2531328,
+    "extrapolated": false
+   },
+   "detection": {
+    "all_found": true,
+    "found": 8,
+    "particles": 8,
+    "metric": "z",
+    "threshold": 7.0,
+    "radius_px": 3,
+    "z_at_truth_min": 10.076531410217285,
+    "z_at_truth_median": 10.891441345214844,
+    "per_image": [
+     {
+      "found": 1,
+      "particles": 1
+     },
+     {
+      "found": 1,
+      "particles": 1
+     },
+     {
+      "found": 1,
+      "particles": 1
+     },
+     {
+      "found": 1,
+      "particles": 1
+     },
+     {
+      "found": 1,
+      "particles": 1
+     },
+     {
+      "found": 1,
+      "particles": 1
+     },
+     {
+      "found": 1,
+      "particles": 1
+     },
+     {
+      "found": 1,
+      "particles": 1
+     }
+    ],
+    "max_z_map": 12.023898124694824,
+    "z_at_truth": [
+     11.33,
+     10.22,
+     12.02,
+     10.12,
+     10.08,
+     10.96,
+     10.82,
+     11.34
+    ],
+    "snr_at_truth": [
+     13.86,
+     13.11,
+     14.7,
+     12.78,
+     12.14,
+     12.77,
+     13.26,
+     14.19
+    ],
+    "snr_at_truth_min": 12.135359764099121
+   },
+   "maps_file": null,
+   "ok": true,
+   "finished_at": "2026-12-03T02:43:55+0100",
+   "monitor": {
+    "samples": 112,
+    "load_max": 1.93603515625,
+    "thermal_state": [
+     "Note: No performance warning level has been recorded",
+     "Note: No thermal warning level has been recorded"
+    ],
+    "on_battery": false,
+    "other_busy_cpu_processes": {
+     "95906": "/System/Library/Frameworks/CoreSpotlight.framework/spotlightknowledged",
+     "542": "/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds_stores",
+     "406": "/System/Library/CoreServices/loginwindow.app/Contents/MacOS/loginwindow",
+     "439": "/usr/libexec/airportd"
+    },
+    "clean": false
+   },
+   "wall_s": 264.24631094932556
+  },
+  {
+   "config": {
+    "name": "tm2d_atomic_polI_256_m8_d1_r8",
+    "program": "tm2d",
+    "template": "atomic",
+    "molecule": "polI",
+    "symmetry": "C1",
+    "size": 256,
+    "box": 256,
+    "mics": 8,
+    "defoci": 1,
+    "output_radius": 8,
+    "n_small": 512,
+    "K": null,
+    "trials": 3,
+    "warmup_s": 30.0,
+    "max_rotations": 0,
+    "vk_device": 0,
+    "tm2d_tree": null,
+    "out": "~/GitHub/tm2d-speedup/tm2d_perf_test/work/M2_airy_20261203-0152/tm2d_atomic_polI_256_m8_d1_r8.json"
+   },
+   "program": "tm2d",
+   "tm2d_file": "~/GitHub/tm2d-speedup/tm2d/tm2d/__init__.py",
+   "tm2d_git": {
+    "commit": "1e3c458da97cac0c48dd712f87110b967dde30ae",
+    "branch": "main",
+    "modified_files": 0
+   },
+   "tm2d_utils_git": {
+    "commit": "927396ca52a1a982eabf25d89787f3c4cd1219a1",
+    "branch": "main",
+    "modified_files": 0
+   },
+   "vkdispatch": "0.1.0",
+   "device": "Apple M2",
+   "plan": {
+    "mode": "image",
+    "K": 8,
+    "D": 1,
+    "K_fallbacks": [],
+    "edges_excluded": false
+   },
+   "rotations_full": 316416,
+   "rotations_run": 316416,
+   "rotations_short": 512,
+   "pixel_size_A": 1.5,
+   "simulation": {
+    "molecule": "polI",
+    "structure": "4c3h.pdb",
+    "symmetry": "C1",
+    "pixel_size_A": 1.5,
+    "size": 256,
+    "template_box": 256,
+    "count": 8,
+    "dose_e_per_A2": 50.0,
+    "extra_noise_rel_var": 25.0,
+    "seed": 0,
+    "rng": "numpy.random.default_rng(seed), PCG64; per image: particle centers, rotation indices, noise field (see simlib.SEED)",
+    "defocus_A": 12000.0,
+    "ctf": "tm2d_utils.ctf_like_krios",
+    "pose_pool": 1024,
+    "ang_step_deg": 3.5,
+    "device": "Apple M2",
+    "software": {
+     "numpy": "2.4.6",
+     "vkdispatch": "0.1.0",
+     "tm2d": {
+      "file": "~/GitHub/tm2d-speedup/tm2d/tm2d/__init__.py",
+      "git": {
+       "commit": "1e3c458da97cac0c48dd712f87110b967dde30ae",
+       "modified_files": 0
+      }
+     },
+     "tm2d_utils": {
+      "file": "~/GitHub/tm2d-speedup/tm2d-utils/tm2d_utils/__init__.py",
+      "git": {
+       "commit": "927396ca52a1a982eabf25d89787f3c4cd1219a1",
+       "modified_files": 0
+      }
+     },
+     "tm2d_perf_test": {
+      "git": {
+       "commit": "d98cbf36441102c62c61f344a9b403801b04e64a",
+       "modified_files": 0
+      }
+     }
+    },
+    "sha256_data": {
+     "sim_256_polI.mrc": "cf7a47e1b45513078aec2709c10c980347f9ed0124b0c6f261a1c01086d0b739",
+     "density_polI_256.mrc": "391675a220ba02b22343501797892997c5a6eddbbb6f4580c356bf84dcb59911",
+     "rotations_C1.npy": "1939157fe6c9ec703d88e196f96f867b45f79194d93a16da03fea3e9540cb31d",
+     "4c3h.pdb": "5cf04d956a8696ad493c73008920ba0e40b707ef3105d7ad63e5c0fb9c2d0d6a"
+    }
+   },
+   "timing": {
+    "warmup_runs": 211,
+    "warmup_s": 30.120278120040894,
+    "trials": [
+     {
+      "T_s": 82.02074995799921,
+      "N_xcorr": 2531328,
+      "t_s": 0.14225745800649747,
+      "n_xcorr": 4096,
+      "steady_xcorr_per_s": 30865.63910541251,
+      "spans": {
+       "short": [
+        1796262267.712854,
+        1796262267.855124
+       ],
+       "full": [
+        1796262267.856353,
+        1796262349.877125
+       ]
+      }
+     },
+     {
+      "T_s": 82.0407842079876,
+      "N_xcorr": 2531328,
+      "t_s": 0.1431877079885453,
+      "n_xcorr": 4096,
+      "steady_xcorr_per_s": 30858.43917287645,
+      "spans": {
+       "short": [
+        1796262349.878556,
+        1796262350.021756
+       ],
+       "full": [
+        1796262350.022989,
+        1796262432.063838
+       ]
+      }
+     },
+     {
+      "T_s": 81.81500079104444,
+      "N_xcorr": 2531328,
+      "t_s": 0.14337399997748435,
+      "n_xcorr": 4096,
+      "steady_xcorr_per_s": 30943.81854870096,
+      "spans": {
+       "short": [
+        1796262432.0657852,
+        1796262432.209172
+       ],
+       "full": [
+        1796262432.210459,
+        1796262514.025484
+       ]
+      }
+     }
+    ]
+   },
+   "summary": {
+    "matching_time_s": 82.02074995799921,
+    "xcorr_per_s": 30862.044071728556,
+    "steady_xcorr_per_s": 30865.63910541251,
+    "startup_s": 1.706568956375122,
+    "finish_s": 0.008249917009379715,
+    "total_time_s": 83.73556883138372,
+    "measured_search_s": {
+     "median": 82.02074995799921,
+     "min": 81.81500079104444,
+     "max": 82.0407842079876,
+     "xcorr": 2531328
+    },
+    "xcorr_full_search": 2531328,
+    "extrapolated": false
+   },
+   "detection": {
+    "all_found": true,
+    "found": 8,
+    "particles": 8,
+    "metric": "z",
+    "threshold": 7.0,
+    "radius_px": 3,
+    "z_at_truth_min": 11.781097412109375,
+    "z_at_truth_median": 13.609666347503662,
+    "per_image": [
+     {
+      "found": 1,
+      "particles": 1
+     },
+     {
+      "found": 1,
+      "particles": 1
+     },
+     {
+      "found": 1,
+      "particles": 1
+     },
+     {
+      "found": 1,
+      "particles": 1
+     },
+     {
+      "found": 1,
+      "particles": 1
+     },
+     {
+      "found": 1,
+      "particles": 1
+     },
+     {
+      "found": 1,
+      "particles": 1
+     },
+     {
+      "found": 1,
+      "particles": 1
+     }
+    ],
+    "max_z_map": 15.059551239013672,
+    "z_at_truth": [
+     14.7,
+     12.74,
+     15.06,
+     12.53,
+     11.78,
+     13.87,
+     13.77,
+     13.45
+    ],
+    "snr_at_truth": [
+     16.9,
+     15.19,
+     17.4,
+     14.71,
+     13.39,
+     15.39,
+     15.89,
+     15.74
+    ],
+    "snr_at_truth_min": 13.391185760498047
+   },
+   "maps_file": null,
+   "ok": true,
+   "finished_at": "2026-12-03T02:48:34+0100",
+   "monitor": {
+    "samples": 119,
+    "load_max": 2.17138671875,
+    "thermal_state": [
+     "Note: No performance warning level has been recorded",
+     "Note: No thermal warning level has been recorded"
+    ],
+    "on_battery": false,
+    "other_busy_cpu_processes": {
+     "95906": "/System/Library/Frameworks/CoreSpotlight.framework/spotlightknowledged",
+     "381": "/usr/libexec/dasd",
+     "96459": "/usr/libexec/PerfPowerServices",
+     "408": "/usr/libexec/runningboardd",
+     "91995": "/Applications/Firefox.app/Contents/MacOS/plugin-container.app/Contents/MacOS/plugin-container",
+     "542": "/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds_stores",
+     "3347": "/System/Library/ExtensionKit/Extensions/TGOnDeviceInferenceProviderService.appex/Contents/MacOS/TGOnDeviceInferenceProviderService",
+     "3349": "/System/Library/ExtensionKit/Extensions/TGOnDeviceInferenceProviderService.appex/Contents/MacOS/TGOnDeviceInferenceProviderService",
+     "439": "/usr/libexec/airportd",
+     "92227": "/System/Library/PrivateFrameworks/ReplicatorCore.framework/Support/replicatord",
+     "92064": "/System/Library/PrivateFrameworks/MediaAnalysis.framework/Versions/A/mediaanalysisd"
+    },
+    "clean": false
+   },
+   "wall_s": 278.4864499568939
+  },
+  {
+   "config": {
+    "name": "tm2d_atomic_polI_256_m8_d8",
+    "program": "tm2d",
+    "template": "atomic",
+    "molecule": "polI",
+    "symmetry": "C1",
+    "size": 256,
+    "box": 256,
+    "mics": 8,
+    "defoci": 8,
+    "output_radius": 0,
+    "n_small": 512,
+    "K": null,
+    "trials": 3,
+    "warmup_s": 30.0,
+    "max_rotations": 0,
+    "vk_device": 0,
+    "tm2d_tree": null,
+    "out": "~/GitHub/tm2d-speedup/tm2d_perf_test/work/M2_airy_20261203-0152/tm2d_atomic_polI_256_m8_d8.json"
+   },
+   "program": "tm2d",
+   "tm2d_file": "~/GitHub/tm2d-speedup/tm2d/tm2d/__init__.py",
+   "tm2d_git": {
+    "commit": "1e3c458da97cac0c48dd712f87110b967dde30ae",
+    "branch": "main",
+    "modified_files": 0
+   },
+   "tm2d_utils_git": {
+    "commit": "927396ca52a1a982eabf25d89787f3c4cd1219a1",
+    "branch": "main",
+    "modified_files": 0
+   },
+   "vkdispatch": "0.1.0",
+   "device": "Apple M2",
+   "plan": {
+    "mode": "image",
+    "K": 8,
+    "D": 8,
+    "K_fallbacks": [],
+    "edges_excluded": false
+   },
+   "rotations_full": 316416,
+   "rotations_run": 316416,
+   "rotations_short": 512,
+   "pixel_size_A": 1.5,
+   "simulation": {
+    "molecule": "polI",
+    "structure": "4c3h.pdb",
+    "symmetry": "C1",
+    "pixel_size_A": 1.5,
+    "size": 256,
+    "template_box": 256,
+    "count": 8,
+    "dose_e_per_A2": 50.0,
+    "extra_noise_rel_var": 25.0,
+    "seed": 0,
+    "rng": "numpy.random.default_rng(seed), PCG64; per image: particle centers, rotation indices, noise field (see simlib.SEED)",
+    "defocus_A": 12000.0,
+    "ctf": "tm2d_utils.ctf_like_krios",
+    "pose_pool": 1024,
+    "ang_step_deg": 3.5,
+    "device": "Apple M2",
+    "software": {
+     "numpy": "2.4.6",
+     "vkdispatch": "0.1.0",
+     "tm2d": {
+      "file": "~/GitHub/tm2d-speedup/tm2d/tm2d/__init__.py",
+      "git": {
+       "commit": "1e3c458da97cac0c48dd712f87110b967dde30ae",
+       "modified_files": 0
+      }
+     },
+     "tm2d_utils": {
+      "file": "~/GitHub/tm2d-speedup/tm2d-utils/tm2d_utils/__init__.py",
+      "git": {
+       "commit": "927396ca52a1a982eabf25d89787f3c4cd1219a1",
+       "modified_files": 0
+      }
+     },
+     "tm2d_perf_test": {
+      "git": {
+       "commit": "d98cbf36441102c62c61f344a9b403801b04e64a",
+       "modified_files": 0
+      }
+     }
+    },
+    "sha256_data": {
+     "sim_256_polI.mrc": "cf7a47e1b45513078aec2709c10c980347f9ed0124b0c6f261a1c01086d0b739",
+     "density_polI_256.mrc": "391675a220ba02b22343501797892997c5a6eddbbb6f4580c356bf84dcb59911",
+     "rotations_C1.npy": "1939157fe6c9ec703d88e196f96f867b45f79194d93a16da03fea3e9540cb31d",
+     "4c3h.pdb": "5cf04d956a8696ad493c73008920ba0e40b707ef3105d7ad63e5c0fb9c2d0d6a"
+    }
+   },
+   "timing": {
+    "warmup_runs": 28,
+    "warmup_s": 30.887648105621338,
+    "trials": [
+     {
+      "T_s": 676.7955862089875,
+      "N_xcorr": 20250624,
+      "t_s": 1.1170334999915212,
+      "n_xcorr": 32768,
+      "steady_xcorr_per_s": 29922.299470570157,
+      "spans": {
+       "short": [
+        1796262549.338619,
+        1796262550.455657
+       ],
+       "full": [
+        1796262550.459326,
+        1796263227.255003
+       ]
+      }
+     },
+     {
+      "T_s": 678.1188085000031,
+      "N_xcorr": 20250624,
+      "t_s": 1.1009555000346154,
+      "n_xcorr": 32768,
+      "steady_xcorr_per_s": 29863.10613584505,
+      "spans": {
+       "short": [
+        1796263227.259285,
+        1796263228.360244
+       ],
+       "full": [
+        1796263228.3645089,
+        1796263906.490201
+       ]
+      }
+     },
+     {
+      "T_s": 678.1463053749758,
+      "N_xcorr": 20250624,
+      "t_s": 1.100323999999091,
+      "n_xcorr": 32768,
+      "steady_xcorr_per_s": 29861.865451059366,
+      "spans": {
+       "short": [
+        1796263906.494118,
+        1796263907.594461
+       ],
+       "full": [
+        1796263907.603702,
+        1796264585.75114
+       ]
+      }
+     }
+    ]
+   },
+   "summary": {
+    "matching_time_s": 678.1188085000031,
+    "xcorr_per_s": 29862.943994717276,
+    "steady_xcorr_per_s": 29863.10613584505,
+    "startup_s": 4.076525926589966,
+    "finish_s": 0.033559000003151596,
+    "total_time_s": 682.2288934265962,
+    "measured_search_s": {
+     "median": 678.1188085000031,
+     "min": 676.7955862089875,
+     "max": 678.1463053749758,
+     "xcorr": 20250624
+    },
+    "xcorr_full_search": 20250624,
+    "extrapolated": false
+   },
+   "detection": {
+    "all_found": true,
+    "found": 8,
+    "particles": 8,
+    "metric": "z",
+    "threshold": 7.0,
+    "radius_px": 3,
+    "z_at_truth_min": 11.8572416305542,
+    "z_at_truth_median": 13.63409423828125,
+    "per_image": [
+     {
+      "found": 1,
+      "particles": 1
+     },
+     {
+      "found": 1,
+      "particles": 1
+     },
+     {
+      "found": 1,
+      "particles": 1
+     },
+     {
+      "found": 1,
+      "particles": 1
+     },
+     {
+      "found": 1,
+      "particles": 1
+     },
+     {
+      "found": 1,
+      "particles": 1
+     },
+     {
+      "found": 1,
+      "particles": 1
+     },
+     {
+      "found": 1,
+      "particles": 1
+     }
+    ],
+    "max_z_map": 15.047325134277344,
+    "z_at_truth": [
+     14.74,
+     12.75,
+     15.05,
+     12.53,
+     11.86,
+     13.91,
+     13.8,
+     13.47
+    ],
+    "snr_at_truth": [
+     16.92,
+     15.19,
+     17.4,
+     14.71,
+     13.45,
+     15.45,
+     15.89,
+     15.74
+    ],
+    "snr_at_truth_min": 13.445414543151855
+   },
+   "maps_file": null,
+   "ok": true,
+   "finished_at": "2026-12-03T03:23:05+0100",
+   "monitor": {
+    "samples": 993,
+    "load_max": 1.89794921875,
+    "thermal_state": [
+     "Note: No performance warning level has been recorded",
+     "Note: No thermal warning level has been recorded"
+    ],
+    "on_battery": false,
+    "other_busy_cpu_processes": {
+     "95906": "/System/Library/Frameworks/CoreSpotlight.framework/spotlightknowledged",
+     "542": "/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds_stores",
+     "92064": "/System/Library/PrivateFrameworks/MediaAnalysis.framework/Versions/A/mediaanalysisd",
+     "3347": "/System/Library/ExtensionKit/Extensions/TGOnDeviceInferenceProviderService.appex/Contents/MacOS/TGOnDeviceInferenceProviderService",
+     "357": "/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds",
+     "81141": "/usr/libexec/aned",
+     "1": "/sbin/launchd",
+     "87828": "/System/Applications/News.app/Contents/PlugIns/NewsToday2.appex/Contents/MacOS/NewsToday2",
+     "439": "/usr/libexec/airportd",
+     "90537": "/System/Library/Frameworks/Contacts.framework/Support/contactsd",
+     "89433": "/usr/libexec/knowledge-agent",
+     "675": "/usr/libexec/biomesyncd",
+     "406": "/System/Library/CoreServices/loginwindow.app/Contents/MacOS/loginwindow",
+     "1423": "/usr/libexec/biomesyncd",
+     "1469": "/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared",
+     "92055": "/System/Library/PrivateFrameworks/SafariSafeBrowsing.framework/com.apple.Safari.SafeBrowsing.Service",
+     "90296": "/usr/libexec/mobileassetd",
+     "381": "/usr/libexec/dasd",
+     "2232": "/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared",
+     "34429": "/System/Library/PrivateFrameworks/CloudKitDaemon.framework/Support/cloudd",
+     "88479": "/usr/libexec/searchpartyuseragent",
+     "2618": "/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared",
+     "408": "/usr/libexec/runningboardd",
+     "96459": "/usr/libexec/PerfPowerServices",
+     "88533": "/System/Library/PrivateFrameworks/CoreSuggestions.framework/Versions/A/Support/suggestd",
+     "698": "/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/corespotlightd",
+     "97877": "/System/Library/Frameworks/CoreSpotlight.framework/spotlightknowledged",
+     "3281": "/Applications/GlobalProtect.app/Contents/Resources/PanGpHipMp",
+     "45657": "/System/Library/CoreServices/Software Update.app/Contents/Resources/softwareupdated",
+     "332": "/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/FSEvents.framework/Versions/A/Support/fseventsd"
+    },
+    "clean": false
+   },
+   "wall_s": 2071.8452990055084
+  },
+  {
+   "config": {
+    "name": "tm2d_density_polI_256_m8_d8",
+    "program": "tm2d",
+    "template": "density",
+    "molecule": "polI",
+    "symmetry": "C1",
+    "size": 256,
+    "box": 256,
+    "mics": 8,
+    "defoci": 8,
+    "output_radius": 0,
+    "n_small": 512,
+    "K": null,
+    "trials": 3,
+    "warmup_s": 30.0,
+    "max_rotations": 0,
+    "vk_device": 0,
+    "tm2d_tree": null,
+    "out": "~/GitHub/tm2d-speedup/tm2d_perf_test/work/M2_airy_20261203-0152/tm2d_density_polI_256_m8_d8.json"
+   },
+   "program": "tm2d",
+   "tm2d_file": "~/GitHub/tm2d-speedup/tm2d/tm2d/__init__.py",
+   "tm2d_git": {
+    "commit": "1e3c458da97cac0c48dd712f87110b967dde30ae",
+    "branch": "main",
+    "modified_files": 0
+   },
+   "tm2d_utils_git": {
+    "commit": "927396ca52a1a982eabf25d89787f3c4cd1219a1",
+    "branch": "main",
+    "modified_files": 0
+   },
+   "vkdispatch": "0.1.0",
+   "device": "Apple M2",
+   "plan": {
+    "mode": "image",
+    "K": 8,
+    "D": 8,
+    "K_fallbacks": [],
+    "edges_excluded": false
+   },
+   "rotations_full": 316416,
+   "rotations_run": 316416,
+   "rotations_short": 512,
+   "pixel_size_A": 1.5,
+   "simulation": {
+    "molecule": "polI",
+    "structure": "4c3h.pdb",
+    "symmetry": "C1",
+    "pixel_size_A": 1.5,
+    "size": 256,
+    "template_box": 256,
+    "count": 8,
+    "dose_e_per_A2": 50.0,
+    "extra_noise_rel_var": 25.0,
+    "seed": 0,
+    "rng": "numpy.random.default_rng(seed), PCG64; per image: particle centers, rotation indices, noise field (see simlib.SEED)",
+    "defocus_A": 12000.0,
+    "ctf": "tm2d_utils.ctf_like_krios",
+    "pose_pool": 1024,
+    "ang_step_deg": 3.5,
+    "device": "Apple M2",
+    "software": {
+     "numpy": "2.4.6",
+     "vkdispatch": "0.1.0",
+     "tm2d": {
+      "file": "~/GitHub/tm2d-speedup/tm2d/tm2d/__init__.py",
+      "git": {
+       "commit": "1e3c458da97cac0c48dd712f87110b967dde30ae",
+       "modified_files": 0
+      }
+     },
+     "tm2d_utils": {
+      "file": "~/GitHub/tm2d-speedup/tm2d-utils/tm2d_utils/__init__.py",
+      "git": {
+       "commit": "927396ca52a1a982eabf25d89787f3c4cd1219a1",
+       "modified_files": 0
+      }
+     },
+     "tm2d_perf_test": {
+      "git": {
+       "commit": "d98cbf36441102c62c61f344a9b403801b04e64a",
+       "modified_files": 0
+      }
+     }
+    },
+    "sha256_data": {
+     "sim_256_polI.mrc": "cf7a47e1b45513078aec2709c10c980347f9ed0124b0c6f261a1c01086d0b739",
+     "density_polI_256.mrc": "391675a220ba02b22343501797892997c5a6eddbbb6f4580c356bf84dcb59911",
+     "rotations_C1.npy": "1939157fe6c9ec703d88e196f96f867b45f79194d93a16da03fea3e9540cb31d",
+     "4c3h.pdb": "5cf04d956a8696ad493c73008920ba0e40b707ef3105d7ad63e5c0fb9c2d0d6a"
+    }
+   },
+   "timing": {
+    "warmup_runs": 28,
+    "warmup_s": 30.818017959594727,
+    "trials": [
+     {
+      "T_s": 679.6065140420105,
+      "N_xcorr": 20250624,
+      "t_s": 1.094142957997974,
+      "n_xcorr": 32768,
+      "steady_xcorr_per_s": 29797.32848157112,
+      "spans": {
+       "short": [
+        1796264621.7187681,
+        1796264622.8129148
+       ],
+       "full": [
+        1796264622.816336,
+        1796265302.426451
+       ]
+      }
+     },
+     {
+      "T_s": 679.797468292003,
+      "N_xcorr": 20250624,
+      "t_s": 1.1535046659992076,
+      "n_xcorr": 32768,
+      "steady_xcorr_per_s": 29791.550626893848,
+      "spans": {
+       "short": [
+        1796265302.430331,
+        1796265303.583843
+       ],
+       "full": [
+        1796265303.5933208,
+        1796265983.392412
+       ]
+      }
+     },
+     {
+      "T_s": 681.2578756249859,
+      "N_xcorr": 20250624,
+      "t_s": 1.1020756669458933,
+      "n_xcorr": 32768,
+      "steady_xcorr_per_s": 29725.330580504164,
+      "spans": {
+       "short": [
+        1796265983.3970492,
+        1796265984.499131
+       ],
+       "full": [
+        1796265984.5033998,
+        1796266665.762843
+       ]
+      }
+     }
+    ]
+   },
+   "summary": {
+    "matching_time_s": 679.797468292003,
+    "xcorr_per_s": 29789.201849897832,
+    "steady_xcorr_per_s": 29791.550626893848,
+    "startup_s": 4.679904937744141,
+    "finish_s": 0.013396042049862444,
+    "total_time_s": 684.490769271797,
+    "measured_search_s": {
+     "median": 679.797468292003,
+     "min": 679.6065140420105,
+     "max": 681.2578756249859,
+     "xcorr": 20250624
+    },
+    "xcorr_full_search": 20250624,
+    "extrapolated": false
+   },
+   "detection": {
+    "all_found": true,
+    "found": 8,
+    "particles": 8,
+    "metric": "z",
+    "threshold": 7.0,
+    "radius_px": 3,
+    "z_at_truth_min": 10.083181381225586,
+    "z_at_truth_median": 10.88604736328125,
+    "per_image": [
+     {
+      "found": 1,
+      "particles": 1
+     },
+     {
+      "found": 1,
+      "particles": 1
+     },
+     {
+      "found": 1,
+      "particles": 1
+     },
+     {
+      "found": 1,
+      "particles": 1
+     },
+     {
+      "found": 1,
+      "particles": 1
+     },
+     {
+      "found": 1,
+      "particles": 1
+     },
+     {
+      "found": 1,
+      "particles": 1
+     },
+     {
+      "found": 1,
+      "particles": 1
+     }
+    ],
+    "max_z_map": 12.021391868591309,
+    "z_at_truth": [
+     11.33,
+     10.22,
+     12.02,
+     10.12,
+     10.08,
+     10.95,
+     10.82,
+     11.33
+    ],
+    "snr_at_truth": [
+     13.86,
+     13.11,
+     14.7,
+     12.78,
+     12.15,
+     12.77,
+     13.26,
+     14.19
+    ],
+    "snr_at_truth_min": 12.145896911621094
+   },
+   "maps_file": null,
+   "ok": true,
+   "finished_at": "2026-12-03T03:57:45+0100",
+   "monitor": {
+    "samples": 996,
+    "load_max": 1.2734375,
+    "thermal_state": [
+     "Note: No performance warning level has been recorded",
+     "Note: No thermal warning level has been recorded"
+    ],
+    "on_battery": false,
+    "other_busy_cpu_processes": {
+     "3513": "/System/Library/Frameworks/AddressBook.framework/Versions/A/Helpers/AddressBookSourceSync.app/Contents/MacOS/AddressBookSourceSync",
+     "90537": "/System/Library/Frameworks/Contacts.framework/Support/contactsd",
+     "89433": "/usr/libexec/knowledge-agent",
+     "542": "/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds_stores",
+     "87828": "/System/Applications/News.app/Contents/PlugIns/NewsToday2.appex/Contents/MacOS/NewsToday2",
+     "3847": "/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared",
+     "3981": "/usr/libexec/frauddefensed",
+     "4225": "/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared",
+     "1": "/sbin/launchd",
+     "89328": "/usr/libexec/networkserviceproxy",
+     "4364": "/usr/libexec/biomesyncd",
+     "91995": "/Applications/Firefox.app/Contents/MacOS/plugin-container.app/Contents/MacOS/plugin-container",
+     "4633": "/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared",
+     "92064": "/System/Library/PrivateFrameworks/MediaAnalysis.framework/Versions/A/mediaanalysisd",
+     "644": "/System/Library/Frameworks/Accounts.framework/Versions/A/Support/accountsd",
+     "92055": "/System/Library/PrivateFrameworks/SafariSafeBrowsing.framework/com.apple.Safari.SafeBrowsing.Service",
+     "439": "/usr/libexec/airportd",
+     "357": "/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds",
+     "88350": "/usr/libexec/duetexpertd",
+     "92314": "/System/Library/PrivateFrameworks/AppPredictionFoundation.framework/Versions/A/XPCServices/AppPredictionIntentsHelperService.xpc/Contents/MacOS/AppPredictionIntentsHelperService",
+     "91986": "/Applications/Firefox.app/Contents/MacOS/firefox",
+     "5007": "/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared",
+     "406": "/System/Library/CoreServices/loginwindow.app/Contents/MacOS/loginwindow",
+     "381": "/usr/libexec/dasd",
+     "34429": "/System/Library/PrivateFrameworks/CloudKitDaemon.framework/Support/cloudd",
+     "371": "/System/Library/PrivateFrameworks/ApplePushService.framework/apsd",
+     "6459": "/Applications/zoom.us.app/Contents/Library/LaunchAgents/ZoomUpdater.app/Contents/MacOS/ZoomUpdater",
+     "6533": "/usr/libexec/biomesyncd",
+     "92459": "/usr/libexec/sysmond"
+    },
+    "clean": false
+   },
+   "wall_s": 2079.8567910194397
+  },
+  {
+   "config": {
+    "name": "tm2d_density_polI_256_m8_d8_r8",
+    "program": "tm2d",
+    "template": "density",
+    "molecule": "polI",
+    "symmetry": "C1",
+    "size": 256,
+    "box": 256,
+    "mics": 8,
+    "defoci": 8,
+    "output_radius": 8,
+    "n_small": 512,
+    "K": null,
+    "trials": 3,
+    "warmup_s": 30.0,
+    "max_rotations": 0,
+    "vk_device": 0,
+    "tm2d_tree": null,
+    "out": "~/GitHub/tm2d-speedup/tm2d_perf_test/work/M2_airy_20261203-0152/tm2d_density_polI_256_m8_d8_r8.json"
+   },
+   "program": "tm2d",
+   "tm2d_file": "~/GitHub/tm2d-speedup/tm2d/tm2d/__init__.py",
+   "tm2d_git": {
+    "commit": "1e3c458da97cac0c48dd712f87110b967dde30ae",
+    "branch": "main",
+    "modified_files": 0
+   },
+   "tm2d_utils_git": {
+    "commit": "927396ca52a1a982eabf25d89787f3c4cd1219a1",
+    "branch": "main",
+    "modified_files": 0
+   },
+   "vkdispatch": "0.1.0",
+   "device": "Apple M2",
+   "plan": {
+    "mode": "image",
+    "K": 8,
+    "D": 8,
+    "K_fallbacks": [],
+    "edges_excluded": false
+   },
+   "rotations_full": 316416,
+   "rotations_run": 316416,
+   "rotations_short": 512,
+   "pixel_size_A": 1.5,
+   "simulation": {
+    "molecule": "polI",
+    "structure": "4c3h.pdb",
+    "symmetry": "C1",
+    "pixel_size_A": 1.5,
+    "size": 256,
+    "template_box": 256,
+    "count": 8,
+    "dose_e_per_A2": 50.0,
+    "extra_noise_rel_var": 25.0,
+    "seed": 0,
+    "rng": "numpy.random.default_rng(seed), PCG64; per image: particle centers, rotation indices, noise field (see simlib.SEED)",
+    "defocus_A": 12000.0,
+    "ctf": "tm2d_utils.ctf_like_krios",
+    "pose_pool": 1024,
+    "ang_step_deg": 3.5,
+    "device": "Apple M2",
+    "software": {
+     "numpy": "2.4.6",
+     "vkdispatch": "0.1.0",
+     "tm2d": {
+      "file": "~/GitHub/tm2d-speedup/tm2d/tm2d/__init__.py",
+      "git": {
+       "commit": "1e3c458da97cac0c48dd712f87110b967dde30ae",
+       "modified_files": 0
+      }
+     },
+     "tm2d_utils": {
+      "file": "~/GitHub/tm2d-speedup/tm2d-utils/tm2d_utils/__init__.py",
+      "git": {
+       "commit": "927396ca52a1a982eabf25d89787f3c4cd1219a1",
+       "modified_files": 0
+      }
+     },
+     "tm2d_perf_test": {
+      "git": {
+       "commit": "d98cbf36441102c62c61f344a9b403801b04e64a",
+       "modified_files": 0
+      }
+     }
+    },
+    "sha256_data": {
+     "sim_256_polI.mrc": "cf7a47e1b45513078aec2709c10c980347f9ed0124b0c6f261a1c01086d0b739",
+     "density_polI_256.mrc": "391675a220ba02b22343501797892997c5a6eddbbb6f4580c356bf84dcb59911",
+     "rotations_C1.npy": "1939157fe6c9ec703d88e196f96f867b45f79194d93a16da03fea3e9540cb31d",
+     "4c3h.pdb": "5cf04d956a8696ad493c73008920ba0e40b707ef3105d7ad63e5c0fb9c2d0d6a"
+    }
+   },
+   "timing": {
+    "warmup_runs": 41,
+    "warmup_s": 30.572260856628418,
+    "trials": [
+     {
+      "T_s": 457.88328233297216,
+      "N_xcorr": 20250624,
+      "t_s": 0.7408095839782618,
+      "n_xcorr": 32768,
+      "steady_xcorr_per_s": 44226.597188446205,
+      "spans": {
+       "short": [
+        1796266701.1565282,
+        1796266701.897344
+       ],
+       "full": [
+        1796266701.898193,
+        1796267159.78253
+       ]
+      }
+     },
+     {
+      "T_s": 458.3008523749886,
+      "N_xcorr": 20250624,
+      "t_s": 0.7427190419984981,
+      "n_xcorr": 32768,
+      "steady_xcorr_per_s": 44186.420319374716,
+      "spans": {
+       "short": [
+        1796267159.783419,
+        1796267160.526149
+       ],
+       "full": [
+        1796267160.527149,
+        1796267618.830019
+       ]
+      }
+     },
+     {
+      "T_s": 458.3402065000264,
+      "N_xcorr": 20250624,
+      "t_s": 0.7416022079996765,
+      "n_xcorr": 32768,
+      "steady_xcorr_per_s": 44182.51238174128,
+      "spans": {
+       "short": [
+        1796267618.830959,
+        1796267619.5725682
+       ],
+       "full": [
+        1796267619.5734851,
+        1796268077.9148622
+       ]
+      }
+     }
+    ]
+   },
+   "summary": {
+    "matching_time_s": 458.3008523749886,
+    "xcorr_per_s": 44186.31101176883,
+    "steady_xcorr_per_s": 44186.420319374716,
+    "startup_s": 4.5094499588012695,
+    "finish_s": 0.0036125410115346313,
+    "total_time_s": 462.8139148748014,
+    "measured_search_s": {
+     "median": 458.3008523749886,
+     "min": 457.88328233297216,
+     "max": 458.3402065000264,
+     "xcorr": 20250624
+    },
+    "xcorr_full_search": 20250624,
+    "extrapolated": false
+   },
+   "detection": {
+    "all_found": true,
+    "found": 8,
+    "particles": 8,
+    "metric": "z",
+    "threshold": 7.0,
+    "radius_px": 3,
+    "z_at_truth_min": 10.083181381225586,
+    "z_at_truth_median": 10.88604736328125,
+    "per_image": [
+     {
+      "found": 1,
+      "particles": 1
+     },
+     {
+      "found": 1,
+      "particles": 1
+     },
+     {
+      "found": 1,
+      "particles": 1
+     },
+     {
+      "found": 1,
+      "particles": 1
+     },
+     {
+      "found": 1,
+      "particles": 1
+     },
+     {
+      "found": 1,
+      "particles": 1
+     },
+     {
+      "found": 1,
+      "particles": 1
+     },
+     {
+      "found": 1,
+      "particles": 1
+     }
+    ],
+    "max_z_map": 12.021391868591309,
+    "z_at_truth": [
+     11.33,
+     10.22,
+     12.02,
+     10.12,
+     10.08,
+     10.95,
+     10.82,
+     11.33
+    ],
+    "snr_at_truth": [
+     13.86,
+     13.11,
+     14.7,
+     12.78,
+     12.15,
+     12.77,
+     13.26,
+     14.19
+    ],
+    "snr_at_truth_min": 12.145896911621094
+   },
+   "maps_file": null,
+   "ok": true,
+   "finished_at": "2026-12-03T04:21:18+0100",
+   "monitor": {
+    "samples": 672,
+    "load_max": 1.15283203125,
+    "thermal_state": [
+     "Note: No performance warning level has been recorded",
+     "Note: No thermal warning level has been recorded"
+    ],
+    "on_battery": false,
+    "other_busy_cpu_processes": {
+     "6835": "/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared",
+     "840": "/System/Applications/Weather.app/Contents/PlugIns/WeatherWidget.appex/Contents/MacOS/WeatherWidget",
+     "542": "/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds_stores",
+     "406": "/System/Library/CoreServices/loginwindow.app/Contents/MacOS/loginwindow",
+     "88356": "/usr/libexec/routined",
+     "87828": "/System/Applications/News.app/Contents/PlugIns/NewsToday2.appex/Contents/MacOS/NewsToday2",
+     "1": "/sbin/launchd",
+     "439": "/usr/libexec/airportd",
+     "766": "/System/Library/CoreServices/WiFiAgent.app/Contents/MacOS/WiFiAgent",
+     "92055": "/System/Library/PrivateFrameworks/SafariSafeBrowsing.framework/com.apple.Safari.SafeBrowsing.Service",
+     "8541": "/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared",
+     "408": "/usr/libexec/runningboardd",
+     "96459": "/usr/libexec/PerfPowerServices",
+     "381": "/usr/libexec/dasd"
+    },
+    "clean": false
+   },
+   "wall_s": 1412.1155371665955
+  },
+  {
+   "config": {
+    "name": "tm2d_atomic_polI_256_m8_d8_r8",
+    "program": "tm2d",
+    "template": "atomic",
+    "molecule": "polI",
+    "symmetry": "C1",
+    "size": 256,
+    "box": 256,
+    "mics": 8,
+    "defoci": 8,
+    "output_radius": 8,
+    "n_small": 512,
+    "K": null,
+    "trials": 3,
+    "warmup_s": 30.0,
+    "max_rotations": 0,
+    "vk_device": 0,
+    "tm2d_tree": null,
+    "out": "~/GitHub/tm2d-speedup/tm2d_perf_test/work/M2_airy_20261203-0152/tm2d_atomic_polI_256_m8_d8_r8.json"
+   },
+   "program": "tm2d",
+   "tm2d_file": "~/GitHub/tm2d-speedup/tm2d/tm2d/__init__.py",
+   "tm2d_git": {
+    "commit": "1e3c458da97cac0c48dd712f87110b967dde30ae",
+    "branch": "main",
+    "modified_files": 0
+   },
+   "tm2d_utils_git": {
+    "commit": "927396ca52a1a982eabf25d89787f3c4cd1219a1",
+    "branch": "main",
+    "modified_files": 0
+   },
+   "vkdispatch": "0.1.0",
+   "device": "Apple M2",
+   "plan": {
+    "mode": "image",
+    "K": 8,
+    "D": 8,
+    "K_fallbacks": [],
+    "edges_excluded": false
+   },
+   "rotations_full": 316416,
+   "rotations_run": 316416,
+   "rotations_short": 512,
+   "pixel_size_A": 1.5,
+   "simulation": {
+    "molecule": "polI",
+    "structure": "4c3h.pdb",
+    "symmetry": "C1",
+    "pixel_size_A": 1.5,
+    "size": 256,
+    "template_box": 256,
+    "count": 8,
+    "dose_e_per_A2": 50.0,
+    "extra_noise_rel_var": 25.0,
+    "seed": 0,
+    "rng": "numpy.random.default_rng(seed), PCG64; per image: particle centers, rotation indices, noise field (see simlib.SEED)",
+    "defocus_A": 12000.0,
+    "ctf": "tm2d_utils.ctf_like_krios",
+    "pose_pool": 1024,
+    "ang_step_deg": 3.5,
+    "device": "Apple M2",
+    "software": {
+     "numpy": "2.4.6",
+     "vkdispatch": "0.1.0",
+     "tm2d": {
+      "file": "~/GitHub/tm2d-speedup/tm2d/tm2d/__init__.py",
+      "git": {
+       "commit": "1e3c458da97cac0c48dd712f87110b967dde30ae",
+       "modified_files": 0
+      }
+     },
+     "tm2d_utils": {
+      "file": "~/GitHub/tm2d-speedup/tm2d-utils/tm2d_utils/__init__.py",
+      "git": {
+       "commit": "927396ca52a1a982eabf25d89787f3c4cd1219a1",
+       "modified_files": 0
+      }
+     },
+     "tm2d_perf_test": {
+      "git": {
+       "commit": "d98cbf36441102c62c61f344a9b403801b04e64a",
+       "modified_files": 0
+      }
+     }
+    },
+    "sha256_data": {
+     "sim_256_polI.mrc": "cf7a47e1b45513078aec2709c10c980347f9ed0124b0c6f261a1c01086d0b739",
+     "density_polI_256.mrc": "391675a220ba02b22343501797892997c5a6eddbbb6f4580c356bf84dcb59911",
+     "rotations_C1.npy": "1939157fe6c9ec703d88e196f96f867b45f79194d93a16da03fea3e9540cb31d",
+     "4c3h.pdb": "5cf04d956a8696ad493c73008920ba0e40b707ef3105d7ad63e5c0fb9c2d0d6a"
+    }
+   },
+   "timing": {
+    "warmup_runs": 40,
+    "warmup_s": 30.323189973831177,
+    "trials": [
+     {
+      "T_s": 464.45698516699485,
+      "N_xcorr": 20250624,
+      "t_s": 0.7557329169940203,
+      "n_xcorr": 32768,
+      "steady_xcorr_per_s": 43601.03817252515,
+      "spans": {
+       "short": [
+        1796268112.738164,
+        1796268113.4939039
+       ],
+       "full": [
+        1796268113.494745,
+        1796268577.952922
+       ]
+      }
+     },
+     {
+      "T_s": 465.07312808395363,
+      "N_xcorr": 20250624,
+      "t_s": 0.7555844580056146,
+      "n_xcorr": 32768,
+      "steady_xcorr_per_s": 43543.16626099187,
+      "spans": {
+       "short": [
+        1796268577.9540238,
+        1796268578.709615
+       ],
+       "full": [
+        1796268578.710481,
+        1796269043.783927
+       ]
+      }
+     },
+     {
+      "T_s": 464.83769725001184,
+      "N_xcorr": 20250624,
+      "t_s": 0.758978667028714,
+      "n_xcorr": 32768,
+      "steady_xcorr_per_s": 43565.57452522959,
+      "spans": {
+       "short": [
+        1796269043.784885,
+        1796269044.5438678
+       ],
+       "full": [
+        1796269044.544687,
+        1796269509.383463
+       ]
+      }
+     }
+    ]
+   },
+   "summary": {
+    "matching_time_s": 464.83769725001184,
+    "xcorr_per_s": 43564.93485748478,
+    "steady_xcorr_per_s": 43565.57452522959,
+    "startup_s": 4.2226691246032715,
+    "finish_s": 0.004605958994943649,
+    "total_time_s": 469.06497233361006,
+    "measured_search_s": {
+     "median": 464.83769725001184,
+     "min": 464.45698516699485,
+     "max": 465.07312808395363,
+     "xcorr": 20250624
+    },
+    "xcorr_full_search": 20250624,
+    "extrapolated": false
+   },
+   "detection": {
+    "all_found": true,
+    "found": 8,
+    "particles": 8,
+    "metric": "z",
+    "threshold": 7.0,
+    "radius_px": 3,
+    "z_at_truth_min": 11.8572416305542,
+    "z_at_truth_median": 13.63409423828125,
+    "per_image": [
+     {
+      "found": 1,
+      "particles": 1
+     },
+     {
+      "found": 1,
+      "particles": 1
+     },
+     {
+      "found": 1,
+      "particles": 1
+     },
+     {
+      "found": 1,
+      "particles": 1
+     },
+     {
+      "found": 1,
+      "particles": 1
+     },
+     {
+      "found": 1,
+      "particles": 1
+     },
+     {
+      "found": 1,
+      "particles": 1
+     },
+     {
+      "found": 1,
+      "particles": 1
+     }
+    ],
+    "max_z_map": 15.047325134277344,
+    "z_at_truth": [
+     14.74,
+     12.75,
+     15.05,
+     12.53,
+     11.86,
+     13.91,
+     13.8,
+     13.47
+    ],
+    "snr_at_truth": [
+     16.92,
+     15.19,
+     17.4,
+     14.71,
+     13.45,
+     15.45,
+     15.89,
+     15.74
+    ],
+    "snr_at_truth_min": 13.445414543151855
+   },
+   "maps_file": null,
+   "ok": true,
+   "finished_at": "2026-12-03T04:45:09+0100",
+   "monitor": {
+    "samples": 682,
+    "load_max": 3.52880859375,
+    "thermal_state": [
+     "Note: No performance warning level has been recorded",
+     "Note: No thermal warning level has been recorded"
+    ],
+    "on_battery": false,
+    "other_busy_cpu_processes": {
+     "45657": "/System/Library/CoreServices/Software Update.app/Contents/Resources/softwareupdated",
+     "90296": "/usr/libexec/mobileassetd",
+     "542": "/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds_stores",
+     "332": "/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/FSEvents.framework/Versions/A/Support/fseventsd",
+     "439": "/usr/libexec/airportd",
+     "644": "/System/Library/Frameworks/Accounts.framework/Versions/A/Support/accountsd",
+     "9243": "/System/Library/Frameworks/AddressBook.framework/Versions/A/Helpers/AddressBookSourceSync.app/Contents/MacOS/AddressBookSourceSync",
+     "89433": "/usr/libexec/knowledge-agent",
+     "90537": "/System/Library/Frameworks/Contacts.framework/Support/contactsd",
+     "9282": "/Applications/GlobalProtect.app/Contents/Resources/PanGpHip",
+     "381": "/usr/libexec/dasd",
+     "92064": "/System/Library/PrivateFrameworks/MediaAnalysis.framework/Versions/A/mediaanalysisd",
+     "357": "/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds",
+     "87828": "/System/Applications/News.app/Contents/PlugIns/NewsToday2.appex/Contents/MacOS/NewsToday2",
+     "91995": "/Applications/Firefox.app/Contents/MacOS/plugin-container.app/Contents/MacOS/plugin-container",
+     "406": "/System/Library/CoreServices/loginwindow.app/Contents/MacOS/loginwindow",
+     "1": "/sbin/launchd",
+     "92055": "/System/Library/PrivateFrameworks/SafariSafeBrowsing.framework/com.apple.Safari.SafeBrowsing.Service",
+     "766": "/System/Library/CoreServices/WiFiAgent.app/Contents/MacOS/WiFiAgent",
+     "34429": "/System/Library/PrivateFrameworks/CloudKitDaemon.framework/Support/cloudd"
+    },
+    "clean": false
+   },
+   "wall_s": 1431.526179075241
+  }
+ ]
+}
